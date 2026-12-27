@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=rklb; name=RKLB; generated=2026-12-27; prompt=46fbf37 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Lab Stock Analysis · RKLB</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap');
+:root{
+  --bg:#0c0c0e;--bg2:#121215;--panel:#19191d;--panel2:#212126;--line:#34343b;
+  --ink:#f4f2ee;--ink2:#cfccc6;--mute:#a09da0;
+  --em:#ff7142;--em2:#ffa27f;--bone:#dcd5c4;--iri:#8ea6f5;--green:#6fce9b;--neg:#f78da0;--amber:#ecc062;
+  --f:'Saira','Avenir Next','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}p{max-width:74ch}b,strong{font-weight:650;color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(12,12,14,.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:13px;padding-bottom:13px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--em2)}
+/* hero: a rocket whose body sections are drawn to revenue scale */
+.hero{padding:56px 0 54px;border-bottom:1px solid var(--line)}
+.tick{font-size:15px;color:var(--ink2)}
+h1{font-size:clamp(52px,10.5vw,122px);font-weight:760;font-stretch:122%;line-height:.92;letter-spacing:-.035em;margin:14px 0 22px}
+.log{font-size:clamp(18px,2.2vw,22px);line-height:1.45;color:var(--ink2);max-width:46em}
+.asof{font-size:14px;color:var(--mute);margin-top:14px}
+.rocket{display:flex;align-items:center;margin:46px 0 20px}
+.bell{flex:none;width:34px;height:74px;background:#4b4b54;clip-path:polygon(0 0,100% 27%,100% 73%,0 100%)}
+.body{flex:1;display:flex;height:104px;min-width:0;border-radius:3px 0 0 3px;overflow:hidden}
+.body i{display:block;height:100%;background-image:linear-gradient(180deg,rgba(255,255,255,.2),transparent 32%,rgba(0,0,0,.36)),repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 4px,transparent 4px 8px);border-right:3px solid var(--bg)}
+.c-i{background-color:var(--iri)}.c-s{background-color:var(--bone)}.c-l{background-color:var(--em)}
+.nose{flex:none;width:92px;height:104px;background:linear-gradient(180deg,#6a6a74,#4b4b54 40%,#2b2b31);border-radius:0 100% 100% 0/0 50% 50% 0}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.key div{border-top:4px solid;padding-top:11px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.key b{display:block;font-size:clamp(24px,3.6vw,38px);font-weight:720;font-stretch:112%;line-height:1.1;letter-spacing:-.02em}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}
+.strip div{background:var(--bg2);padding:17px 18px}
+.strip dt,.k{font-size:14px;color:var(--mute)}
+.strip dd{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.015em;margin-top:5px}
+.strip small{display:block;font-size:13px;line-height:1.45;color:var(--mute);margin-top:5px}
+.adv{margin-top:20px;font-size:14px;color:var(--mute);max-width:90ch}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:720;font-stretch:114%;line-height:1.06;letter-spacing:-.025em;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18.5px;font-weight:650;line-height:1.35;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17.5px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px;max-width:88ch}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}.mt{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:21px}
+.card h3{margin:0 0 6px}.card p,.card li{font-size:15px;color:var(--ink2)}
+.big{font-size:33px;font-weight:720;line-height:1.1;letter-spacing:-.02em;margin:7px 0 5px}
+.est,.op,.conf{font-size:12px;font-weight:650;line-height:1;padding:3px 6px;border-radius:2px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#3a3014;color:var(--amber)}.op{background:#262d49;color:#b7c5fa}.conf{border:1px solid #57575f;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:3px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px;color:var(--em2)}.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:3px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13.5px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#3a2017;font-weight:650}tr.med td{background:var(--panel2);font-weight:650}
+table.txt td{white-space:normal;text-align:left;min-width:135px;vertical-align:top}table.txt th{text-align:left}
+.up{color:var(--green)}.dn{color:var(--neg)}
+.bars{display:flex;align-items:flex-end;gap:12px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:13px;color:var(--mute);min-width:0}
+.bars b{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.5px);background:var(--em);margin-bottom:8px;transform-origin:bottom}
+.bars i.s{background:var(--bone)}.bars i.t{background:var(--iri)}
+.bars i.e{background:repeating-linear-gradient(45deg,var(--em) 0 3px,#552a1b 3px 8px)}
+.down{align-items:flex-start}.down i{margin:8px 0 6px;background:var(--neg);transform-origin:top}.down b{margin:0}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:650}
+.meter .r span:last-child{white-space:nowrap}
+.meter p{font-size:15px;color:var(--mute);margin:2px 0 9px}
+.track{height:7px;background:#303037;overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:var(--neg);transform-origin:left}
+.track i.a{background:var(--amber)}.track i.g{background:var(--green)}
+.ff{margin-top:46px;position:relative}
+.ff .row{display:grid;grid-template-columns:235px 1fr;align-items:center;min-height:54px;font-size:15px}
+.ff .row small{display:block;color:var(--mute);font-size:13.5px}
+.ff .lane{position:relative;height:20px;background:#25252b}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:#6b6b77}
+.ff .lane i.me{background:var(--em)}
+.ff .px{position:absolute;top:-10px;bottom:22px;left:235px;right:0;pointer-events:none}
+.ff .px u{position:absolute;left:35.3%;top:0;bottom:0;border-left:2px solid var(--ink);text-decoration:none}
+.ff .px span{position:absolute;top:-23px;left:-24px;font-size:14px;font-weight:650;white-space:nowrap}
+.ff .ax{margin-left:235px;display:flex;justify-content:space-between;font-size:13px;line-height:22px;color:var(--mute)}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:var(--green)}.bear h3{color:var(--neg)}
+.verdict{background:var(--em);color:#1a0d08;border-radius:3px;padding:44px 40px;margin-top:8px}
+.verdict .rate{font-size:clamp(82px,17vw,190px);font-weight:780;font-stretch:125%;line-height:.88;letter-spacing:-.045em;margin:16px 0 24px}
+.verdict .line{font-size:22px;line-height:1.4;font-weight:600;max-width:36em;margin-bottom:18px}
+.verdict h3{margin:0 0 6px}.verdict .op{background:#1a0d08;color:#ffd9c9}.verdict .conf{border-color:#1a0d08;color:#1a0d08}
+.verdict .g2{margin-top:28px}.verdict .g2>div{background:#1a0d08;color:#f3e4dc;padding:20px;border-radius:3px}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font-size:84px;font-weight:760;font-stretch:115%;line-height:1;letter-spacing:-.04em}.score small{font-size:28px;color:var(--mute);letter-spacing:0}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}footer p{margin-top:14px}
+footer .end{font-size:16px;color:var(--ink);font-weight:650;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .bars i,.track i{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.g3,.g4,.strip{grid-template-columns:1fr 1fr}.cols{columns:1}.body,.nose{height:74px}.bell{height:54px;width:22px}.nose{width:58px}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:30px 22px}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}.ff .lane{margin-top:6px}
+  .bars{gap:7px}.bars b{font-size:12.5px}.key{gap:12px}.key div{font-size:13.5px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip div{padding:14px}.strip dd{font-size:21px}}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tick">NASDAQ: RKLB. Aerospace and defense: launch, spacecraft and satellite services</div>
+  <h1>Rocket Lab</h1>
+  <p class="log">Ten days ago Rocket Lab bought Iridium, and about half of its revenue now comes from satellite subscriptions. The share price still depends largely on Neutron, a rocket that has not flown.</p>
+  <p class="asof">Price as of the December 24, 2026 close. Report generated 2026-12-27 (UTC). The live price will have moved.</p>
+  <div class="rocket" role="img" aria-label="A rocket with its body divided by share of combined trailing revenue: Iridium 51 percent, Space Systems 36 percent, Launch Services 13 percent"><div class="bell"></div><div class="body"><i class="c-i" style="width:50.6%"></i><i class="c-s" style="width:36.1%"></i><i class="c-l" style="width:13.3%"></i></div><div class="nose"></div></div>
+  <div class="key">
+    <div style="border-color:var(--iri)"><b>$903M</b>Iridium satellite services, 51% of combined revenue</div>
+    <div style="border-color:var(--bone)"><b>$645M</b>Space Systems, 36%</div>
+    <div style="border-color:var(--em)"><b>$237M</b>Launch Services, 13%</div>
+  </div>
+  <p class="note">Trailing 12 months to September 30, 2026, with body sections drawn to scale.<sup><a href="#s3">3</a>,<a href="#s8">8</a>,<a href="#s9">9</a></sup> The combination is this report's own sum, before removing any sales between the two companies. <span class="est">EST</span></p>
+  <dl class="strip">
+    <div><dt>Share price</dt><dd>$56.44</dd><small>Down 27% over 52 weeks<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Market cap, after Iridium</dt><dd>$40.8B</dd><small>722.9M shares <span class="est">EST</span>. Data sites show $35.7B<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Enterprise value, after Iridium</dt><dd>$41.0B</dd><small>Includes Iridium's debt <span class="est">EST</span></small></div>
+    <div><dt>52-week range</dt><dd>$42–$151</dd><small>Now 63% below the high<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>EV / trailing revenue</dt><dd>23.0×</dd><small>Combined company <span class="est">EST</span></small></div>
+    <div><dt>Revenue, trailing 12 months</dt><dd>$882M</dd><small class="up">+59%, before Iridium<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Free cash flow, trailing</dt><dd>−$326M</dd><small>Before Iridium<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Dividend yield</dt><dd>None</dd><small>No dividend is paid<sup><a href="#s4">4</a></sup></small></div>
+  </dl>
+  <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate and <span class="op">OPINION</span> marks a judgment. Reported results cover Rocket Lab before Iridium unless labelled "combined". Rocket Lab has not yet published combined accounts.</p>
+</div></header>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">Rocket Lab launches small satellites on its Electron rocket, builds spacecraft and their components, and now runs Iridium's 66-satellite network. Customers pay per launch, per spacecraft contract, or by subscription.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>One company can now build, launch and operate satellites. Its $3.6B backlog keeps growing, and Iridium's cash flow helps pay for the larger Neutron rocket.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>At 23 times combined revenue, the price assumes years of rapid growth, while Neutron keeps slipping and shareholders keep being diluted.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <ul class="pts sub">
+    <li><b>December 17: Iridium closed, about six months early.</b> Each Iridium share became $27.00 in cash plus 0.4 Rocket Lab shares. Iridium's $1.775B term loan stays in place.<sup><a href="#s6">6</a></sup></li>
+    <li><b>December 14: a $591M order from Viasat.</b> Rocket Lab will build 160 satellite buses for a direct-to-device network, with options worth about $1B more.<sup><a href="#s13">13</a></sup></li>
+    <li><b>November 9: a strong third quarter.</b> Revenue rose 73% to $267.8M, and backlog rose 52% in three months.<sup><a href="#s1">1</a></sup></li>
+    <li><b>October 14: Neutron slipped to 2027.</b> Voids were found in a carbon-composite tank dome, which has to be replaced.<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <div class="call"><h3>Most quoted figures are out of date</h3>
+    <p>As of December 27, StockAnalysis showed a $35.7B market cap and $4.6B of net cash.<sup><a href="#s4">4</a></sup> Both describe the company before the deal. They leave out about 42M shares issued to Iridium holders, 41M preferred shares and 7M pledged shares. The cash figure also predates a payment of about $2.9B.</p>
+    <p>This report rebuilds those numbers in the balance sheet section. Official combined accounts are due by about early March 2027.<sup><a href="#s6">6</a></sup> <span class="conf">Confidence: Medium</span></p></div>
+  <h3>Analysis Complexity Score: 9/10 <span class="op">OPINION</span></h3>
+  <p class="sub">The largest acquisition in the company's history closed ten days ago, and most of the value rests on a rocket with no flight record.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Launch gets the attention, but spacecraft and components brought in about 73% of revenue before Iridium arrived.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Segment table"><table>
+    <thead><tr><th>Segment, trailing 12 months</th><th>Revenue</th><th>% of combined</th><th>Latest growth</th><th>Margin</th></tr></thead>
+    <tbody>
+      <tr><td>Space Systems</td><td>$645M</td><td>36%</td><td class="up">+88% (Q3)</td><td>33.2% gross (Q3)</td></tr>
+      <tr><td>Launch Services</td><td>$237M</td><td>13%</td><td class="up">+30% (Q3)</td><td>35.3% gross (Q3)</td></tr>
+      <tr><td>Iridium</td><td>$903M</td><td>51%</td><td class="up">+8% (Q3)</td><td>55.2% operational EBITDA (Q3)</td></tr>
+      <tr class="hl"><td>Combined <span class="est">EST</span></td><td>$1,785M</td><td>100%</td><td>Not reported</td><td>About 24% adjusted EBITDA</td></tr>
+    </tbody></table></div>
+  <p class="note">Segment revenue from the 10-Q and StockAnalysis;<sup><a href="#s3">3</a>,<a href="#s9">9</a></sup> Iridium from its Q3 release and StockAnalysis;<sup><a href="#s7">7</a>,<a href="#s8">8</a></sup> segment gross margins from a secondary analysis of the 10-Q.<sup><a href="#s17">17</a></sup> The margin types differ, so do not compare them directly.</p>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Space Systems revenue, $M</h3><div class="bars"><div><b>23</b><i class="s" style="--h:4"></i>2021</div><div><b>151</b><i class="s" style="--h:23"></i>2022</div><div><b>173</b><i class="s" style="--h:27"></i>2023</div><div><b>311</b><i class="s" style="--h:48"></i>2024</div><div><b>403</b><i class="s" style="--h:62"></i>2025</div><div><b>645</b><i class="s" style="--h:100"></i>TTM</div></div></div>
+    <div class="card"><h3>Launch Services revenue, $M</h3><div class="bars"><div><b>39</b><i style="--h:6"></i>2021</div><div><b>61</b><i style="--h:9"></i>2022</div><div><b>72</b><i style="--h:11"></i>2023</div><div><b>125</b><i style="--h:19"></i>2024</div><div><b>199</b><i style="--h:31"></i>2025</div><div><b>237</b><i style="--h:37"></i>TTM</div></div></div>
+  </div>
+  <p class="note">Both charts share one scale.<sup><a href="#s9">9</a></sup> Trailing figures are calculated.</p>
+  <h3>Backlog: more launches, further out</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Backlog table"><table>
+    <thead><tr><th>Backlog</th><th>Dec 31, 2025</th><th>Jun 30, 2026</th><th>Sep 30, 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Launch Services</td><td>$0.48B</td><td>$0.94B</td><td>$1.85B</td></tr>
+      <tr><td>Space Systems</td><td>$1.37B</td><td>$1.42B</td><td>$1.72B</td></tr>
+      <tr class="hl"><td>Total</td><td>$1.85B</td><td>$2.36B</td><td>$3.57B</td></tr>
+    </tbody></table></div>
+  <p class="note">10-K, 10-Q and secondary analysis.<sup><a href="#s3">3</a>,<a href="#s11">11</a>,<a href="#s17">17</a></sup> The $591M Viasat order came later and is not included.</p>
+  <p class="sub">The September total covers 117 launches, 16 of them on Neutron. Only about 33% should become revenue within 12 months,<sup><a href="#s2">2</a></sup> or roughly $1.2B. That is most of the $1.34B of 2027 revenue analysts expect before Iridium.<sup><a href="#s19">19</a></sup></p>
+  <h3>Unit economics</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Neutron price</td><td>$70M base price; eight sold in Q3 for over $515M<sup><a href="#s1">1</a></sup></td><td>The eight average about $64M, so not all paid the new base price.</td></tr>
+      <tr><td>Electron price</td><td>Information not publicly available for the current average</td><td>The CFO said Electron and HASTE prices will rise.<sup><a href="#s2">2</a></sup> HASTE is the suborbital test version.</td></tr>
+      <tr><td>Launch rate</td><td>23 launches in 2026 by mid-December;<sup><a href="#s14">14</a></sup> 21 in all of 2025<sup><a href="#s10">10</a></sup></td><td>More flights spread fixed costs, though growth in launch count is modest.</td></tr>
+      <tr><td>Iridium subscribers</td><td>2.70M, up 6%<sup><a href="#s7">7</a></sup></td><td>Steady growth, mostly from low-priced data links for devices. Churn was not in the release.</td></tr>
+      <tr><td>US government work</td><td>About 47% of 2025 revenue, up from 33% in 2024<sup><a href="#s11">11</a></sup></td><td>Direct and subcontracted work combined. Budgets matter more each year.</td></tr>
+      <tr><td>Geography, 2025</td><td>United States 79%, Japan 11%, Canada 3%<sup><a href="#s17">17</a></sup></td><td>Not updated each quarter. Iridium will broaden the mix.</td></tr>
+      <tr><td>Revenue per employee</td><td>About $271,000 <span class="est">EST</span></td><td>Uses 3,259 staff at Q3.<sup><a href="#s2">2</a></sup> StockAnalysis shows $339,000 because it uses an older headcount.</td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> So far, yes. Gross margin rose from 9% in 2022 to 36% over the last 12 months. But the company still loses money at the operating level, and Neutron's first flights will hurt margins before they help. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue has grown nearly tenfold since 2021, yet operating losses have widened every year. Everything in this section excludes Iridium.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $M</h3><div class="bars"><div><b>62</b><i style="--h:7"></i>21</div><div><b>211</b><i style="--h:24"></i>22</div><div><b>245</b><i style="--h:28"></i>23</div><div><b>436</b><i style="--h:49"></i>24</div><div><b>602</b><i style="--h:68"></i>25</div><div><b>882</b><i style="--h:100"></i>TTM</div></div></div>
+    <div class="card"><h3>Loss per share, $</h3><div class="bars down"><div>21<i style="--h:100"></i><b>−.56</b></div><div>22<i style="--h:52"></i><b>−.29</b></div><div>23<i style="--h:68"></i><b>−.38</b></div><div>24<i style="--h:68"></i><b>−.38</b></div><div>25<i style="--h:66"></i><b>−.37</b></div><div>TTM<i style="--h:66"></i><b>−.37</b></div></div></div>
+    <div class="card"><h3>Free cash flow, $M</h3><div class="bars down"><div>21<i style="--h:30"></i><b>−97</b></div><div>22<i style="--h:46"></i><b>−149</b></div><div>23<i style="--h:47"></i><b>−154</b></div><div>24<i style="--h:36"></i><b>−116</b></div><div>25<i style="--h:99"></i><b>−322</b></div><div>TTM<i style="--h:100"></i><b>−326</b></div></div></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Five-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>TTM Sep 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>62.2</td><td>211.0</td><td>244.6</td><td>436.2</td><td>601.8</td><td>881.9</td></tr>
+      <tr><td>Revenue growth</td><td>Not reviewed</td><td>239.0%</td><td>15.9%</td><td>78.3%</td><td>38.0%</td><td>59.0%</td></tr>
+      <tr><td>Gross profit</td><td>−1.9</td><td>19.0</td><td>51.4</td><td>116.2</td><td>207.2</td><td>319.4</td></tr>
+      <tr><td>Operating income</td><td>−102.1</td><td>−134.8</td><td>−177.9</td><td>−189.8</td><td>−228.8</td><td>−243.7</td></tr>
+      <tr><td>Net income</td><td>−117.3</td><td>−135.9</td><td>−182.6</td><td>−190.2</td><td>−198.2</td><td>−226.9</td></tr>
+      <tr><td>Diluted EPS</td><td>−$0.56</td><td>−$0.29</td><td>−$0.38</td><td>−$0.38</td><td>−$0.37</td><td>−$0.37</td></tr>
+      <tr><td>Free cash flow</td><td>−97.5</td><td>−149.0</td><td>−153.6</td><td>−116.0</td><td>−321.8</td><td>−325.6</td></tr>
+      <tr><td>Gross margin</td><td>−3.0%</td><td>9.0%</td><td>21.0%</td><td>26.6%</td><td>34.4%</td><td>36.2%</td></tr>
+      <tr><td>Operating margin</td><td>−164.0%</td><td>−63.9%</td><td>−72.7%</td><td>−43.5%</td><td>−38.0%</td><td>−27.6%</td></tr>
+      <tr><td>Net margin</td><td>−188.5%</td><td>−64.4%</td><td>−74.6%</td><td>−43.6%</td><td>−32.9%</td><td>−25.7%</td></tr>
+      <tr><td>Free cash flow margin</td><td>−156.6%</td><td>−70.6%</td><td>−62.8%</td><td>−26.6%</td><td>−53.5%</td><td>−36.9%</td></tr>
+      <tr><td>Return on equity</td><td>−29.0%</td><td>−19.8%</td><td>−29.7%</td><td>−40.6%</td><td>−18.8%</td><td>−6.4%</td></tr>
+      <tr><td>Return on capital employed</td><td>−11.5%</td><td>−16.3%</td><td>−24.8%</td><td>−22.5%</td><td>−11.5%</td><td>−4.1%</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, based on company filings;<sup><a href="#s9">9</a></sup> 2024 and 2025 match Rocket Lab's own release.<sup><a href="#s10">10</a></sup> Margins are calculated. Return on invested capital is −4.0% for the trailing period;<sup><a href="#s4">4</a></sup> no yearly series was available, so return on capital employed is shown. Recent returns look better mainly because new share sales enlarged the equity base.</p>
+  <div class="grid g4 mt">
+    <div class="card"><p class="k">Revenue CAGR, 2021–25</p><div class="big">76.3%</div><p>From a very small base</p></div>
+    <div class="card"><p class="k">Revenue CAGR, 2022–25</p><div class="big">41.8%</div><p>A fairer guide</p></div>
+    <div class="card"><p class="k">EPS CAGR</p><div class="big">n/m</div><p>Losses in every year</p></div>
+    <div class="card"><p class="k">Free cash flow CAGR</p><div class="big">n/m</div><p>Negative in every year</p></div>
+  </div>
+  <h3>Latest reported quarter: Q3 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Third quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q3 2026</th><th>Q2 2026</th><th>Quarter change</th><th>Q3 2025</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>267.8</td><td>234.1</td><td class="up">+14.4%</td><td>155.1</td><td class="up">+72.7%</td></tr>
+      <tr><td>Gross margin, GAAP</td><td>33.6%</td><td>36.1%</td><td class="dn">−2.5 pts</td><td>37.0%</td><td class="dn">−3.3 pts</td></tr>
+      <tr><td>Gross margin, adjusted</td><td>38.4%</td><td>41.5%</td><td class="dn">−3.1 pts</td><td>41.9%</td><td class="dn">−3.5 pts</td></tr>
+      <tr><td>Research and development</td><td>98.4</td><td>82.4</td><td>+19.4%</td><td>70.7</td><td>+39.2%</td></tr>
+      <tr><td>Operating loss</td><td>−79.2</td><td>−57.5</td><td class="dn">Wider</td><td>−59.0</td><td class="dn">Wider</td></tr>
+      <tr><td>Net loss</td><td>−79.7</td><td>−49.3</td><td class="dn">Wider</td><td>−18.3</td><td class="dn">Wider</td></tr>
+      <tr><td>EPS</td><td>−$0.12</td><td>−$0.08</td><td class="dn">Wider</td><td>−$0.03</td><td class="dn">Wider</td></tr>
+      <tr><td>Adjusted EBITDA</td><td>−18.0</td><td>−8.8</td><td class="dn">Wider</td><td>−26.3</td><td class="up">Narrower</td></tr>
+    </tbody></table></div>
+  <p class="note">From the Q3 and Q2 releases.<sup><a href="#s1">1</a>,<a href="#s20">20</a></sup> The Q3 2025 net loss was reduced by a $41.1M tax benefit. The Q3 2026 loss includes $27.3M for a cancelled bridge loan and $21.3M of deal costs.</p>
+  <div class="grid g3 mt">
+    <div class="card bull"><h3>What beat</h3><p>Revenue topped the $250–265M guidance, and adjusted gross margin beat the 35–37% range.<sup><a href="#s2">2</a></sup> Operating cash flow turned positive at $7.2M.<sup><a href="#s1">1</a></sup></p></div>
+    <div class="card bear"><h3>What missed</h3><p>The $0.12 loss per share was wider than the $0.07 analysts expected.<sup><a href="#s25">25</a></sup> Margins fell on the Mynaric purchase and the absence of tariff refunds received in Q2.<sup><a href="#s2">2</a></sup></p></div>
+    <div class="card"><h3>What guidance says</h3><p>Q4 revenue of $270–290M, up 56% at the midpoint but only 4.5% above Q3. Adjusted gross margin should be 39–41%.<sup><a href="#s1">1</a></sup> Space Systems is expected to shrink from Q3.<sup><a href="#s2">2</a></sup></p></div>
+  </div>
+  <div class="call"><h3>One good cash quarter is not a trend</h3><p>Operating cash flow swung from −$84.1M in Q2 to +$7.2M in Q3 because of milestone payments that management calls lumpy.<sup><a href="#s2">2</a></sup> After $31.1M of capital spending, free cash flow was still −$23.9M. Receivables also tripled in nine months, from $39M to $118M.<sup><a href="#s1">1</a></sup></p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">Rocket Lab ended September with $4.7B of cash and investments and almost no debt. Buying Iridium used about $2.9B of that and added about $2.2B of borrowings.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Combined balance sheet table"><table>
+    <thead><tr><th>$ millions <span class="est">EST</span></th><th>Rocket Lab, Sep 30</th><th>Iridium, Sep 30</th><th>Deal cash</th><th>Combined</th></tr></thead>
+    <tbody>
+      <tr><td>Cash and marketable securities</td><td>4,704</td><td>98</td><td>−2,866</td><td>1,935</td></tr>
+      <tr><td>Borrowings</td><td>3</td><td>2,159</td><td></td><td>2,162</td></tr>
+      <tr class="hl"><td>Net debt (net cash)</td><td>(4,701)</td><td>2,062</td><td>2,866</td><td>227</td></tr>
+      <tr><td>Adjusted EBITDA, trailing</td><td>−56</td><td>486</td><td></td><td>430</td></tr>
+      <tr><td>Free cash flow, trailing</td><td>−326</td><td>278</td><td></td><td>−48</td></tr>
+    </tbody></table></div>
+  <p class="note">Built from both companies' releases<sup><a href="#s1">1</a>,<a href="#s7">7</a>,<a href="#s10">10</a></sup> and StockAnalysis.<sup><a href="#s4">4</a>,<a href="#s8">8</a></sup> Deal cash is 106.16M Iridium shares at $27.00. The table leaves out leases, fees, equity-award payouts and all cash used since September. Iridium's 2025 EBITDA is the $495M it reported. <span class="conf">Confidence: Medium</span></p>
+  <ul class="pts sub">
+    <li><b>Liquidity:</b> roughly $1.9B of cash, plus Iridium's $100M credit line,<sup><a href="#s6">6</a></sup> of which $50M was in use at September 30.<sup><a href="#s7">7</a></sup> A $150M federal loan commitment for Neutron has also been reported.<sup><a href="#s23">23</a></sup></li>
+    <li><b>Debt terms:</b> the $1.775B loan matures in 2030 and floats at 2.5 to 3.0 points above the SOFR benchmark. Rocket Lab's main operating subsidiary now guarantees it.<sup><a href="#s6">6</a></sup></li>
+    <li><b>Other Iridium debt:</b> $154.7M on the Aireon credit line, and a $183.4M interest-free seller loan due by about July 2027.<sup><a href="#s7">7</a></sup></li>
+    <li><b>Interest coverage:</b> not meaningful, since operating income is negative. Interest income, guided at $45M for Q4,<sup><a href="#s1">1</a></sup> should drop by more than half now that the deal is paid for. <span class="est">EST</span></li>
+  </ul>
+  <h3>Shares: the real cost of growth</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Share count table"><table>
+    <thead><tr><th>Share count, millions</th><th>Shares</th><th>Source or basis</th></tr></thead>
+    <tbody>
+      <tr><td>Common shares, November 4</td><td>632.0</td><td>10-Q cover<sup><a href="#s3">3</a></sup></td></tr>
+      <tr><td>Pledged under prepaid forward sales</td><td>7.5</td><td>Cash for these already received<sup><a href="#s3">3</a></sup></td></tr>
+      <tr><td>Convertible preferred, held by the CEO's family trust</td><td>41.0</td><td>Converts one for one<sup><a href="#s1">1</a>,<a href="#s12">12</a></sup></td></tr>
+      <tr><td>Issued to Iridium holders <span class="est">EST</span></td><td>42.5</td><td>106.16M shares × 0.4<sup><a href="#s6">6</a>,<a href="#s8">8</a></sup></td></tr>
+      <tr class="hl"><td>Total <span class="est">EST</span></td><td>722.9</td><td>Before stock options and unvested awards</td></tr>
+    </tbody></table></div>
+  <div class="card mt"><h3>Average shares behind reported EPS, millions</h3><div class="bars an"><div><b>496</b><i class="t" style="--h:69"></i>2024</div><div><b>531</b><i class="t" style="--h:73"></i>2025</div><div><b>652</b><i class="t" style="--h:90"></i>Q3 2026</div><div><b>723</b><i class="e" style="--h:100"></i>After Iridium, est.</div></div>
+  <p class="note">Company releases;<sup><a href="#s1">1</a>,<a href="#s10">10</a></sup> the hatched bar is this report's total from the table above and is a point-in-time count, not an average.</p></div>
+  <p class="sub"><b>Share sales:</b> Rocket Lab raised $3.9B in the first nine months of 2026,<sup><a href="#s1">1</a></sup> at an average of about $76 a share <span class="est">EST</span>. That was well above today's price, so existing holders got a reasonable deal on that stock. Even so, the total share count is about 23% higher than at the end of 2025.</p>
+  <p class="sub"><b>Dividends and buybacks:</b> Rocket Lab pays no dividend, and no buyback was found. Stock pay was $66.0M in the first nine months of 2026, or 9.4% of revenue.<sup><a href="#s1">1</a></sup></p>
+  <h3>Financial Strength Score: 7/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Combined free cash flow is close to break-even, and about $1.9B of cash gives several years of room at that rate. The score is not higher because Iridium's debt is real, and a next-generation satellite network will need funding that has not been disclosed. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">Even after a 63% fall from the high, the shares cost far more relative to sales than most space companies.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>Forward P/S</th><th>EV / EBITDA</th><th>Trailing P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Rocket Lab, combined <span class="est">EST</span></td><td>$40.8B</td><td>59.0%*</td><td>36.2%*</td><td>23.0×</td><td>17.7×</td><td>95×</td><td>Loss</td><td>−0.1%</td></tr>
+      <tr><td>SpaceX</td><td>$2,110B</td><td>128.6%</td><td>56.8%</td><td>64.2×</td><td>14.2×</td><td>175×</td><td>n/a</td><td>−1.9%</td></tr>
+      <tr><td>AST SpaceMobile</td><td>$10.9B</td><td>671.0%</td><td>37.1%</td><td>85.2×</td><td>27.5×</td><td>n/a</td><td>n/a</td><td>−16.6%</td></tr>
+      <tr><td>Planet Labs</td><td>$4.6B</td><td>43.1%</td><td>55.9%</td><td>10.7×</td><td>8.8×</td><td>n/a</td><td>n/a</td><td>−1.0%</td></tr>
+      <tr><td>Firefly Aerospace</td><td>$3.4B</td><td>229.9%</td><td>22.5%</td><td>8.1×</td><td>4.9×</td><td>n/a</td><td>n/a</td><td>−10.2%</td></tr>
+      <tr><td>Intuitive Machines</td><td>$2.3B</td><td>221.5%</td><td>20.3%</td><td>3.4×</td><td>2.1×</td><td>n/a</td><td>n/a</td><td>−5.8%</td></tr>
+      <tr><td>Redwire</td><td>$1.6B</td><td>45.8%</td><td>24.1%</td><td>2.7×</td><td>3.0×</td><td>n/a</td><td>n/a</td><td>−8.7%</td></tr>
+      <tr class="med"><td>Space peer median</td><td></td><td>175.1%</td><td>30.6%</td><td>9.4×</td><td>6.8×</td><td></td><td></td><td>−7.2%</td></tr>
+      <tr><td>Kratos</td><td>$6.3B</td><td>28.2%</td><td>23.0%</td><td>3.1×</td><td>3.0×</td><td>57.5×</td><td>279.7×</td><td>−1.9%</td></tr>
+      <tr><td>Lockheed Martin</td><td>$144.3B</td><td>7.9%</td><td>11.7%</td><td>2.0×</td><td>1.7×</td><td>16.1×</td><td>22.2×</td><td>5.8%</td></tr>
+      <tr><td>Northrop Grumman</td><td>$82.7B</td><td>6.5%</td><td>20.0%</td><td>2.2×</td><td>1.8×</td><td>13.1×</td><td>18.4×</td><td>4.6%</td></tr>
+      <tr class="med"><td>Median of all nine peers</td><td></td><td>45.8%</td><td>23.0%</td><td>3.4×</td><td>4.9×</td><td></td><td></td><td>−1.9%</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, December 24, 2026 closes;<sup><a href="#s18">18</a></sup> medians are calculated. *Rocket Lab's growth and gross margin exclude Iridium. Several peers grew through acquisitions, so growth rates are not strictly comparable. Rocket Lab's forward figure uses about $2.3B of combined 2027 revenue. <span class="est">EST</span></p>
+  <p class="sub"><b>The premium is large.</b> At 23.0 times revenue, Rocket Lab trades 145% above the space peer median and more than six times the median of all nine. Only SpaceX and AST are higher. On forward sales it costs more than SpaceX, which is growing faster with a better gross margin.</p>
+  <h3>Against its own history: EV to sales at year-end</h3>
+  <div class="card"><div class="bars an"><div><b>77.9</b><i class="t" style="--h:100"></i>2021</div><div><b>6.7</b><i class="t" style="--h:9"></i>2022</div><div><b>10.1</b><i class="t" style="--h:13"></i>2023</div><div><b>29.1</b><i class="t" style="--h:37"></i>2024</div><div><b>61.1</b><i class="t" style="--h:78"></i>2025</div><div><b>23.0</b><i style="--h:30"></i>Now, combined</div></div>
+    <p class="note">History from StockAnalysis.<sup><a href="#s9">9</a></sup> That site shows 35.3 today without Iridium. The current multiple sits in the lower half of a very wide range, though Iridium's slower growth would justify a lower multiple than in the past.</p></div>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$56.44</span></u></div>
+    <div class="row"><div>52-week range<small>$42–$151</small></div><div class="lane"><i style="--l:26.3;--w:68.1"></i></div></div>
+    <div class="row"><div>This report: sum of the parts<small>$17–$55, middle $36</small></div><div class="lane"><i class="me" style="--l:10.6;--w:23.8"></i></div></div>
+    <div class="row"><div>This report: 2030 earnings<small>$11–$78, middle $37</small></div><div class="lane"><i class="me" style="--l:6.9;--w:41.9"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$40–$127, average $90</small></div><div class="lane"><i style="--l:25;--w:54.4"></i></div></div>
+    <div class="ax"><span>$0</span><span>$40</span><span>$80</span><span>$120</span><span>$160</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>Rocket Lab 2027 revenue, before Iridium</td><td>$1.30B</td><td>$1.34B</td><td>$1.40B</td></tr>
+      <tr><td>Multiple of revenue</td><td>6×</td><td>14×</td><td>22×</td></tr>
+      <tr><td>Iridium EBITDA and multiple</td><td>$500M at 10×</td><td>$520M at 14×</td><td>$540M at 17×</td></tr>
+      <tr class="hl"><td>Sum of the parts, per share (723M shares)</td><td>$17</td><td>$36</td><td>$55</td></tr>
+      <tr><td>Combined 2030 revenue</td><td>$3.6B</td><td>$6.0B</td><td>$9.0B</td></tr>
+      <tr><td>EBITDA margin and multiple</td><td>22% at 15×</td><td>28% at 24×</td><td>33% at 28×</td></tr>
+      <tr class="hl"><td>2030 earnings, per share (760M shares)</td><td>$11</td><td>$37</td><td>$78</td></tr>
+    </tbody></table></div>
+  <p class="note">Both methods subtract $227M of net debt. The second discounts three years at 12%. The middle 14× matches SpaceX's forward multiple, and 14× for Iridium is close to the roughly 15× Rocket Lab paid. All multiples, margins and 2030 figures are the author's assumptions. <span class="conf">Confidence: Low</span></p>
+  <h3>Outside estimates disagree widely</h3>
+  <p class="sub">The average target of 22 analysts is $89.77, or 59% above the price. Seventeen rate the shares a buy or strong buy, four a hold and one a strong sell.<sup><a href="#s5">5</a></sup> Independent models range from about $14 at Doxapoly to about $92 in one Simply Wall St cash-flow model.<sup><a href="#s26">26</a></sup> This report trusts the wide spread more than any single number, because every estimate hangs on Neutron.</p>
+  <div class="call"><h3>What has to be true at $56?</h3><p>To earn 12% a year for three years, enterprise value must reach about $57.6B. At 24 times EBITDA and a 28% margin, that takes roughly $8.6B of revenue in 2030. Starting from about $2.3B in 2027, revenue would need to grow about 55% a year. <span class="est">EST</span></p><p>Rocket Lab has grown that fast recently, but half of today's combined revenue belongs to Iridium, which has been growing at 5% to 8%.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">Founder Peter Beck has a strong operating record and a large stake. The board structure protects management more than outside shareholders.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Chief executive</td><td>Peter Beck founded the company in 2006 and is also president and board chair. His 2025 pay was $6.8M.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Chief financial officer</td><td>Adam Spice. His start date was not found in the pages read.</td></tr>
+      <tr><td>Board</td><td>Seven seats. Everyone except Beck is classed as independent. Directors serve staggered three-year terms, which slows any challenge by shareholders.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Voting structure</td><td>One vote per share, with no dual class. Beck's family trust holds preferred stock that votes alongside common shares and can appoint a director.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>CEO ownership</td><td>7.5% in the March 2026 proxy filing.<sup><a href="#s12">12</a></sup> The trust's remaining preferred shares are about 5.7% of the combined company. <span class="est">EST</span></td></tr>
+      <tr><td>Insider selling</td><td>The trust sold 3.28M shares for about $286M in July, at about $87 each, under a pre-arranged plan.<sup><a href="#s22">22</a></sup></td></tr>
+      <tr><td>Large holders</td><td>Vanguard 7.0%, Khosla Ventures 6.1% and BlackRock 5.3%, before the Iridium share issue.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Related parties</td><td>The main item listed is the trust's exchange and conversion of preferred stock. The audit committee or another independent body reviews such dealings.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Litigation</td><td>A shareholder suit over Neutron's timeline was dismissed with prejudice in April 2026, and no appeal was filed.<sup><a href="#s21">21</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="note">Based on the preliminary 2026 proxy, parts of which were available only in summary.</p>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">Buying component makers built Space Systems into the largest original segment. Management also sold stock at far higher prices than today's. Iridium is a much bigger test. Rocket Lab paid about $7.3B including debt, or about 15 times trailing EBITDA. <span class="est">EST</span> The final price was below the $54 a share and $8.0B first announced,<sup><a href="#s16">16</a></sup> because the stock portion fell in value.</p>
+  <p class="sub">Management gave no dollar figure for savings or for the cost of the next satellite network.<sup><a href="#s6">6</a>,<a href="#s16">16</a></sup> Iridium's CEO is expected to stay for only several months.<sup><a href="#s6">6</a></sup></p>
+  <h3>Governance Score: 5/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Equal voting rights and an independent majority are positives. The combined chair and CEO role, staggered board and repeated share issuance weigh against them. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Neutron execution</span><span>9/10</span></div><p>First flight has moved from 2024 to 2027 in stages. First launches often fail, and even a success leaves years of scaling up.</p><div class="track"><i style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>9/10</span></div><p>At 23 times revenue, small disappointments can cause large falls. The shares have already lost 63% from their high.</p><div class="track"><i style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Competition</span><span>8/10</span></div><p>SpaceX sets the standard. Relativity reports over $7B of contracts for its larger Terran R, including 70 launches sold to Amazon, and also targets a 2027 debut.<sup><a href="#s15">15</a></sup></p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Iridium integration (company-specific)</span><span>7/10</span></div><p>A company with $882M of sales has absorbed one with $903M. Iridium's EBITDA fell 2% in the first nine months while its revenue grew 5%.<sup><a href="#s7">7</a></sup></p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Customer concentration</span><span>7/10</span></div><p>One government customer supplied 42% of revenue in the first nine months of 2026,<sup><a href="#s3">3</a></sup> up from 28% in 2025.<sup><a href="#s17">17</a></sup> Iridium will dilute this share.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Shareholder dilution</span><span>7/10</span></div><p>The share count is up about 23% this year. Neutron and a new Iridium network could require more.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>7/10</span></div><p>Phones that connect directly to satellites could erode parts of Iridium's niche. A cheap, reusable Starship could reset launch prices.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Margins and cost</span><span>6/10</span></div><p>Launch gross margin fell to 35.3% from 58.1% a year earlier.<sup><a href="#s17">17</a></sup> The company also set aside a loss reserve for Neutron's second flight.<sup><a href="#s2">2</a></sup></p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Key person</span><span>6/10</span></div><p>Beck leads strategy, engineering and sales. His departure would also trigger conversion of his preferred shares.<sup><a href="#s12">12</a></sup></p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Macro and sector sentiment</span><span>6/10</span></div><p>The shares have moved about three times as much as the market, with a beta of 3.16.<sup><a href="#s4">4</a></sup> They fell 8% on December 22 without company news.<sup><a href="#s14">14</a></sup></p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Regulation and government budgets</span><span>5/10</span></div><p>Launches need licences, spectrum rights need renewal, and defense programs can be cut or delayed by Congress.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Balance sheet and leverage</span><span>4/10</span></div><p>Combined net debt is only about 0.5 times EBITDA. <span class="est">EST</span> The risk grows if Neutron's costs overrun or a new network is funded with debt.</p><div class="track"><i class="g" style="--w:40"></i></div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Around February 25, 2027 (unconfirmed)<sup><a href="#s14">14</a></sup></td><td>Q4 2026 results</td><td>Likely the first guidance that includes Iridium.</td></tr>
+      <tr><td>By about March 4, 2027 <span class="est">EST</span></td><td>Combined accounts filed with the SEC</td><td>Will confirm or correct the share count, debt and cash estimated here.</td></tr>
+      <tr><td>Early 2027</td><td>Neutron first-stage tank tests</td><td>The tank burst in a January 2026 test,<sup><a href="#s17">17</a></sup> so a clean result would remove a major doubt.</td></tr>
+      <tr><td>2027, no date set</td><td>First Neutron launch</td><td>The biggest single event for the shares, in either direction.</td></tr>
+      <tr><td>Through 2027</td><td>Space Force and Viasat work</td><td>Tests delivery on a $266M launch contract<sup><a href="#s28">28</a></sup> and the $591M satellite order.</td></tr>
+      <tr><td>2027</td><td>Relativity's first Terran R launch</td><td>A success would give customers a larger alternative to Neutron.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>Neutron reaches orbit in 2027</li><li>Backlog passes $4.5B with better near-term conversion</li><li>Adjusted gross margin holds above 40%</li><li>Combined free cash flow turns positive</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>Neutron slips to 2028 or fails early flights</li><li>Iridium's EBITDA keeps falling</li><li>Another large share sale below $60</li><li>Neutron customers move to rival rockets</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values about 12 months out, based on expected 2028 combined revenue and 750M shares. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 35% probability</h3><div class="big">$20</div><p class="dn">−65% from $56.44</p><ul class="pts"><li>6 times $2.5B of 2028 revenue</li><li>Neutron fails or slips to 2028</li><li>The multiple falls toward the space peer median</li></ul></div>
+    <div class="card"><h3>Base: 40% probability</h3><div class="big">$48</div><p class="dn">−15% from $56.44</p><ul class="pts"><li>12 times $3.0B of 2028 revenue</li><li>Neutron flies in late 2027</li><li>Iridium grows slowly and funds most of the spending</li></ul></div>
+    <div class="card bull"><h3>Bull: 25% probability</h3><div class="big">$101</div><p class="up">+79% from $56.44</p><ul class="pts"><li>21 times $3.6B of 2028 revenue</li><li>Neutron reaches orbit first time and flies again soon</li><li>Large defense and constellation orders follow</li></ul></div>
+  </div>
+  <p class="sub">The probability-weighted value is about $51, or 9% below the current price. The outcomes are far apart, so the average hides the possibility of a large gain or a large loss.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>Backlog nearly doubled in nine months to $3.57B.</b> Customers are committing years ahead, and Viasat has since added $591M.</li>
+      <li><b>Electron had flown 99 times with 96% reliability by November.</b><sup><a href="#s2">2</a></sup> A proven flight record is scarce and wins government work.</li>
+      <li><b>Neutron's base price rose to $70M, with 16 flights sold.</b> Customers are paying more for a rocket that has not flown, which points to tight supply.</li>
+      <li><b>Iridium generated $278M of trailing free cash flow.</b> That offsets most of Rocket Lab's own cash burn.</li>
+      <li><b>A Deutsche Bank summit note flagged a possible 100-launch shortfall by 2030.</b><sup><a href="#s24">24</a></sup> A working Neutron could fill part of it.</li>
+      <li><b>Rocket Lab raised $3.9B at about $76 a share.</b> Selling stock well above today's price paid for Iridium's cash portion without new debt.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>The shares trade at 23 times combined revenue.</b> The space peer median is 9.4, so much of the future is already in the price.</li>
+      <li><b>Neutron is about three years behind its first schedule.</b> Each slip raises costs and gives rivals time to catch up.</li>
+      <li><b>Operating losses have widened every year since 2021.</b> Growth has not yet shown that it leads to profit.</li>
+      <li><b>Only a third of backlog converts within 12 months.</b> The rest depends on deliveries years away, including an unproven rocket.</li>
+      <li><b>One government customer was 42% of nine-month revenue.</b> A single budget decision could hit results hard.</li>
+      <li><b>Iridium's EBITDA is shrinking and its network will need replacing.</b> The cost of the next one has not been disclosed.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>7/10</span></div><div class="track"><i class="g" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>5/10</span></div><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>7/10</span></div><div class="track"><i class="g" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>2/10</span></div><div class="track"><i style="--w:20"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>3/10</span></div><div class="track"><i style="--w:30"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>3/10</span></div><div class="track"><i style="--w:30"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>3/10</span></div><div class="track"><i style="--w:30"></i></div></div>
+  </div>
+  <div class="score"><strong>53<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. Growth and management lift it. Losses, dilution, valuation and Neutron risk pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Sell</div>
+    <p class="line">A very good space company at a price that already assumes Neutron works and growth stays exceptional.</p>
+    <p>This rating is about price, not quality. The middle of both fair-value methods is about $36 to $37, roughly a third below the share price, and the probability-weighted scenario value is 9% below it. Iridium makes the company sturdier, but it grows slowly and does not support a multiple of 23 times revenue. A successful Neutron flight, or a price nearer $37 with sound combined accounts, would change this view. Most analysts disagree, and their average target is $90. <span class="conf">Confidence: Low to Medium</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>If Neutron works in 2027, Rocket Lab could become a rare alternative to SpaceX with its own satellites and network. This report's estimates would then be too low.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>To earn 12% a year from here, revenue may need to reach about $8.6B by 2030, from about $1.8B today.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1819994/000181999426000073/rklb-11092026ex991.htm">Rocket Lab Q3 2026 results, Form 8-K Exhibit 99.1, November 9, 2026</a></li>
+    <li id="s2"><a href="https://stockanalysis.com/stocks/rklb/transcripts/729286-q3-2026/">Rocket Lab Q3 2026 earnings call transcript, StockAnalysis</a> (prepared remarks read in full; Q&amp;A partly in summary)</li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm">Rocket Lab Form 10-Q for Q3 2026</a> (partly read; some notes in summary)</li>
+    <li id="s4">StockAnalysis: RKLB <a href="https://stockanalysis.com/stocks/rklb/">overview</a> and <a href="https://stockanalysis.com/stocks/rklb/statistics/">statistics</a>, December 24–27, 2026</li>
+    <li id="s5"><a href="https://stockanalysis.com/stocks/rklb/forecast/">StockAnalysis: RKLB forecast, updated December 22, 2026</a></li>
+    <li id="s6">Iridium closing, December 17, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm">Form 8-K</a> and <a href="https://www.sec.gov/Archives/edgar/data/0001819994/000175392626002444/g086077_ex99-1.htm">press release</a></li>
+    <li id="s7"><a href="https://www.sec.gov/Archives/edgar/data/0001418819/000141881926000053/pressreleaseq32026.htm">Iridium Q3 2026 results, Form 8-K exhibit, October 20, 2026</a></li>
+    <li id="s8">StockAnalysis: Iridium <a href="https://stockanalysis.com/stocks/irdm/statistics/">statistics</a> and <a href="https://stockanalysis.com/stocks/irdm/financials/">financials</a> (now delisted)</li>
+    <li id="s9">StockAnalysis: RKLB <a href="https://stockanalysis.com/stocks/rklb/financials/">financials</a>, <a href="https://stockanalysis.com/stocks/rklb/financials/ratios/">ratios</a>, <a href="https://stockanalysis.com/stocks/rklb/financials/cash-flow-statement/">cash flow</a> and <a href="https://stockanalysis.com/stocks/rklb/metrics/revenue-by-segment/">revenue by segment</a></li>
+    <li id="s10"><a href="https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000012/rklb-02262026ex991.htm">Rocket Lab Q4 and full-year 2025 results, February 26, 2026</a></li>
+    <li id="s11"><a href="https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm">Rocket Lab Form 10-K for 2025</a> (business, risk and MD&amp;A sections read; notes not accessible)</li>
+    <li id="s12"><a href="https://www.otcmarkets.com/filing/html?id=19294599&amp;guid=NTI-k6OMvwohOrh">Rocket Lab preliminary 2026 proxy statement, March 27, 2026</a> (partly in summary)</li>
+    <li id="s13"><a href="https://payloadspace.com/rocket-lab-wins-591m-viasat-order-for-160-flatellites/">Payload: Viasat order, December 14, 2026</a></li>
+    <li id="s14"><a href="https://unusualwhales.com/news/rocket-lab-stock-falls-space-tech-weakness-2026-12-22">Unusual Whales, December 22, 2026</a></li>
+    <li id="s15"><a href="https://www.fool.com/investing/2026/12/18/a-revived-relativity-space-could-make-rocket-lab-irrelevant/">Motley Fool on Relativity Space, December 18, 2026</a> (opinion article)</li>
+    <li id="s16"><a href="https://www.sec.gov/Archives/edgar/data/0001819994/000175392626001085/g085783_ex99-1.htm">Rocket Lab and Iridium merger announcement, June 29, 2026</a></li>
+    <li id="s17"><a href="https://sec-api.io/insights/rocket-lab-rklb-q3-2026-earnings-3-57bn-backlog-neutron-moved-to-2027-and-the-pending-iridium-deal-sec-filing-analysis">sec-api.io analysis of the Q3 2026 filing</a> (secondary source)</li>
+    <li id="s18">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/spcx/statistics/">SpaceX</a>, <a href="https://stockanalysis.com/stocks/asts/statistics/">AST SpaceMobile</a>, <a href="https://stockanalysis.com/stocks/pl/statistics/">Planet Labs</a>, <a href="https://stockanalysis.com/stocks/fly/statistics/">Firefly</a>, <a href="https://stockanalysis.com/stocks/lunr/statistics/">Intuitive Machines</a>, <a href="https://stockanalysis.com/stocks/rdw/statistics/">Redwire</a>, <a href="https://stockanalysis.com/stocks/ktos/statistics/">Kratos</a>, <a href="https://stockanalysis.com/stocks/lmt/statistics/">Lockheed Martin</a>, <a href="https://stockanalysis.com/stocks/noc/statistics/">Northrop Grumman</a></li>
+    <li id="s19"><a href="https://finance.yahoo.com/markets/stocks/articles/one-shift-behind-rocket-lab-134545419.html">24/7 Wall St. via Yahoo Finance: 2027 consensus, December 14, 2026</a></li>
+    <li id="s20"><a href="https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000061/rklb-08102026ex991.htm">Rocket Lab Q2 2026 results, August 10, 2026</a></li>
+    <li id="s21"><a href="https://news.bloomberglaw.com/securities-law/rocket-lab-defeats-investor-lawsuit-over-delayed-neutron-launch">Bloomberg Law</a> and <a href="https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000062/rklb-20260630.htm">Form 10-Q for Q2 2026</a> (search summaries)</li>
+    <li id="s22"><a href="https://stocktwits.com/news-articles/markets/equity/rklb-ceo-trust-286m-shares-retail-turns-bearish/cZmoYsYR7Vq">Stocktwits</a> and <a href="https://massive.com/quote/rklb/insider-trading">Massive insider data</a> on the July 2026 sales (search summaries)</li>
+    <li id="s23"><a href="https://www.fool.com/earnings/call-transcripts/2026/11/10/rocket-lab-rklb-q3-2026-earnings-call-transcript/">Motley Fool: Q3 2026 call transcript and summary</a> (loan taken from the site's summary)</li>
+    <li id="s24"><a href="https://financefeeds.com/rklb-stock-rises-6-6-as-deutsche-bank-notes-flag-spacex-launch-gap/">FinanceFeeds on Deutsche Bank summit notes</a> (search summary; second-hand account)</li>
+    <li id="s25"><a href="https://au.investing.com/news/stock-market-news/earnings-call-transcript-rocket-lab-beats-revenue-in-q3-2026-stock-swings-lower-after-hours-93CH-4756808">Investing.com: Q3 results against consensus</a> (search summary)</li>
+    <li id="s26"><a href="https://www.doxapoly.com/research/rocket-lab-corp">Doxapoly Research</a> (search summary) and <a href="https://finance.yahoo.com/markets/stocks/articles/rocket-lab-rklb-lands-160-220932246.html">Simply Wall St via Yahoo Finance, December 17, 2026</a></li>
+    <li id="s27">Neutron schedule history: <a href="https://en.wikipedia.org/wiki/Rocket_Lab_Neutron">Wikipedia</a> and <a href="https://www.theregister.com/science/2026/10/15/rocket-lab-pushes-back-first-neutron-launch-to-2027/5303224">The Register, October 15, 2026</a> (search summaries)</li>
+    <li id="s28"><a href="https://rocketlabcorp.com/updates/rocket-lab-launches-first-mission-under-record-266m-contract-with-u-s-space-force/">Rocket Lab: first mission under the Space Force contract, December 18, 2026</a> (search summary)</li>
+  </ol>
+  <p><b>Limits of this report.</b> Combined figures are the author's estimates and will differ from the official accounts. The number of shares issued to Iridium holders is calculated, not disclosed. Parts of the 10-Q, 10-K and proxy could not be opened, including purchase commitments and hedging and pledging details. The $1.34B consensus for 2027 is treated as excluding Iridium, though the sources do not say so. StockAnalysis also carries a headline citing about $2.34B for 2027, which fits a figure that includes it.</p>
+  <p><b>Source conflicts.</b> Morningstar lists $56.00 for December 24, which matches the after-hours price; this report uses the $56.44 regular close. Quoted market values range from $35.7B to $38.6B because they count shares differently.</p>
+  <p>Report type: stock. Generated: 2026-12-27 (UTC). Prompt version: 46fbf37. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.an');
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
