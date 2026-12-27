@@ -14,9 +14,12 @@ canonical helper the script uses):
 
 - Slug: !`bash scripts/slugify.sh "$ARGUMENTS"`
 - Generation date (UTC): !`date -u +%Y-%m-%d`
+- Month folder (UTC): !`date -u +%Y-%m`
 - Prompt version (git short hash): !`git rev-parse --short HEAD 2>/dev/null || echo uncommitted`
 
-The output path is therefore **`reports/stock/<slug>/index.html`** using the slug above.
+The output path is therefore **`reports/stock/<slug>/<month>/index.html`** using the slug and month above.
+This overrides any output path in the prompt below. Never modify earlier editions of the
+report; re-running in the same month replaces only that month's edition.
 
 The analysis prompt to follow is embedded here verbatim:
 
@@ -30,7 +33,7 @@ Steps:
    snapshot: search the web for the **current** price, latest reported quarter, and analyst
    consensus — never answer these from memory — and state the as-of date prominently.
 2. Write the final self-contained HTML report with the **Write** tool to
-   `reports/stock/<slug>/index.html` (create the directory if needed). Output only the HTML
+   `reports/stock/<slug>/<month>/index.html` (create the directory if needed). Output only the HTML
    file — do not print the HTML into the chat.
 3. Immediately after the opening `<head>` tag, include this machine-readable provenance
    comment so the landing-page builder can list and date the report (substitute the values
@@ -42,7 +45,7 @@ Steps:
    or ends with a ```` ``` ```` markdown fence, remove it; sanity-check the file contains
    `<html` or `<!doctype`.
 5. Run `node scripts/build-index.js` to regenerate the root `index.html`.
-6. Stage `reports/stock/<slug>/index.html` and `index.html`, commit with message
+6. Stage `reports/stock/<slug>/<month>/index.html` and `index.html`, commit with message
    `Add stock report: $ARGUMENTS (<date>)`, and `git push` if a remote is configured.
 7. Report back the path written, the slug, and the would-be GitHub Pages URL
-   (`reports/stock/<slug>/`).
+   (`reports/stock/<slug>/<month>/`).

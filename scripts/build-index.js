@@ -7,12 +7,13 @@
  * No external dependencies — Node built-ins (fs/path) only.
  *
  * What it does:
- *   - Walks reports/ for every <type>/<slug>/index.html (ipo + stock).
+ *   - Walks reports/ for every <type>/<slug>/<YYYY-MM>/index.html, plus the
+ *     original undated <type>/<slug>/index.html layout (kept so old URLs work).
  *   - For each report, derives a display name from its slug and, where present,
  *     reads the <title> and a `<!-- report-meta: ... -->` provenance comment,
  *     capturing the generation date if it is stamped in the file.
- *   - Writes a self-contained root index.html grouping reports into "IPOs" and
- *     "Stocks", newest first by generation date where available.
+ *   - Writes a self-contained root index.html grouping reports by month, newest
+ *     first, and cross-links every edition of the same company for comparison.
  *   - Matches the reports' dark visual language (same fonts, palette, starfield,
  *     reduced-motion handling) and ends with the educational disclaimer.
  *   - Idempotent: safe to run repeatedly; overwrites index.html cleanly.
@@ -27,18 +28,13 @@ const ROOT = path.resolve(__dirname, '..');
 const REPORTS_DIR = path.join(ROOT, 'reports');
 const OUT_FILE = path.join(ROOT, 'index.html');
 
-// Groups we render, in order. Anything else found under reports/ is appended
-// under a titleized fallback group so nothing silently disappears.
-const GROUPS = [
-  { type: 'ipo', label: 'IPOs', blurb: 'First-time listings — S-1 financials, float, lock-up and whether the offer price is sane.' },
-  { type: 'stock', label: 'Stocks', blurb: 'Listed companies — multi-year history, latest quarter, consensus and a price-vs-fair-value read.' },
-];
+const MONTH_DIR = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 // ---------------------------------------------------------------------------
 // Discovery
 // ---------------------------------------------------------------------------
 
-/** Recursively collect every reports/<type>/<slug>/index.html. */
+/** Collect every report: <type>/<slug>/index.html and <type>/<slug>/<YYYY-MM>/index.html. */
 function findReports() {
   const found = [];
   if (!fs.existsSync(REPORTS_DIR)) return found;
@@ -52,9 +48,13 @@ function findReports() {
       if (!safeIsDir(slugDir)) continue;
 
       const file = path.join(slugDir, 'index.html');
-      if (!safeIsFile(file)) continue;
+      if (safeIsFile(file)) found.push(readReport({ type, slug, file }));
 
-      found.push(readReport({ type, slug, file }));
+      for (const month of fs.readdirSync(slugDir)) {
+        if (!MONTH_DIR.test(month)) continue;
+        const monthFile = path.join(slugDir, month, 'index.html');
+        if (safeIsFile(monthFile)) found.push(readReport({ type, slug, month, file: monthFile }));
+      }
     }
   }
   return found;
@@ -73,7 +73,7 @@ function safeIsFile(p) {
 
 const ISO_DATE = /\b(\d{4}-\d{2}-\d{2})\b/;
 
-function readReport({ type, slug, file }) {
+function readReport({ type, slug, month, file }) {
   const html = fs.readFileSync(file, 'utf8');
 
   const meta = parseMetaComment(html);
@@ -87,12 +87,13 @@ function readReport({ type, slug, file }) {
   // file's mtime so undated reports still order sensibly (but only stamped
   // dates are shown to the reader).
   const mtime = fs.statSync(file).mtime;
-  const sortKey = generated || toISODate(mtime);
+  const sortKey = generated || (month ? `${month}-01` : toISODate(mtime));
 
   return {
     type,
     slug,
-    href: `reports/${type}/${slug}/`,
+    month: month || sortKey.slice(0, 7),
+    href: `reports/${type}/${slug}/${month ? `${month}/` : ''}`,
     name,
     ticker,
     generated,        // may be null
@@ -177,65 +178,75 @@ function fmtDate(iso) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
+function fmtMonth(ym) {
+  return new Date(`${ym}-01T00:00:00Z`)
+    .toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
 // ---------------------------------------------------------------------------
 // Rendering
 // ---------------------------------------------------------------------------
 
-function groupReports(reports) {
-  const byType = new Map();
-  for (const r of reports) {
-    if (!byType.has(r.type)) byType.set(r.type, []);
-    byType.get(r.type).push(r);
-  }
-  for (const list of byType.values()) {
-    list.sort((a, b) => (a.sortKey < b.sortKey ? 1 : a.sortKey > b.sortKey ? -1 : a.name.localeCompare(b.name)));
-  }
+const byNewest = (a, b) => b.sortKey.localeCompare(a.sortKey) || a.name.localeCompare(b.name);
 
-  const ordered = [];
-  for (const g of GROUPS) {
-    ordered.push({ ...g, reports: byType.get(g.type) || [] });
-    byType.delete(g.type);
+/** Group into months, newest month first and newest report first within each. */
+function groupByMonth(reports) {
+  const months = new Map();
+  for (const r of [...reports].sort(byNewest)) {
+    if (!months.has(r.month)) months.set(r.month, []);
+    months.get(r.month).push(r);
   }
-  // Any unexpected types (defensive) get a fallback group.
-  for (const [type, list] of byType) {
-    ordered.push({ type, label: titleizeSlug(type), blurb: '', reports: list });
-  }
-  return ordered;
+  return [...months].sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([month, list]) => ({ month, reports: list }));
 }
 
-function renderCard(r) {
+/** Links to the other editions of the same company (same slug, either type). */
+function renderHistory(r, all) {
+  const others = all.filter(o => o !== r && o.slug === r.slug).sort(byNewest);
+  if (!others.length) return '';
+  const links = others.map(o =>
+    `<a href="${esc(o.href)}">${esc(fmtDate(o.sortKey))} · ${esc(o.type)}</a>`).join('');
+  return `\n          <div class="history"><span>Compare with</span>${links}</div>`;
+}
+
+function renderCard(r, all) {
   const date = fmtDate(r.generated);
   const tickerHtml = r.ticker ? `<span class="ticker">${esc(r.ticker)}</span>` : '';
   const dateHtml = date
     ? `<span class="dot done" aria-hidden="true"></span>${esc(date)}`
     : `<span class="dot" aria-hidden="true"></span>date not stamped`;
-  return `        <a class="card" href="${esc(r.href)}">
+  return `        <article class="card">
           <div class="corner">${esc(r.type)}</div>
-          <h3>${esc(r.name)}${tickerHtml}</h3>
+          <h3><a class="main" href="${esc(r.href)}">${esc(r.name)}</a>${tickerHtml}</h3>
           <div class="meta">${dateHtml}</div>
-          <span class="go">View report &rarr;</span>
-        </a>`;
+          <span class="go" aria-hidden="true">View report &rarr;</span>${renderHistory(r, all)}
+        </article>`;
 }
 
-function renderSection(group, idx) {
+function renderSection(group, idx, all) {
   const num = String(idx + 1).padStart(2, '0');
-  const cards = group.reports.length
-    ? `<div class="grid g2">\n${group.reports.map(renderCard).join('\n')}\n      </div>`
-    : `<p class="empty">No ${esc(group.label)} yet.</p>`;
-  return `<section><div class="wrap">
-      <div class="sec-head"><span class="sec-num">${num}</span><h2>${esc(group.label)}</h2></div>
-      ${group.blurb ? `<p class="lede">${esc(group.blurb)}</p>` : ''}
-      ${cards}
+  const n = group.reports.length;
+  return `<section id="${esc(group.month)}"><div class="wrap">
+      <div class="sec-head"><span class="sec-num">${num}</span><h2>${esc(fmtMonth(group.month))}</h2></div>
+      <p class="lede">${n} report${n === 1 ? '' : 's'}</p>
+      <div class="grid g2">
+${group.reports.map(r => renderCard(r, all)).join('\n')}
+      </div>
     </div></section>`;
 }
 
 function renderPage(reports) {
-  const groups = groupReports(reports);
+  const groups = groupByMonth(reports);
   const total = reports.length;
-  const counts = Object.fromEntries(groups.map(g => [g.type, g.reports.length]));
+  const counts = {
+    ipo: reports.filter(r => r.type === 'ipo').length,
+    stock: reports.filter(r => r.type === 'stock').length,
+  };
   const built = toISODate(new Date());
 
-  const sections = groups.map(renderSection).join('\n\n    ');
+  const sections = groups.length
+    ? groups.map((g, i) => renderSection(g, i, reports)).join('\n\n    ')
+    : '<section><div class="wrap"><p class="empty">No reports yet.</p></div></section>';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -322,13 +333,21 @@ function renderPage(reports) {
   /* report cards */
   .grid{display:grid;gap:18px;margin-top:34px}
   .g2{grid-template-columns:repeat(2,1fr)}
-  a.card{
-    display:block;text-decoration:none;color:inherit;
+  .card{
     background:linear-gradient(180deg,var(--panel),var(--deep));
     border:1px solid var(--line);border-radius:16px;padding:24px;
     position:relative;overflow:hidden;transition:border-color .25s ease,transform .25s ease}
-  a.card:hover{border-color:var(--ion);transform:translateY(-3px)}
-  a.card:focus-visible{outline:2px solid var(--ion-soft);outline-offset:3px}
+  .card:hover{border-color:var(--ion);transform:translateY(-3px)}
+  .card a.main{color:inherit;text-decoration:none}
+  .card a.main::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .card a.main:focus-visible{outline:none}
+  .card a.main:focus-visible::after{outline:2px solid var(--ion-soft);outline-offset:-3px}
+  .history{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute)}
+  .history a{color:var(--ion-soft);text-decoration:none;border:1px solid var(--line);
+    border-radius:100px;padding:3px 10px}
+  .history a:hover,.history a:focus-visible{border-color:var(--ion);outline:none}
   .card .corner{position:absolute;top:0;right:0;font-family:'IBM Plex Mono',monospace;
     font-size:10px;letter-spacing:.1em;color:var(--faint);padding:9px 12px;text-transform:uppercase}
   .card h3{font-size:21px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -424,7 +443,7 @@ function main() {
   const reports = findReports();
   // Make section/card markup eligible for the scroll reveal.
   const html = renderPage(reports)
-    .replace(/<section>/g, '<section class="reveal">');
+    .replace(/<section\b/g, '<section class="reveal"');
   fs.writeFileSync(OUT_FILE, html, 'utf8');
   console.log(`build-index: wrote ${path.relative(ROOT, OUT_FILE)} (${reports.length} report${reports.length === 1 ? '' : 's'})`);
 }

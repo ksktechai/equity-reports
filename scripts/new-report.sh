@@ -72,11 +72,13 @@ if [[ -z "$SLUG" ]]; then
   exit 1
 fi
 
-OUT_DIR="reports/$TYPE/$SLUG"
+GEN_DATE="$(date -u +%Y-%m-%d)"
+# One edition per company per month: earlier months are kept for comparison, and
+# re-running within the same month replaces that month's edition.
+OUT_DIR="reports/$TYPE/$SLUG/${GEN_DATE%-*}"
 OUT_FILE="$OUT_DIR/index.html"
 mkdir -p "$OUT_DIR"
 
-GEN_DATE="$(date -u +%Y-%m-%d)"
 PROMPT_HASH="$(git rev-parse --short HEAD 2>/dev/null || echo "uncommitted")"
 
 echo "==> Generating $TYPE report for '$COMPANY'"
@@ -100,6 +102,8 @@ GENERATION DATE (UTC): $GEN_DATE
 PROMPT VERSION (git commit): $PROMPT_HASH
 
 Write the final self-contained HTML report to: $OUT_FILE
+(This exact path overrides any output path mentioned earlier in the prompt. Do not
+modify any other edition of this report.)
 Stamp the generation date and the prompt version ($PROMPT_HASH) into the report footer.
 Also include, immediately after the opening <head> tag, a machine-readable provenance
 comment that the landing-page builder parses (keys separated by ';'):

@@ -31,8 +31,8 @@ equity-reports/
 │   ├── ipo-analysis.md        # prompt for first-time listings (S-1, float, lock-up, mechanics)
 │   └── stock-analysis.md      # prompt for listed stocks (history, earnings trend, consensus)
 ├── reports/
-│   ├── ipo/<slug>/index.html      # e.g. reports/ipo/spacex/index.html
-│   └── stock/<slug>/index.html    # e.g. reports/stock/googl/index.html
+│   ├── ipo/<slug>/<YYYY-MM>/index.html      # one edition per company per month
+│   └── stock/<slug>/<YYYY-MM>/index.html    # e.g. reports/stock/alphabet/2026-12/index.html
 ├── scripts/
 │   ├── new-report.sh          # CLI wrapper: type + company -> report -> commit
 │   ├── slugify.sh             # canonical company-name -> slug (shared by all entry points)
@@ -52,7 +52,12 @@ name becomes a published report (entry points → generation → post-processing
 
 `slug` = lowercased, hyphenated company name (e.g. "Alphabet" -> `alphabet`). The transform
 lives in exactly one place, `scripts/slugify.sh`, which both `new-report.sh` and the slash
-commands call — so a given company always maps to one path.
+commands call — so a given company always maps to one slug folder.
+
+**Monthly history:** each run writes to a `<YYYY-MM>` (UTC) folder, so earlier months are kept.
+Re-running in the same month replaces that month's edition. The landing page groups reports by
+month and links editions of the same company (same slug) for comparison. Reports created before
+this layout remain at `reports/<type>/<slug>/index.html`, so their URLs still work.
 
 ---
 
@@ -109,7 +114,7 @@ generation is kept to these two interactive, on-your-plan routes.
 claude -p "$(cat prompts/ipo-analysis.md)
 
 COMPANY TO ANALYSE: SpaceX
-Write the final HTML report to reports/ipo/spacex/index.html" \
+Write the final HTML report to reports/ipo/spacex/<YYYY-MM>/index.html" \
   --allowedTools "WebSearch,WebFetch,Read,Write"
 ```
 
@@ -126,7 +131,7 @@ Notes:
 
 ## Reliability guardrails for unattended runs
 
-- **Verify the file landed.** After the run, assert `reports/<type>/<slug>/index.html`
+- **Verify the file landed.** After the run, assert `reports/<type>/<slug>/<YYYY-MM>/index.html`
   exists before committing; fail loudly if not.
 - **Strip stray fences.** Headless output occasionally wraps HTML in a ```` ```html ```` fence
   — strip a leading/trailing fence before committing.
@@ -147,7 +152,7 @@ In that case the report is usually already on disk; you can finish the pipeline 
 **no further Claude call** (so a rate limit doesn't block you):
 
 ```bash
-f=reports/<type>/<slug>/index.html
+f=reports/<type>/<slug>/<YYYY-MM>/index.html
 # 1. Confirm it's complete — must be non-empty and end with </html>:
 [ -s "$f" ] && tail -n3 "$f" | grep -qi '</html>' && echo OK || echo "INCOMPLETE — re-run after reset"
 # 2. If OK, run the remaining steps the script would have run:
@@ -197,7 +202,8 @@ SpaceX (IPO):  https://<user>.github.io/equity-reports/reports/ipo/spacex/
 Alphabet:      https://<user>.github.io/equity-reports/reports/stock/alphabet/
 ```
 
-Pattern: `https://<user>.github.io/equity-reports/reports/<type>/<slug>/`
+Pattern: `https://<user>.github.io/equity-reports/reports/<type>/<slug>/<YYYY-MM>/`
+(reports created before monthly folders have no `<YYYY-MM>/` part)
 
 ### ⚠️ Don't confuse the live URL with the source-code URL
 
@@ -236,7 +242,7 @@ Paste this to bootstrap the repo:
 > `reports/ipo/spacex/index.html`. Then scaffold this repo per the README:
 > (1) `scripts/new-report.sh` taking a type (ipo|stock) and a company name, selecting the
 > right prompt, invoking Claude Code headlessly to write the report to
-> `reports/<type>/<slug>/index.html`, then running build-index and committing;
+> `reports/<type>/<slug>/<YYYY-MM>/index.html`, then running build-index and committing;
 > (2) `scripts/build-index.js` that globs `reports/**/index.html` and regenerates a linked
 > root `index.html` matching the reports' visual style;
 > (3) `.claude/commands/ipo-report.md` and `stock-report.md` slash commands;

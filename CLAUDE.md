@@ -7,7 +7,7 @@ this file is the short list of conventions that aren't obvious from the code.
 
 A static, **education-only** equity-research pipeline. You give a company name + type
 (`ipo` | `stock`); the matching prompt in `prompts/` is run to research and write a
-single self-contained HTML report to `reports/<type>/<slug>/index.html`; `build-index.js`
+single self-contained HTML report to `reports/<type>/<slug>/<YYYY-MM>/index.html`; `build-index.js`
 regenerates the root `index.html`; the result is committed and served via GitHub Pages.
 No backend, no database, no third-party runtime deps — Node built-ins + the Claude Code CLI.
 
@@ -20,7 +20,11 @@ No backend, no database, no third-party runtime deps — Node built-ins + the Cl
   subscription login and would require a paid API key. Don't add one back without asking.
 - **One canonical slug transform: `scripts/slugify.sh`.** `new-report.sh` and the slash
   commands all call it. Never re-implement the slug regex inline — a company must always map
-  to exactly one path.
+  to exactly one slug folder.
+- **Monthly editions are history; keep them.** New reports go in `<slug>/<YYYY-MM>/` (UTC);
+  re-running in the same month replaces only that month. Original reports at
+  `<slug>/index.html` stay put so their public URLs keep working. The landing page groups by
+  month and cross-links editions sharing a slug, so reuse the same company name each time.
 - **Every report carries a provenance comment** right after `<head>`:
   `<!-- report-meta: type=…; slug=…; name=…; generated=YYYY-MM-DD; prompt=… -->`
   `build-index.js` parses it to title, group, and date-sort the landing page.

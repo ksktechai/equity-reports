@@ -49,7 +49,7 @@
         </mxCell>
 
         <!-- report output -->
-        <mxCell id="report" value="reports/&lt;type&gt;/&lt;slug&gt;/index.html&#10;self-contained HTML + &lt;!-- report-meta --&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="report" value="reports/&lt;type&gt;/&lt;slug&gt;/&lt;YYYY-MM&gt;/index.html&#10;self-contained HTML + &lt;!-- report-meta --&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="340" y="510" width="280" height="55" as="geometry" />
         </mxCell>
 

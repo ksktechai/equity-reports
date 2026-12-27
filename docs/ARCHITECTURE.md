@@ -25,7 +25,7 @@ flowchart TD
     end
 
     web["Web research<br/>SEC · IR · news"]:::ext
-    report["reports/&lt;type&gt;/&lt;slug&gt;/index.html<br/>self-contained HTML + report-meta"]:::output
+    report["reports/&lt;type&gt;/&lt;slug&gt;/&lt;YYYY-MM&gt;/index.html<br/>self-contained HTML + report-meta"]:::output
 
     subgraph POST["Post-processing pipeline"]
         guard["guardrails<br/>exists · strip fences · is-HTML"]:::script
@@ -67,9 +67,9 @@ flowchart TD
 | Layer | Components | Role |
 |-------|-----------|------|
 | **Entry points** | `new-report.sh`, `/ipo-report` & `/stock-report` | Request a report; both run on the Claude Code subscription (never an API key). |
-| **Shared** | `slugify.sh` | The single canonical `name → slug` transform, so a company always maps to one path. |
+| **Shared** | `slugify.sh` | The single canonical `name → slug` transform, so a company always maps to one slug folder. |
 | **Generation** | `claude -p`, `prompts/*.md`, web tools, `stream-progress.js` | Research live data and write a self-contained HTML report via the Write tool; stream progress to the terminal. |
-| **Output** | `reports/<type>/<slug>/index.html` | One self-contained report per company, carrying a `<!-- report-meta -->` provenance comment. |
+| **Output** | `reports/<type>/<slug>/<YYYY-MM>/index.html` | One self-contained report per company per month (older ones have no month folder), carrying a `<!-- report-meta -->` provenance comment. |
 | **Post-processing** | guardrails, `build-index.js` | Verify the file, then regenerate the root `index.html` by reading every report's `report-meta`. |
 | **Publish** | `git push` → GitHub → Pages | Commit to `main`; GitHub Pages serves the static site to browsers. |
 

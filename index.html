@@ -83,13 +83,21 @@
   /* report cards */
   .grid{display:grid;gap:18px;margin-top:34px}
   .g2{grid-template-columns:repeat(2,1fr)}
-  a.card{
-    display:block;text-decoration:none;color:inherit;
+  .card{
     background:linear-gradient(180deg,var(--panel),var(--deep));
     border:1px solid var(--line);border-radius:16px;padding:24px;
     position:relative;overflow:hidden;transition:border-color .25s ease,transform .25s ease}
-  a.card:hover{border-color:var(--ion);transform:translateY(-3px)}
-  a.card:focus-visible{outline:2px solid var(--ion-soft);outline-offset:3px}
+  .card:hover{border-color:var(--ion);transform:translateY(-3px)}
+  .card a.main{color:inherit;text-decoration:none}
+  .card a.main::after{content:"";position:absolute;inset:0;border-radius:16px}
+  .card a.main:focus-visible{outline:none}
+  .card a.main:focus-visible::after{outline:2px solid var(--ion-soft);outline-offset:-3px}
+  .history{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute)}
+  .history a{color:var(--ion-soft);text-decoration:none;border:1px solid var(--line);
+    border-radius:100px;padding:3px 10px}
+  .history a:hover,.history a:focus-visible{border-color:var(--ion);outline:none}
   .card .corner{position:absolute;top:0;right:0;font-family:'IBM Plex Mono',monospace;
     font-size:10px;letter-spacing:.1em;color:var(--faint);padding:9px 12px;text-transform:uppercase}
   .card h3{font-size:21px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -146,89 +154,98 @@
     </div>
   </header>
 
-    <section class="reveal"><div class="wrap">
-      <div class="sec-head"><span class="sec-num">01</span><h2>IPOs</h2></div>
-      <p class="lede">First-time listings — S-1 financials, float, lock-up and whether the offer price is sane.</p>
+    <section class="reveal" id="2026-12"><div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>December 2026</h2></div>
+      <p class="lede">2 reports</p>
       <div class="grid g2">
-        <a class="card" href="reports/ipo/spacex/">
-          <div class="corner">ipo</div>
-          <h3>SpaceX<span class="ticker">SPCX</span></h3>
-          <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
+        <article class="card">
+          <div class="corner">stock</div>
+          <h3><a class="main" href="reports/stock/anthropic/">Anthropic</a><span class="ticker">ANT</span></h3>
+          <div class="meta"><span class="dot done" aria-hidden="true"></span>27 Dec 2026</div>
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
+          <div class="corner">stock</div>
+          <h3><a class="main" href="reports/stock/spacex/">SpaceX</a><span class="ticker">SPCX</span></h3>
+          <div class="meta"><span class="dot done" aria-hidden="true"></span>27 Dec 2026</div>
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+          <div class="history"><span>Compare with</span><a href="reports/ipo/spacex/">19 Jun 2026 · ipo</a></div>
+        </article>
       </div>
     </div></section>
 
-    <section class="reveal"><div class="wrap">
-      <div class="sec-head"><span class="sec-num">02</span><h2>Stocks</h2></div>
-      <p class="lede">Listed companies — multi-year history, latest quarter, consensus and a price-vs-fair-value read.</p>
+    <section class="reveal" id="2026-07"><div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>July 2026</h2></div>
+      <p class="lede">1 report</p>
       <div class="grid g2">
-        <a class="card" href="reports/stock/anthropic/">
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Anthropic<span class="ticker">ANT</span></h3>
-          <div class="meta"><span class="dot done" aria-hidden="true"></span>27 Dec 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/spacex/">
-          <div class="corner">stock</div>
-          <h3>SpaceX<span class="ticker">SPCX</span></h3>
-          <div class="meta"><span class="dot done" aria-hidden="true"></span>27 Dec 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/hrow/">
-          <div class="corner">stock</div>
-          <h3>HROW<span class="ticker">HROW</span></h3>
+          <h3><a class="main" href="reports/stock/hrow/">HROW</a><span class="ticker">HROW</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>18 Jul 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/d-wave-quantum-inc/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="reveal" id="2026-06"><div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>June 2026</h2></div>
+      <p class="lede">9 reports</p>
+      <div class="grid g2">
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>D-Wave Quantum Inc<span class="ticker">QBTS</span></h3>
+          <h3><a class="main" href="reports/stock/d-wave-quantum-inc/">D-Wave Quantum Inc</a><span class="ticker">QBTS</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>20 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/nebius-group-nv/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Nebius Group NV<span class="ticker">NBIS</span></h3>
+          <h3><a class="main" href="reports/stock/nebius-group-nv/">Nebius Group NV</a><span class="ticker">NBIS</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>20 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/alphabet/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Alphabet<span class="ticker">GOOGL</span></h3>
+          <h3><a class="main" href="reports/stock/alphabet/">Alphabet</a><span class="ticker">GOOGL</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/cerebras-systems-inc/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Cerebras Systems Inc<span class="ticker">CBRS</span></h3>
+          <h3><a class="main" href="reports/stock/cerebras-systems-inc/">Cerebras Systems Inc</a><span class="ticker">CBRS</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/invesco-qqq/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Invesco QQQ</h3>
+          <h3><a class="main" href="reports/stock/invesco-qqq/">Invesco QQQ</a></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/microsoft/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Microsoft<span class="ticker">MSFT</span></h3>
+          <h3><a class="main" href="reports/stock/microsoft/">Microsoft</a><span class="ticker">MSFT</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/salesforce-inc/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Salesforce Inc<span class="ticker">CRM</span></h3>
+          <h3><a class="main" href="reports/stock/salesforce-inc/">Salesforce Inc</a><span class="ticker">CRM</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
-        <a class="card" href="reports/stock/vanguard-sp-500-etf/">
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
+        <article class="card">
+          <div class="corner">ipo</div>
+          <h3><a class="main" href="reports/ipo/spacex/">SpaceX</a><span class="ticker">SPCX</span></h3>
+          <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+          <div class="history"><span>Compare with</span><a href="reports/stock/spacex/">27 Dec 2026 · stock</a></div>
+        </article>
+        <article class="card">
           <div class="corner">stock</div>
-          <h3>Vanguard S&amp;P 500 ETF<span class="ticker">VOO</span></h3>
+          <h3><a class="main" href="reports/stock/vanguard-sp-500-etf/">Vanguard S&amp;P 500 ETF</a><span class="ticker">VOO</span></h3>
           <div class="meta"><span class="dot done" aria-hidden="true"></span>19 Jun 2026</div>
-          <span class="go">View report &rarr;</span>
-        </a>
+          <span class="go" aria-hidden="true">View report &rarr;</span>
+        </article>
       </div>
     </div></section>
 
