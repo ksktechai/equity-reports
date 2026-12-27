@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=soph; name=SOPH; generated=2026-12-27; prompt=06fcfe1 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOPHiA GENETICS Stock Analysis · SOPH · December 2026</title>
+<meta name="description">Education-only equity research report on SOPHiA GENETICS (Nasdaq: SOPH), generated 2026-12-27.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+  --void:#120e19;--deep:#19131f;--panel:#221a2c;--line:#3a2e48;
+  --ink:#f1ebf4;--mute:#b9acc4;--faint:#9586a3;
+  --eosin:#f28fb5;--hema:#a99af2;
+  --A:#5fd08a;--C:#6aaef5;--G:#e9b949;--T:#f2705f;
+  --pos:#5fd08a;--neg:#f2705f;--warn:#e9b949;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--void);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--hema)}
+a:focus-visible{outline:2px solid var(--eosin);outline-offset:3px}
+h1,h2,h3{font-stretch:112%;text-wrap:balance}
+h2{font-size:clamp(25px,3.6vw,35px);font-weight:600;letter-spacing:-.015em;line-height:1.15}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+section h3.sub{margin-top:40px}
+.lede{color:var(--mute);max-width:70ch;margin-top:14px}
+.lede+.lede{margin-top:12px}
+.note{color:var(--faint);font-size:13.5px;max-width:78ch;margin-top:12px}
+.mono{font-family:var(--mono)}
+sup.c{font-family:var(--mono);font-size:10px;line-height:0;margin-left:2px}
+sup.c a{text-decoration:none;padding:0 1px}
+sup.c a:hover{text-decoration:underline}
+.est,.conf{font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:1px 5px;white-space:nowrap;font-weight:500}
+.est{color:var(--warn);border:1px solid rgba(233,185,73,.45)}
+.conf{color:var(--hema);border:1px solid rgba(169,154,242,.45)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+/* hero */
+header.hero{padding:56px 0 52px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+h1{font-size:clamp(36px,7vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.02;margin-top:26px}
+.sub1{color:var(--mute);font-size:18px;max-width:62ch;margin-top:16px}
+.trace{margin-top:34px}
+.trace svg{display:block;width:100%;height:120px}
+.trace path{fill:none;stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tracekey{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12.5px;color:var(--faint);margin-top:8px}
+.tracekey b{font-family:var(--mono);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:30px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.cell{background:var(--deep);padding:17px 16px}
+.cell .v{font-family:var(--mono);font-weight:600;font-size:clamp(17px,2.1vw,22px);letter-spacing:-.02em}
+.cell .k{font-size:13px;color:var(--faint);margin-top:4px;line-height:1.35}
+.cell.hl .v{color:var(--eosin)}
+
+/* blocks */
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.base{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:5px;font-family:var(--mono);font-weight:600;color:#140f1b;font-size:14px;margin-right:9px}
+.big{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.row span:first-child{color:var(--faint)}
+.row span:last-child{font-family:var(--mono);text-align:right}
+.key{margin-top:28px;background:var(--panel);border-radius:10px;padding:22px 24px}
+.key h3{color:var(--eosin)}
+.key p{color:var(--mute);margin-top:8px;max-width:76ch}
+.key strong{color:var(--ink);font-weight:600}
+.score{display:flex;gap:20px;align-items:center;margin-top:28px;background:var(--panel);border-radius:10px;padding:18px 22px}
+.score .n{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--eosin);white-space:nowrap}
+.score .n small{font-size:15px;color:var(--faint)}
+.score p{color:var(--mute);font-size:15px}
+.score strong{color:var(--ink)}
+
+/* tables */
+.tbl{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--deep)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;font-weight:600;color:var(--mute);background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.num{font-family:var(--mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+tr.self td{background:rgba(242,143,181,.10);font-weight:600}
+tr.med td{background:var(--panel);font-weight:600}
+
+/* charts */
+.chart{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px 18px 16px}
+.chart h3{font-size:16px}
+.chart .cs{font-size:13px;color:var(--faint);margin-top:2px}
+.plot{display:flex;gap:clamp(4px,1.4vw,14px);height:210px;margin-top:18px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.col .area{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.plot.down .area{justify-content:flex-start;border-top:1px solid var(--faint)}
+.plot:not(.down) .area{border-bottom:1px solid var(--faint)}
+.col .val{font-family:var(--mono);font-size:11.5px;font-weight:500;padding:4px 0;white-space:nowrap}
+.col .b{width:100%;max-width:52px;border-radius:4px 4px 0 0;background:var(--hema);transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.plot.down .b{border-radius:0 0 4px 4px;background:var(--T)}
+.col.last .b{background:var(--eosin)}
+.plot.down .col.last .b{background:#f7a297}
+.col .x{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:7px;white-space:nowrap}
+.plot.down .x{padding:0 0 7px}
+
+/* ranges */
+.ranges{margin-top:26px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:22px}
+.rg{display:grid;grid-template-columns:185px 1fr;gap:16px;align-items:center;padding:9px 0}
+.rg .l{font-size:14px;color:var(--mute);line-height:1.35}
+.rg .t{position:relative;height:30px;background:var(--panel);border-radius:4px}
+.rg .s{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#140f1b}
+.rg .p{position:absolute;top:-9px;bottom:-9px;width:2px;background:#fff}
+.rgaxis{display:grid;grid-template-columns:185px 1fr;gap:16px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.rgaxis div:last-child{display:flex;justify-content:space-between}
+
+/* meters */
+.risk{padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 190px;gap:4px 24px;align-items:center}
+.risk:first-child{border-top:none}
+.risk .nm{font-weight:600}
+.risk .why{grid-column:1/2;color:var(--mute);font-size:14.5px}
+.m{display:flex;align-items:center;gap:10px}
+.m .tr{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.m .f{height:100%;border-radius:4px;background:var(--hema);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.m .sc{font-family:var(--mono);font-size:13px;font-weight:600;width:42px;text-align:right}
+
+.col2 h3{padding-bottom:10px}
+.col2 ul{list-style:none}
+.col2 li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.col2 li strong{display:block;color:var(--ink);font-weight:600}
+.scn .prob{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.scn .tgt{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:-.03em;margin-top:8px}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:22px}
+.sl{display:grid;grid-template-columns:140px 1fr;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sl .nm{font-weight:600;font-size:15px}
+.sl .w{grid-column:1/-1;font-size:13.5px;color:var(--faint)}
+.verdict{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:36px 32px}
+.verdict .word{font-size:clamp(46px,9vw,84px);font-weight:600;font-stretch:120%;letter-spacing:-.035em;line-height:1;color:var(--warn)}
+.verdict .one{font-size:20px;font-weight:600;margin-top:14px;max-width:44ch;line-height:1.4}
+.verdict p.r{color:var(--mute);margin-top:14px;max-width:74ch}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
+.tl:first-child{border-top:none}
+.tl .d{font-family:var(--mono);font-size:13px;color:var(--hema);padding-top:2px}
+.tl p{color:var(--mute);font-size:15px}
+.tl strong{color:var(--ink)}
+ol.src{margin:20px 0 0 26px;font-size:14px;color:var(--mute);columns:2;column-gap:40px}
+ol.src li{padding:4px 0;break-inside:avoid}
+footer{padding:44px 0 64px;color:var(--mute);font-size:14.5px}
+footer p{max-width:78ch;margin-top:10px}
+footer .final{color:var(--ink);font-weight:600;font-size:16px;margin-top:22px}
+
+@media(max-width:860px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .cell:first-child{grid-column:1/-1}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .cell:last-child:nth-child(even){grid-column:1/-1}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:46px 0}
+  .g2,.g3,.g4,.scgrid{grid-template-columns:1fr}
+  .risk{grid-template-columns:1fr}
+  .rg,.rgaxis{grid-template-columns:1fr;gap:5px}
+  .rgaxis div:first-child{display:none}
+  .tl{grid-template-columns:1fr}
+  .score{flex-direction:column;align-items:flex-start;gap:8px}
+  ol.src{columns:1}
+  .trace svg{height:84px}
+  .verdict{padding:26px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="meta"><span>Nasdaq: SOPH</span><span>Healthcare / clinical genomics software</span><span>Rolle, Switzerland</span><span>Generated 2026-12-27</span></div>
+  <h1>SOPHiA GENETICS</h1>
+  <p class="sub1">Hospitals run the sequencer; SOPHiA's cloud software reads the result. Revenue is growing about 25%, losses remain large, and the share count has risen by a quarter this year.</p>
+
+  <div class="trace" aria-hidden="true">
+    <svg id="trace" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="tracekey"><span>Decorative sequencing trace. The four base colours mark the four sales regions below:</span>
+    <span><b style="color:var(--A)">A</b> EMEA</span><span><b style="color:var(--C)">C</b> North America</span><span><b style="color:var(--G)">G</b> Asia-Pacific</span><span><b style="color:var(--T)">T</b> Latin America</span></div>
+
+  <div class="strip">
+    <div class="cell hl"><div class="v">$6.62</div><div class="k">Price, close of 24 Dec 2026<sup class="c"><a href="#s8">8</a></sup></div></div>
+    <div class="cell"><div class="v">$567M</div><div class="k">Market cap<sup class="c"><a href="#s8">8</a></sup></div></div>
+    <div class="cell"><div class="v">$534M</div><div class="k">Enterprise value<sup class="c"><a href="#s8">8</a></sup></div></div>
+    <div class="cell"><div class="v">$4.01–8.98</div><div class="k">52-week range<sup class="c"><a href="#s8">8</a></sup></div></div>
+    <div class="cell"><div class="v">None</div><div class="k">Dividend; none expected<sup class="c"><a href="#s5">5</a></sup></div></div>
+    <div class="cell"><div class="v">$91.0M</div><div class="k">Revenue, 12 months to Sep 2026<sup class="c"><a href="#s9">9</a></sup></div></div>
+    <div class="cell"><div class="v">+25%</div><div class="k">Q3 2026 revenue growth<sup class="c"><a href="#s1">1</a></sup></div></div>
+    <div class="cell"><div class="v">72.8%</div><div class="k">Q3 adjusted gross margin<sup class="c"><a href="#s1">1</a></sup></div></div>
+    <div class="cell"><div class="v">−$20.3M</div><div class="k">Q3 net loss<sup class="c"><a href="#s1">1</a></sup></div></div>
+    <div class="cell"><div class="v">$93.7M</div><div class="k">Cash, 30 Sep 2026<sup class="c"><a href="#s1">1</a></sup></div></div>
+  </div>
+  <p class="note">The live price will have moved since this was generated. Tags: <span class="est">EST</span> marks this report's estimates or other people's forecasts; <span class="conf">High / Medium / Low</span> is our confidence in a conclusion. Small numbers link to sources. Dollar figures are US dollars.</p>
+</div></header>
+
+<main>
+
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">SOPHiA GENETICS sells SOPHiA DDM, a cloud platform that turns raw sequencing data into reports for cancer, rare-disease and inherited-disorder testing. Hospitals keep the sample and the sequencing in-house and use the platform for each analysis. Biopharma companies pay for data, trial support and companion-diagnostic work. The platform produced 98% of Q3 revenue.<sup class="c"><a href="#s3">3</a></sup></p>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Bull thesis in one line</h3><p>A sticky, 73%-margin software layer is growing in the mid-20s with near-zero churn, and is approaching break-even just as US and biopharma demand builds.</p></div>
+    <div class="card"><h3 class="neg">Bear thesis in one line</h3><p>After 15 years the company still loses about 89 cents per revenue dollar, funds itself with new shares, and now trades at nearly twice its recent year-end sales multiples.</p></div>
+  </div>
+  <h3 class="sub">What changed most recently</h3>
+  <p class="lede">Q3 results on 3 November showed revenue of $24.3M (+25%) and an adjusted EBITDA loss of $6.1M, down from $8.8M. Management pointed to the upper end of its $94–96M revenue guidance for 2026 and kept its target of positive adjusted EBITDA in the second half of 2027.<sup class="c"><a href="#s1">1</a></sup> Ross Muken took over as CEO on 1 July; co-founder Jurgi Camblong became Executive Chairman.<sup class="c"><a href="#s12">12</a>,<a href="#s13">13</a></sup> In June the company sold 12.1M shares at $4.75.<sup class="c"><a href="#s3">3</a></sup></p>
+
+  <div class="key"><h3>The finding that matters most: "adjusted" progress has not reached the cash line</h3>
+    <p>Over nine months, adjusted EBITDA improved by <strong>$6.2M</strong>. Over the same period the operating loss <strong>widened by $2.8M</strong>, to $55.2M, and operating cash outflow <strong>grew by $4.5M</strong>, to $32.3M.<sup class="c"><a href="#s1">1</a></sup></p>
+    <p>The gap comes largely from costs that adjusted EBITDA leaves out. Social charges on share awards, Guardant litigation, restructuring and transaction costs totalled $10.0M, against $2.4M a year earlier. That $7.6M increase is larger than the whole adjusted improvement. Some of it should fade, and social charges are partly accruals that move with the share price. Until it does, watch cash rather than the adjusted figure. <span class="conf">High confidence</span></p></div>
+
+  <div class="score"><div class="n">6<small>/10</small></div><p><strong>Analysis Complexity Score.</strong> One product and one segment keep the business simple to follow. The difficulty lies in IFRS presentation, capitalised development costs, a long list of adjustments and a changing share count.</p></div>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">The company reports a single operating segment, so margins by region or customer type are <strong>not publicly available</strong>. Revenue by region is disclosed.<sup class="c"><a href="#s3">3</a></sup></p>
+  <div class="grid g4">
+    <div class="card"><h3><span class="base" style="background:var(--A)">A</span>EMEA</h3><div class="big">$16.8M</div><p style="margin-bottom:10px">69% of Q3 revenue</p><div class="row"><span>Q3 growth</span><span>+18%</span></div><div class="row"><span>9-month growth</span><span>+22%</span></div></div>
+    <div class="card"><h3><span class="base" style="background:var(--C)">C</span>North America</h3><div class="big">$4.4M</div><p style="margin-bottom:10px">18% of Q3 revenue</p><div class="row"><span>Q3 growth</span><span>+38%</span></div><div class="row"><span>9-month growth</span><span>+37%</span></div></div>
+    <div class="card"><h3><span class="base" style="background:var(--G)">G</span>Asia-Pacific</h3><div class="big">$1.8M</div><p style="margin-bottom:10px">7% of Q3 revenue</p><div class="row"><span>Q3 growth</span><span>+29%</span></div><div class="row"><span>9-month growth</span><span>+23%</span></div></div>
+    <div class="card"><h3><span class="base" style="background:var(--T)">T</span>Latin America</h3><div class="big">$1.3M</div><p style="margin-bottom:10px">5% of Q3 revenue</p><div class="row"><span>Q3 growth</span><span>+84%</span></div><div class="row"><span>9-month growth</span><span>+25%</span></div></div>
+  </div>
+  <p class="note">Growth calculated from the revenue note in the interim accounts.<sup class="c"><a href="#s3">3</a></sup> The press release highlights +45% for North America and +33% for Asia-Pacific.<sup class="c"><a href="#s1">1</a></sup> Those do not match reported revenue; earlier releases quoted regional growth on analysis volume, which is the likely explanation. We rely on the accounts.</p>
+
+  <h3 class="sub">Where Q3 growth came from</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Market</th><th class="num">Q3 2026</th><th class="num">Q3 2025</th><th class="num">Growth</th><th class="num">Share of total growth</th></tr></thead>
+    <tbody>
+    <tr><td>United Kingdom</td><td class="num">$3.49M</td><td class="num">$1.73M</td><td class="num pos">+102%</td><td class="num">37%</td></tr>
+    <tr><td>United States</td><td class="num">$3.69M</td><td class="num">$2.62M</td><td class="num pos">+41%</td><td class="num">22%</td></tr>
+    <tr><td>EMEA excluding UK</td><td class="num">$13.28M</td><td class="num">$12.46M</td><td class="num">+7%</td><td class="num">17%</td></tr>
+    <tr><td>Rest of world</td><td class="num">$3.80M</td><td class="num">$2.65M</td><td class="num pos">+43%</td><td class="num">24%</td></tr>
+    <tr class="med"><td>Total</td><td class="num">$24.27M</td><td class="num">$19.46M</td><td class="num">+25%</td><td class="num">100%</td></tr>
+    </tbody></table></div>
+  <p class="note">Calculated from the interim accounts.<sup class="c"><a href="#s3">3</a></sup> More than half of revenue sits in EMEA outside the UK, which grew only 7% in Q3 (16% over nine months). France was flat. The US is now the largest single country, but Q3 US revenue was only about 2% above its first-half quarterly average. New US accounts need to go live for that growth to continue.</p>
+
+  <h3 class="sub">Unit economics</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="num">Latest</th><th class="num">Year earlier</th><th>What it says</th></tr></thead>
+    <tbody>
+    <tr><td>Analyses run (Q3)<sup class="c"><a href="#s2">2</a></sup></td><td class="num">117,639</td><td class="num">+19% growth</td><td>Volume is growing more slowly than revenue</td></tr>
+    <tr><td>Platform revenue per analysis <span class="est">EST</span></td><td class="num">≈$202</td><td class="num">≈$189</td><td>Richer mix; also includes biopharma revenue</td></tr>
+    <tr><td>Core genomics customers<sup class="c"><a href="#s1">1</a></sup></td><td class="num">551</td><td class="num">488</td><td>+13%, with 30 signed in Q3</td></tr>
+    <tr><td>Net dollar retention<sup class="c"><a href="#s1">1</a></sup></td><td class="num">118%</td><td class="num">108%</td><td>Existing customers spend 18% more than a year before</td></tr>
+    <tr><td>Annualised revenue churn<sup class="c"><a href="#s2">2</a></sup></td><td class="num">0.3%</td><td class="num">Not found</td><td>Customers rarely leave; the definition only counts those that stop entirely</td></tr>
+    <tr><td>Adjusted gross margin<sup class="c"><a href="#s1">1</a></sup></td><td class="num">72.8%</td><td class="num">73.1%</td><td>Slightly lower, despite scale</td></tr>
+    <tr><td>Customer acquisition cost, contract value</td><td class="num">—</td><td class="num">—</td><td>Information not publicly available</td></tr>
+    </tbody></table></div>
+  <p class="lede"><strong>Do economics improve with scale?</strong> In operating costs, yes: adjusted operating expenses were $23.7M against $23.0M a year ago while revenue rose 25%.<sup class="c"><a href="#s7">7</a></sup> In gross margin, not yet: the reported figure fell from 67.3% to 66.0% over nine months. Management blames front-loaded biopharma project costs and expects gradual improvement. <span class="conf">Medium confidence</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue has nearly doubled since 2021, a 17.6% annual growth rate to 2025. Losses have shrunk relative to revenue but hardly at all in dollars.</p>
+  <div class="grid g2">
+    <div class="chart"><h3>Revenue</h3><div class="cs">$ millions, fiscal year; TTM = 12 months to Sep 2026</div><div class="plot" data-max="105" data-v="40.5,47.6,62.4,65.2,77.3,91.0" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Quarterly revenue</h3><div class="cs">$ millions</div><div class="plot" data-max="28" data-v="17.7,17.8,18.3,19.5,21.7,21.7,23.3,24.3" data-x="4Q24,1Q25,2Q25,3Q25,4Q25,1Q26,2Q26,3Q26"></div></div>
+    <div class="chart"><h3>Loss per share</h3><div class="cs">$, IFRS basic and diluted</div><div class="plot down" data-max="1.6" data-dec="2" data-v="-1.33,-1.36,-1.22,-0.95,-1.17,-1.09" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Free cash flow</h3><div class="cs">$ millions, before capitalised development costs</div><div class="plot down" data-max="88" data-v="-60.6,-74.2,-54.7,-44.8,-36.5,-41.5" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">TTM</th></tr></thead>
+    <tbody>
+    <tr><td>Revenue</td><td class="num">40.5</td><td class="num">47.6</td><td class="num">62.4</td><td class="num">65.2</td><td class="num">77.3</td><td class="num">91.0</td></tr>
+    <tr><td>Growth</td><td class="num">42.4%</td><td class="num">17.6%</td><td class="num">31.1%</td><td class="num">4.5%</td><td class="num">18.6%</td><td class="num">24.1%</td></tr>
+    <tr><td>Gross profit</td><td class="num">25.2</td><td class="num">31.3</td><td class="num">42.9</td><td class="num">43.9</td><td class="num">52.1</td><td class="num">60.4</td></tr>
+    <tr><td>Operating income</td><td class="num">−71.4</td><td class="num">−87.8</td><td class="num">−74.8</td><td class="num">−66.6</td><td class="num">−70.9</td><td class="num">−73.7</td></tr>
+    <tr><td>Net income</td><td class="num">−73.7</td><td class="num">−87.5</td><td class="num">−79.0</td><td class="num">−62.5</td><td class="num">−79.0</td><td class="num">−81.1</td></tr>
+    <tr><td>EPS</td><td class="num">−$1.33</td><td class="num">−$1.36</td><td class="num">−$1.22</td><td class="num">−$0.95</td><td class="num">−$1.17</td><td class="num">−$1.09</td></tr>
+    <tr><td>Free cash flow</td><td class="num">−60.6</td><td class="num">−74.2</td><td class="num">−54.7</td><td class="num">−44.8</td><td class="num">−36.5</td><td class="num">−41.5</td></tr>
+    <tr class="med"><td>Gross margin</td><td class="num">62.4%</td><td class="num">65.7%</td><td class="num">68.8%</td><td class="num">67.4%</td><td class="num">67.4%</td><td class="num">66.4%</td></tr>
+    <tr><td>Operating margin</td><td class="num">−177%</td><td class="num">−185%</td><td class="num">−120%</td><td class="num">−102%</td><td class="num">−92%</td><td class="num">−81%</td></tr>
+    <tr><td>Net margin</td><td class="num">−182%</td><td class="num">−184%</td><td class="num">−127%</td><td class="num">−96%</td><td class="num">−102%</td><td class="num">−89%</td></tr>
+    <tr><td>FCF margin</td><td class="num">−150%</td><td class="num">−156%</td><td class="num">−88%</td><td class="num">−69%</td><td class="num">−47%</td><td class="num">−46%</td></tr>
+    </tbody></table></div>
+  <p class="note">Source: StockAnalysis financials, checked against company releases for 2024, 2025 and 2026.<sup class="c"><a href="#s9">9</a>,<a href="#s4">4</a>,<a href="#s1">1</a></sup> Growth rates 2021–25: revenue 17.6% a year, gross profit 19.9% a year. EPS and FCF growth rates are not meaningful because every year is negative.</p>
+
+  <div class="grid g3">
+    <div class="card"><h3>Return on equity, 2025 <span class="est">EST</span></h3><div class="big">−110%</div><p>Net loss over average equity of $71.8M.</p></div>
+    <div class="card"><h3>Return on invested capital, 2025 <span class="est">EST</span></h3><div class="big">−60%</div><p>Operating loss over average equity, borrowings and leases, untaxed.</p></div>
+    <div class="card"><h3>Revenue per employee, 2025 <span class="est">EST</span></h3><div class="big">$186k</div><p>On 415 full-time equivalents at year-end.<sup class="c"><a href="#s6">6</a></sup></p></div>
+  </div>
+
+  <div class="key"><h3>Headline free cash flow understates the burn</h3>
+    <p>Data vendors subtract only equipment purchases. SOPHiA also capitalises software development, which cost $9.4M over the last 12 months. Including that and other intangibles, free cash flow was about <strong>−$50.8M</strong>, not −$41.5M. Interest ($5.6M) and lease principal ($2.3M) sit in financing under this company's IFRS presentation and add to the drain. <span class="est">EST</span> <span class="conf">High confidence</span></p></div>
+
+  <h3 class="sub">Latest quarter: Q3 2026</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">Q3 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2025</th><th class="num">Year on year</th></tr></thead>
+    <tbody>
+    <tr><td>Revenue</td><td class="num">24.3</td><td class="num">23.3</td><td class="num">19.5</td><td class="num pos">+25% (+26% constant currency)</td></tr>
+    <tr><td>Gross margin</td><td class="num">65.7%</td><td class="num">64.6%</td><td class="num">66.3%</td><td class="num neg">−0.6 pt</td></tr>
+    <tr><td>Operating loss</td><td class="num">−17.8</td><td class="num">−20.1</td><td class="num">−17.9</td><td class="num">Flat</td></tr>
+    <tr><td>Net loss</td><td class="num">−20.3</td><td class="num">−22.4</td><td class="num">−20.0</td><td class="num neg">1% wider</td></tr>
+    <tr><td>EPS</td><td class="num">−$0.24</td><td class="num">−$0.30</td><td class="num">−$0.30</td><td class="num">Helped by more shares</td></tr>
+    <tr><td>Adjusted EBITDA</td><td class="num">−6.1</td><td class="num">−8.8</td><td class="num">−8.8</td><td class="num pos">31% better</td></tr>
+    </tbody></table></div>
+  <div class="grid g3">
+    <div class="card"><h3 class="pos">What beat</h3><p>Volume hit a record. Liquid-biopsy analyses more than doubled to 4,200. Coverage describes revenue as ahead of estimates; we could not verify the consensus figure.</p></div>
+    <div class="card"><h3 class="neg">What missed</h3><p>EPS of −$0.24 compared with a −$0.18 consensus reported by Investing.com.<sup class="c"><a href="#s18">18</a></sup> Social charges, legal costs and warrant losses all weighed.</p></div>
+    <div class="card"><h3>What guidance changed</h3><p>Revenue moved to the upper end of $94–96M, a range raised in August from $92–94M.<sup class="c"><a href="#s17">17</a></sup> The adjusted EBITDA loss stays at $29–32M. A weaker euro and franc is a Q4 risk.</p></div>
+  </div>
+  <p class="note">Implied Q4 <span class="est">EST</span>: revenue of about $26.7M at the $96M top end (+23%), and an adjusted EBITDA loss of $4.9–7.9M. Nine-month growth was 25% reported but 21% in constant currency,<sup class="c"><a href="#s1">1</a></sup> so currency supplied about four points of this year's growth.</p>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <div class="grid g2">
+    <div class="card"><h3 style="margin-bottom:10px">Position at 30 September 2026</h3>
+      <div class="row"><span>Cash</span><span>$93.7M</span></div>
+      <div class="row"><span>Borrowings (carrying value)</span><span>$48.1M</span></div>
+      <div class="row"><span>Lease liabilities</span><span>$12.9M</span></div>
+      <div class="row"><span>Net cash after leases</span><span>$32.6M</span></div>
+      <div class="row"><span>Current ratio</span><span>2.3×</span></div>
+      <div class="row"><span>Equity</span><span>$68.4M</span></div>
+      <div class="row"><span>Interest coverage</span><span>Negative</span></div>
+      <p>Source: Q3 release.<sup class="c"><a href="#s1">1</a></sup> Ratios calculated.</p></div>
+    <div class="card"><h3 style="margin-bottom:10px">The Perceptive loan</h3>
+      <div class="row"><span>Principal drawn</span><span>$50.0M</span></div>
+      <div class="row"><span>Additional commitments</span><span>$25.0M</span></div>
+      <div class="row"><span>Rate</span><span>SOFR (min 4%) + 6.25%</span></div>
+      <div class="row"><span>Maturity</span><span>May 2029</span></div>
+      <div class="row"><span>Minimum cash covenant</span><span>$3.0M</span></div>
+      <div class="row"><span>Revenue covenant</span><span>Tested quarterly</span></div>
+      <p>Secured on substantially all assets; the company reports full compliance.<sup class="c"><a href="#s3">3</a>,<a href="#s2">2</a></sup> At a minimum of 10.25%, this is expensive debt.</p></div>
+  </div>
+  <p class="lede"><strong>Runway.</strong> Cash covers about 1.8 years of the last 12 months' $50.8M burn, or about 1.6 years after interest and leases. <span class="est">EST</span> The extra $25M facility would extend that, and burn should fall if guidance holds. Management says cash is sufficient for its long-term goals.<sup class="c"><a href="#s7">7</a></sup> We think another raise is avoidable but not unlikely. <span class="conf">Medium confidence</span></p>
+
+  <h3 class="sub">Capital returns run in reverse</h3>
+  <div class="grid g2">
+    <div class="chart"><h3>Shares outstanding are climbing</h3><div class="cs">Millions; weighted average, final bar is actual at 30 Sep 2026</div><div class="plot" data-max="98" data-dec="0" data-v="55,64,65,66,68,85.7" data-x="2021,2022,2023,2024,2025,Sep 26"></div></div>
+    <div class="card"><h3>25% more shares in nine months</h3><p>Outstanding shares rose from 68.5M to 85.7M.<sup class="c"><a href="#s3">3</a></sup> The June offering added 12.1M at $4.75, and an at-the-market programme sold 3.1M for $15.7M net. Awards and option exercises supplied most of the rest.</p><p>There are no dividends, and we found no evidence of buybacks. Share-based pay cost about $16.2M over 12 months, or 18% of revenue. <span class="est">EST</span></p><p>Market value has risen 79% since year-end 2025. The share price has risen about 43%. <span class="est">EST</span> New shares explain the difference.</p></div>
+  </div>
+  <div class="score"><div class="n">5<small>/10</small></div><p><strong>Financial Strength Score.</strong> Net cash and an unused facility buy time. Costly secured debt, continued burn and reliance on equity markets keep the score at the midpoint.</p></div>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">With no earnings, enterprise value to sales is the usable yardstick. SOPH trades at 5.9× trailing sales, 17% above the median of eight listed peers. Its growth is also faster than the peer median: 24% against 15%.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Company</th><th class="num">Market cap</th><th class="num">Revenue growth</th><th class="num">Gross margin</th><th class="num">EV/Revenue</th><th class="num">EV/EBITDA</th><th class="num">P/E</th><th class="num">FCF yield</th></tr></thead>
+    <tbody>
+    <tr class="self"><td>SOPHiA GENETICS</td><td class="num">$0.57B</td><td class="num">24.1%</td><td class="num">66.4%</td><td class="num">5.9×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−7.3%</td></tr>
+    <tr><td>Guardant Health</td><td class="num">$23.88B</td><td class="num">41.7%</td><td class="num">65.2%</td><td class="num">19.2×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−1.0%</td></tr>
+    <tr><td>Adaptive Biotechnologies</td><td class="num">$5.15B</td><td class="num">17.9%</td><td class="num">46.2%</td><td class="num">17.3×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−0.2%</td></tr>
+    <tr><td>Tempus AI</td><td class="num">$12.14B</td><td class="num">36.6%</td><td class="num">64.5%</td><td class="num">8.4×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−1.1%</td></tr>
+    <tr><td>Schrödinger</td><td class="num">$1.82B</td><td class="num">4.8%</td><td class="num">58.5%</td><td class="num">5.8×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−6.4%</td></tr>
+    <tr><td>Veracyte</td><td class="num">$2.80B</td><td class="num">17.5%</td><td class="num">74.2%</td><td class="num">4.3×</td><td class="num">22.7×</td><td class="num">22.7×</td><td class="num">5.8%</td></tr>
+    <tr><td>Certara</td><td class="num">$1.65B</td><td class="num">13.3%</td><td class="num">62.4%</td><td class="num">4.1×</td><td class="num">17.1×</td><td class="num">n/m</td><td class="num">4.8%</td></tr>
+    <tr><td>NeoGenomics</td><td class="num">$2.37B</td><td class="num">11.1%</td><td class="num">44.8%</td><td class="num">3.4×</td><td class="num">117.6×</td><td class="num">n/m</td><td class="num">−1.2%</td></tr>
+    <tr><td>Myriad Genetics</td><td class="num">$0.55B</td><td class="num">−2.6%</td><td class="num">68.3%</td><td class="num">0.8×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−6.1%</td></tr>
+    <tr class="med"><td>Peer median</td><td class="num">$2.59B</td><td class="num">15.4%</td><td class="num">63.4%</td><td class="num">5.0×</td><td class="num">22.7×</td><td class="num">n/m</td><td class="num">−1.0%</td></tr>
+    </tbody></table></div>
+  <p class="note">Prices at 24 Dec 2026; trailing 12 months.<sup class="c"><a href="#s20">20</a></sup> n/m = negative or not shown. EV/EBITDA median covers only the three peers with a figure. None is a pure match: most run central labs, while Schrödinger and Certara sell software to drug developers. SOPH's FCF yield would be −9.0% including capitalised development.</p>
+
+  <div class="grid g2">
+    <div class="chart"><h3>Against its own history</h3><div class="cs">EV/sales at year-end; 2022 omitted because EV was negative<sup class="c"><a href="#s10">10</a></sup></div><div class="plot" data-max="18" data-u="×" data-v="15.6,3.1,2.2,3.9,5.9" data-x="2021,2023,2024,2025,Now"></div></div>
+    <div class="card"><h3>Expensive against its recent past</h3><p>The 2023–25 year-end average is 3.0×. Today's 5.9× is almost double that. Faster growth and a clearer route to break-even justify part of the change.</p><p>On forecasts, the stock trades at 5.6× 2026 revenue of $95.6M and 4.5× the $118.8M shown for 2027.<sup class="c"><a href="#s11">11</a></sup> <span class="est">EST</span> Simply Wall St's undated check put a fair price-to-sales ratio at 2.8× against 4.7× at the time, and said it lacked the data for a cash-flow valuation.<sup class="c"><a href="#s19">19</a></sup></p></div>
+  </div>
+
+  <h3 class="sub">Our fair-value range: $5.10 to $7.40 <span class="est">EST</span> <span class="conf">Low confidence</span></h3>
+  <div class="ranges" role="img" aria-label="Price ranges against the current price of 6.62 dollars. 52-week range 4.01 to 8.98. Our fair value 5.10 to 7.40. Our scenarios 3.10 to 9.20. Analyst targets 7.00 to 14.00.">
+    <div class="rg"><div class="l">52-week trading range</div><div class="t"><div class="s" style="left:26.7%;width:33.2%;background:var(--faint)"><span>4.01</span><span>8.98</span></div><div class="p" style="left:44.1%"></div></div></div>
+    <div class="rg"><div class="l">Our fair-value range</div><div class="t"><div class="s" style="left:34%;width:15.3%;background:var(--eosin)"><span>5.1</span><span>7.4</span></div><div class="p" style="left:44.1%"></div></div></div>
+    <div class="rg"><div class="l">Our bear to bull scenarios</div><div class="t"><div class="s" style="left:20.7%;width:40.6%;background:var(--hema)"><span>3.1</span><span>9.2</span></div><div class="p" style="left:44.1%"></div></div></div>
+    <div class="rg"><div class="l">Analyst targets (average 9.75)</div><div class="t"><div class="s" style="left:46.7%;width:46.6%;background:var(--C)"><span>7.00</span><span>14.00</span></div><div class="p" style="left:44.1%"></div></div></div>
+    <div class="rgaxis"><div></div><div><span>$0</span><span>$5</span><span>$10</span><span>$15</span></div></div>
+    <p class="note">White line = $6.62, the 24 Dec close.</p>
+  </div>
+  <p class="lede"><strong>Assumptions.</strong> 2027 revenue of $118M, valued at 3.75–5.5× sales, plus $15M net cash after another year of burn, divided by 90M shares. The multiple range brackets today's peer median and stays above SOPH's 2023–25 average.</p>
+  <p class="lede"><strong>Why we sit below the analysts.</strong> Five analysts rate the stock a buy, with targets of $7 to $14.<sup class="c"><a href="#s11">11</a></sup> TD Cowen, Guggenheim, BTIG and Craig-Hallum also underwrote the June offering.<sup class="c"><a href="#s14">14</a></sup> We allow for further dilution and do not assume the multiple expands again.</p>
+  <div class="key"><h3>What has to be true for $6.62 to make sense?</h3>
+    <p>To earn 12% a year for five years, the share price must reach about $11.70. With 100M shares, that is roughly $1.2B of equity value. At 4–5× sales, SOPHiA would need <strong>$233–292M of revenue in 2031</strong>, which means growing <strong>20–25% every year</strong> while turning profitable. The company is growing at that rate now. It averaged 17.6% from 2021 to 2025. <span class="est">EST</span></p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Leadership</h3><p><strong>Ross Muken, CEO</strong> since 1 July 2026. Joined in 2021 as CFO, added the COO role in 2023 and became President in 2024. Former Evercore ISI analyst.<sup class="c"><a href="#s13">13</a></sup></p><p><strong>Jurgi Camblong, Executive Chairman.</strong> Co-founded the company in 2011 and ran it until July. He remains a full-time executive.</p><p><strong>George Cardoza, CFO.</strong> The Chief Medical and Product Officer, Philippe Menu, left his role in September.<sup class="c"><a href="#s2">2</a></sup></p></div>
+    <div class="card"><h3>Ownership</h3>
+      <div class="row" style="margin-top:10px"><span>Alychlo NV</span><span>8.2%</span></div>
+      <div class="row"><span>Generation Investment Mgmt</span><span>7.9%</span></div>
+      <div class="row"><span>aMoon Ventures</span><span>6.2%</span></div>
+      <div class="row"><span>Royce &amp; Associates</span><span>4.5%</span></div>
+      <div class="row"><span>Jurgi Camblong</span><span>3.9%</span></div>
+      <div class="row"><span>All individual insiders</span><span>8.6%</span></div>
+      <p>Simply Wall St, 24 Dec 2026.<sup class="c"><a href="#s15">15</a></sup> The annual report showed directors and officers at 6.8% in February, on a different definition and share count.<sup class="c"><a href="#s6">6</a></sup></p></div>
+    <div class="card"><h3>Board and voting</h3><p>The June AGM release names eight directors. The company says a majority are independent and all committees are fully independent. Terms last one year, and a rotating Lead Independent Director role is new.<sup class="c"><a href="#s12">12</a></sup></p><p>There is one share class, but no holder may vote more than 15% of registered capital. The board can refuse to register larger stakes, and changing these rules takes a two-thirds vote.<sup class="c"><a href="#s5">5</a></sup> These terms discourage a takeover.</p></div>
+    <div class="card"><h3>Capital allocation and insider signals</h3><p>Spending has gone into the platform rather than acquisitions. The $519M accumulated deficit at the end of 2025 has built a $91M revenue business, and holders from the $18 IPO in 2021 are down about 63%.</p><p>Muken and Cardoza each bought 20,000 shares on 6 November, after results.<sup class="c"><a href="#s15">15</a></sup> Their small December sales covered tax on vesting awards.<sup class="c"><a href="#s21">21</a></sup> In February, about a third of Camblong's shares were pledged against loans.<sup class="c"><a href="#s6">6</a></sup></p></div>
+  </div>
+  <p class="lede">The annual report describes indemnification agreements with insiders and a review policy; we found no related-party transactions with disclosed amounts.<sup class="c"><a href="#s6">6</a></sup> We did not read every note to the accounts. The company follows some home-country governance rules as a foreign private issuer, and expects to lose emerging-growth status by 31 December 2026, which should bring stricter reporting duties.<sup class="c"><a href="#s5">5</a></sup></p>
+  <div class="score"><div class="n">6<small>/10</small></div><p><strong>Governance Score.</strong> One share class, annual elections and an orderly succession help. The founder staying as an executive chairman, the 15% voting cap and pledged shares count against it.</p></div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity. Scores are our opinion, where 10 is most severe.</p>
+  <div style="margin-top:22px" id="risklist">
+    <div class="risk" data-s="8"><div class="nm">Cash burn and dilution</div><div class="why">About $50.8M a year leaves the business before interest and leases. Another raise would spread any success over more shares.</div></div>
+    <div class="risk" data-s="8"><div class="nm">Competition</div><div class="why">The company names Tempus, Roche, Caris, Illumina, Qiagen, Agilent and Thermo Fisher among its competitors.<sup class="c"><a href="#s5">5</a></sup> Most have far greater resources, and some sell the instruments its customers use.</div></div>
+    <div class="risk" data-s="7"><div class="nm">Valuation</div><div class="why">At 5.9× sales, a return to the 2023–25 average of 3.0× would roughly halve the price even if revenue holds.</div></div>
+    <div class="risk" data-s="7"><div class="nm">Execution and go-live timing</div><div class="why">Large accounts take 6–9 months from signature to revenue.<sup class="c"><a href="#s7">7</a></sup> Slow validation work delays growth that is already in expectations.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Margins and cost</div><div class="why">Reported gross margin fell this year despite scale. Break-even in 2027 depends on costs staying flat while revenue grows over 20%.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Technology disruption</div><div class="why">Cheaper sequencing and general-purpose AI could make variant interpretation a commodity, or let labs build their own tools.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Guardant patent litigation</div><div class="why">European courts refused an injunction in January and July 2026, on grounds that did not finally settle infringement or validity. UK claims on two patents remain, and damages sought are unspecified. No provision is recorded.<sup class="c"><a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s16">16</a></sup></div></div>
+    <div class="risk" data-s="6"><div class="nm">Regulation</div><div class="why">US products are sold for research use only.<sup class="c"><a href="#s5">5</a></sup> Tighter FDA or European diagnostic rules could add cost or limit how hospitals use the platform.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Currency and macro</div><div class="why">About 70% of revenue comes from EMEA, and a large share of staff are there. Dollar strength cuts reported growth; hospital budgets and tariffs add uncertainty.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Leverage</div><div class="why">$50M of secured debt at 10.25% or more carries revenue and cash covenants. A sharp slowdown would hand influence to the lender.</div></div>
+    <div class="risk" data-s="4"><div class="nm">Customer and partner concentration</div><div class="why">One distributor supplied $8.7M in 2025,<sup class="c"><a href="#s6">6</a></sup> about 11% of revenue by our calculation. Key cancer tests also depend on the partnership with Memorial Sloan Kettering.</div></div>
+    <div class="risk" data-s="4"><div class="nm">Key people</div><div class="why">A first-time public-company CEO is six months into the role, and the product head has just left. The founder's continued presence softens this.</div></div>
+    <div class="risk" data-s="3"><div class="nm">Tax and reporting status</div><div class="why">Swiss tax losses of $440M expire by 2032,<sup class="c"><a href="#s6">6</a></sup> so much may go unused. US holders should also check passive-foreign-investment-company status each year.</div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div style="margin-top:20px">
+    <div class="tl"><div class="d">January 2027 (possible)</div><p><strong>Preliminary 2026 results.</strong> Last year's came on 12 January.<sup class="c"><a href="#s22">22</a></sup> We found no confirmed date for this cycle. First 2027 guidance could arrive at the same time.</p></div>
+    <div class="tl"><div class="d">Early March 2027 (likely)</div><p><strong>Q4 and full-year results.</strong> Inferred from the 3 March 2026 release; not confirmed. <span class="est">EST</span></p></div>
+    <div class="tl"><div class="d">First half 2027</div><p><strong>Large US accounts go live.</strong> Northwell, Igenomix and a West Coast health system should ramp up, along with a rare-disease expansion worth over $2M a year.<sup class="c"><a href="#s7">7</a></sup></p></div>
+    <div class="tl"><div class="d">During 2027</div><p><strong>Biopharma milestones.</strong> Two AstraZeneca companion-diagnostic programmes and a bladder-cancer AI project with a top-10 drug maker.</p></div>
+    <div class="tl"><div class="d">Date not found</div><p><strong>UK patent case.</strong> Trial preparation is under way on the remaining Guardant claims.</p></div>
+    <div class="tl"><div class="d">Second half 2027</div><p><strong>Positive adjusted EBITDA.</strong> The commitment on which management will be judged.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Would confirm the thesis</h3><p>2027 guidance of $118M or more. Quarterly operating cash outflow below $7M. US revenue above $4.5M a quarter. Net dollar retention holding at 115% or better.</p></div>
+    <div class="card"><h3 class="neg">Would break the thesis</h3><p>Constant-currency growth below 18%. Another equity raise before break-even. Adjusted gross margin under 72%. The 2027 profit target slipping.</p></div>
+  </div>
+  <p class="note">Thresholds are ours. Management said about 95% of projected 2027 growth is already covered or signed.<sup class="c"><a href="#s7">7</a></sup> That is encouraging but unaudited, and it depends on go-live timing.</p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative 12-month values, not forecasts. All use 90M shares. <span class="est">EST</span> <span class="conf">Low confidence</span></p>
+  <div class="grid g3 scn">
+    <div class="card"><h3 class="neg">Bear</h3><div class="tgt">$3.10</div><div class="prob">25% probability · −53%</div><p>2027 revenue of $108M (+13%) as go-lives slip and Europe stays slow. The market pays 2.5× sales, near the 2024 low, with $10M net cash left.</p></div>
+    <div class="card"><h3>Base</h3><div class="tgt">$6.10</div><div class="prob">50% probability · −8%</div><p>2027 revenue of $118M (+23%), in line with consensus. The multiple settles at 4.5×, and break-even arrives in the second half as planned. Net cash is $15M.</p></div>
+    <div class="card"><h3 class="pos">Bull</h3><div class="tgt">$9.20</div><div class="prob">25% probability · +39%</div><p>2027 revenue of $125M (+31%) as US accounts and biopharma deliver together. Investors pay 6.5×, and net cash holds at $20M.</p></div>
+  </div>
+  <p class="lede">The probability-weighted value is about <strong>$6.10</strong>, 8% below the last price. On these assumptions, the likely outcomes are close to priced in.</p>
+</div></section>
+
+<section id="bullbear"><div class="wrap">
+  <h2>Bull versus bear</h2>
+  <div class="grid g2 col2">
+    <div class="card"><h3 class="pos">Bull case</h3><ul>
+      <li><strong>Growth recovered from 4.5% in 2024 to 25%</strong>It shows demand returned after a weak year, not just a one-quarter bounce.</li>
+      <li><strong>Net dollar retention rose from 108% to 118%</strong>Existing customers alone could deliver high-teens growth at low selling cost.</li>
+      <li><strong>Annualised churn is 0.3%</strong>Once a lab validates the workflow, switching is slow and costly, so revenue lasts.</li>
+      <li><strong>Adjusted operating costs rose only 3% while revenue rose 25%</strong>That operating leverage is what makes break-even in 2027 plausible.</li>
+      <li><strong>US revenue is up 41% and liquid-biopsy volume has doubled</strong>Both are large markets where SOPHiA starts from a small base.</li>
+      <li><strong>AstraZeneca signed two companion-diagnostic programmes</strong>Drug-maker validation can pull the platform into more hospitals.</li>
+    </ul></div>
+    <div class="card"><h3 class="neg">Bear case</h3><ul>
+      <li><strong>Operating cash outflow grew 16% over nine months</strong>The improvement investors are paying for has not yet reached the bank account.</li>
+      <li><strong>Shares outstanding rose 25% in 2026</strong>Holders own a smaller slice, and the June sale was 28% below today's price.</li>
+      <li><strong>EMEA outside the UK grew 7% in Q3</strong>More than half the business is growing slowly, so a few markets must carry the rest.</li>
+      <li><strong>Reported gross margin fell to 66.0% from 67.3%</strong>Software businesses should gain margin with scale; this one has yet to show it.</li>
+      <li><strong>EV/sales has almost doubled from its 2023–25 average</strong>Good news is already in the price, leaving less room for error.</li>
+      <li><strong>$50M of debt costs at least 10.25%</strong>Interest absorbs about $6.6M a year, or 7% of revenue, before any profit reaches holders.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Ten categories, equally weighted, each out of 10. The sum is the score out of 100. These are opinions.</p>
+  <div class="scgrid" id="scores">
+    <div class="sl" data-s="6"><div class="nm">Business quality</div><div class="w">Recurring use, low churn, limited scale</div></div>
+    <div class="sl" data-s="6"><div class="nm">Competitive moat</div><div class="w">Switching costs are real; rivals are bigger</div></div>
+    <div class="sl" data-s="6"><div class="nm">Management</div><div class="w">Raised guidance; new CEO still to be tested</div></div>
+    <div class="sl" data-s="6"><div class="nm">Governance</div><div class="w">One share class, but a 15% voting cap</div></div>
+    <div class="sl" data-s="5"><div class="nm">Financial strength</div><div class="w">Net cash against steady burn</div></div>
+    <div class="sl" data-s="8"><div class="nm">Growth</div><div class="w">Mid-20s, helped somewhat by currency</div></div>
+    <div class="sl" data-s="2"><div class="nm">Profitability</div><div class="w">−81% operating margin</div></div>
+    <div class="sl" data-s="5"><div class="nm">Valuation</div><div class="w">Inside our fair-value range, upper half</div></div>
+    <div class="sl" data-s="2"><div class="nm">Capital returns</div><div class="w">No payouts; heavy share issuance</div></div>
+    <div class="sl" data-s="4"><div class="nm">Risk profile</div><div class="w">Higher is safer; funding is the main concern</div></div>
+  </div>
+  <div class="verdict">
+    <div class="word">Neutral</div>
+    <div class="mono" style="margin-top:12px;color:var(--mute)">Overall 50 / 100 · opinion · <span class="conf">Medium confidence</span></div>
+    <p class="one">The business is improving faster than its cash flow, and the price already reflects the improvement.</p>
+    <p class="r">SOPHiA has a useful product, loyal customers and growth that has clearly picked up. At $6.62 the shares sit in the upper half of our $5.10–7.40 range, and our weighted scenarios come out slightly below the price. The headline progress relies on adjustments that hide rising cash costs. Another year of evidence could settle the matter either way. Falling cash burn without a new share sale would be the strongest reason to become more positive.</p>
+    <p class="r"><strong class="pos">Biggest reason bulls may be right:</strong> with 118% retention, almost no churn and flat adjusted costs, break-even in 2027 may need little more than existing customers going live on schedule.</p>
+    <p class="r"><strong class="neg">Biggest reason bears may be right:</strong> cash outflow is still growing, so holders may fund the final stretch through further dilution.</p>
+  </div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <h2>Sources and gaps</h2>
+  <p class="lede">Company filings take priority over data vendors and news. Web pages were read on 27 December 2026.</p>
+  <ol class="src">
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/0001840706/000184070626000350/sophiageneticssaex993q32026.htm">Q3 2026 results release, SEC 6-K exhibit 99.3</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/0001840706/000184070626000350/sophiageneticssaex992q32026.htm">Q3 2026 management discussion, exhibit 99.2</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/0001840706/000184070626000350/sophiageneticssaex991q32026.htm">Q3 2026 interim financial statements, exhibit 99.1</a></li>
+    <li id="s4"><a href="https://www.stocktitan.net/news/SOPH/sop-hi-a-genetics-reports-fourth-quarter-and-full-year-2025-yf33ef65ae6f.html">Full-year 2025 results release</a></li>
+    <li id="s5"><a href="https://www.sec.gov/Archives/edgar/data/1840706/000184070626000006/soph-20251231.htm">Form 20-F for 2025</a></li>
+    <li id="s6"><a href="https://www.sec.gov/Archives/edgar/data/1840706/000184070626000005/a2025swissannualreport.htm">2025 Swiss annual report</a></li>
+    <li id="s7"><a href="https://www.fool.com/earnings/call-transcripts/2026/11/03/sophia-soph-q3-2026-earnings-call-transcript/">Q3 2026 earnings call transcript</a></li>
+    <li id="s8"><a href="https://stockanalysis.com/stocks/soph/statistics/">StockAnalysis: price and statistics</a></li>
+    <li id="s9"><a href="https://stockanalysis.com/stocks/soph/financials/">StockAnalysis: financials</a></li>
+    <li id="s10"><a href="https://stockanalysis.com/stocks/soph/financials/ratios/">StockAnalysis: historical ratios</a></li>
+    <li id="s11"><a href="https://stockanalysis.com/stocks/soph/forecast/">StockAnalysis: analyst targets and forecasts</a></li>
+    <li id="s12"><a href="https://ir.sophiagenetics.com/2026-06-22-SOPHiA-GENETICS-Publishes-Results-of-the-2026-Annual-General-Meeting">2026 annual general meeting results</a></li>
+    <li id="s13"><a href="https://ir.sophiagenetics.com/2026-06-10-SOPHiA-GENETICS-Confirms-Leadership-Transition-Ahead-of-2026-Annual-General-Meeting">Leadership transition release</a></li>
+    <li id="s14"><a href="https://ir.sophiagenetics.com/2026-06-16-SOPHiA-GENETICS-Announces-Pricing-of-50-Million-Public-Offering-of-Ordinary-Shares">June 2026 share offering pricing</a></li>
+    <li id="s15"><a href="https://simplywall.st/stocks/us/healthcare/nasdaq-soph/sophia-genetics/ownership">Simply Wall St: ownership</a></li>
+    <li id="s16"><a href="https://www.juve-patent.com/cases/sophia-genetics-and-bristows-head-off-pi-at-local-division-paris/">JUVE Patent: Paris injunction ruling</a></li>
+    <li id="s17"><a href="https://www.sophiagenetics.com/news/second-quarter-2026-results/">Q2 2026 results release</a></li>
+    <li id="s18"><a href="https://ca.investing.com/news/stock-market-news/earnings-call-transcript-sophia-genetics-misses-q3-2026-eps-shares-slip-premarket-93CH-4925772">Investing.com: Q3 EPS against consensus</a></li>
+    <li id="s19"><a href="https://simplywall.st/stocks/us/healthcare/nasdaq-soph/sophia-genetics/valuation">Simply Wall St: valuation</a></li>
+    <li id="s20">StockAnalysis peer statistics: <a href="https://stockanalysis.com/stocks/gh/statistics/">GH</a>, <a href="https://stockanalysis.com/stocks/adpt/statistics/">ADPT</a>, <a href="https://stockanalysis.com/stocks/tem/statistics/">TEM</a>, <a href="https://stockanalysis.com/stocks/sdgr/statistics/">SDGR</a>, <a href="https://stockanalysis.com/stocks/vcyt/statistics/">VCYT</a>, <a href="https://stockanalysis.com/stocks/cert/statistics/">CERT</a>, <a href="https://stockanalysis.com/stocks/neo/statistics/">NEO</a>, <a href="https://stockanalysis.com/stocks/mygn/statistics/">MYGN</a></li>
+    <li id="s21"><a href="https://kalkine.com/news/announcements/cardoza-sells-774-sophia-genetics-shares-at-693">Kalkine: December insider sales</a></li>
+    <li id="s22"><a href="https://sophiagenetics.com/news/preliminary-fourth-quarter-and-full-year-2025-financial-results-initiates-2026-guidance-and-announces-executive-transition-plan">Preliminary 2025 results and 2026 guidance</a></li>
+  </ol>
+  <h3 class="sub">What we could not confirm</h3>
+  <p class="lede">Several long documents (the 20-F, the annual report, the management discussion and the call transcript) were only partly readable in full; some points above rest on extracts or summaries of the remainder. Segment margins, contract values, acquisition costs, the UK trial date and the current revenue-covenant threshold were not found. The company's cash-flow figures for 2024 were recast after an accounting policy change, so older vendor data may differ.</p>
+  <p class="lede">Sources also differ on net proceeds from the June offering: $53.1M in the notes and $53.5M in the cash-flow statement.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="mono">Generated 2026-12-27 (UTC) · prompt version 06fcfe1 · prices at 24 Dec 2026 close</p>
+  <p>The author is not a licensed financial advisor. Scores, fair-value ranges, scenarios and the verdict are opinions, not recommendations tailored to you.</p>
+  <p class="final">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  var pending = [];
+  function grow(el, prop, val){
+    if(still){ el.style[prop] = val; return; }
+    el.style[prop] = '0'; pending.push([el, prop, val]);
+  }
+  function make(cls, text){
+    var d = document.createElement('div'); d.className = cls;
+    if(text !== undefined) d.textContent = text;
+    return d;
+  }
+  // bar charts
+  document.querySelectorAll('.plot').forEach(function(p){
+    var v = p.dataset.v.split(',').map(Number), x = p.dataset.x.split(','), max = +p.dataset.max;
+    var down = p.classList.contains('down'), dec = p.dataset.dec === undefined ? 1 : +p.dataset.dec, u = p.dataset.u || '';
+    p.setAttribute('role','img');
+    p.setAttribute('aria-label', x.map(function(l,i){ return l + ': ' + v[i] + u; }).join(', '));
+    v.forEach(function(n,i){
+      var col = make('col' + (i === v.length-1 ? ' last' : ''));
+      var area = make('area'), b = make('b');
+      var val = make('val', (n < 0 ? '−' : '') + Math.abs(n).toFixed(dec) + u), lab = make('x', x[i]);
+      if(down){ area.append(b, val); col.append(lab, area); }
+      else { area.append(val, b); col.append(area, lab); }
+      p.append(col);
+      grow(b, 'height', (Math.abs(n)/max*150).toFixed(1) + 'px');
+    });
+  });
+  // score meters
+  document.querySelectorAll('[data-s]').forEach(function(r){
+    var s = +r.dataset.s, m = make('m'), tr = make('tr'), f = make('f');
+    if(r.classList.contains('risk')) f.style.background = s >= 7 ? 'var(--T)' : s >= 5 ? 'var(--G)' : 'var(--A)';
+    tr.append(f); m.append(tr, make('sc', s + '/10'));
+    r.querySelector('.nm').after(m);
+    grow(f, 'width', s*10 + '%');
+  });
+  if(!still){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        io.unobserve(e.target);
+        pending.forEach(function(t){ if(e.target.contains(t[0])) t[0].style[t[1]] = t[2]; });
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.plot,[data-s]').forEach(function(el){ io.observe(el); });
+  }
+  // decorative four-colour sequencing trace
+  var svg = document.getElementById('trace'), seq = 'GATTACAGCCTGAAGTCCATGGCTAACGTTCAGGATCCTA', step = 1000/seq.length;
+  ['A','C','G','T'].forEach(function(base, k){
+    var d = '';
+    for(var px = 0; px <= 1000; px += 2){
+      var y = 2 + 2*Math.sin(px/17 + k*2);
+      for(var i = 0; i < seq.length; i++){
+        if(seq[i] !== base) continue;
+        var dx = (px - (i+.5)*step)/(step*.36);
+        if(Math.abs(dx) < 4) y += (62 + 36*Math.sin(i*2.3 + k))*Math.exp(-dx*dx);
+      }
+      d += (px ? 'L' : 'M') + px + ' ' + (116 - y).toFixed(1);
+    }
+    var path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d); path.style.stroke = 'var(--' + base + ')';
+    svg.append(path);
+  });
+})();
+</script>
+</body>
+</html>
