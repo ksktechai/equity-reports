@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=avgo; name=Avgo; generated=2026-12-27; prompt=3665b1c -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broadcom Stock Analysis · AVGO</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --bg:#0b1113;--bg2:#0f171a;--panel:#141e22;--panel2:#1a272c;--line:#29383e;
+  --ink:#eef3f2;--ink2:#c5d0d0;--mute:#93a3a5;
+  --cu:#e2905a;--cu2:#f3b48a;--teal:#5dbdb0;--slate:#8aa6d6;--green:#62c98f;--red2:#ff8478;--amber:#edbd55;
+  --disp:'Archivo','Helvetica Neue',Arial,sans-serif;--mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}p{max-width:74ch}b,strong{font-weight:650;color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,17,19,.96);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:13px;padding-bottom:13px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--cu2)}
+/* hero: a die floorplan drawn to revenue scale */
+.hero{padding:60px 0 54px;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.top>*{min-width:0}
+.tick{font:500 13px/1.5 var(--mono);color:var(--ink2)}
+h1{font-size:clamp(50px,8.6vw,92px);font-weight:750;font-stretch:115%;line-height:.95;letter-spacing:-.035em;margin:16px 0 20px}
+.log{font-size:clamp(18px,2.1vw,21px);line-height:1.45;color:var(--ink2)}
+.asof{font:400 13px/1.6 var(--mono);color:var(--mute);margin-top:18px}
+.pkg{position:relative;padding:20px;background:#1c2a26;border:1px solid #34483f;border-radius:4px}
+.pkg::before,.pkg::after{content:"";position:absolute;background:repeating-linear-gradient(90deg,var(--cu) 0 7px,transparent 7px 16px);height:6px;left:20px;right:20px}
+.pkg::before{top:7px}.pkg::after{bottom:7px}
+.die{display:grid;grid-template-columns:54.4fr 45.6fr;grid-template-rows:65fr 35fr;gap:4px;height:370px;background:#060a0b;padding:4px}
+.die div{padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#0b1113;min-width:0;font-size:14px;line-height:1.35;font-weight:550}
+.die .ai{grid-row:1/3;background:repeating-linear-gradient(0deg,transparent 0 21px,rgba(11,17,19,.13) 21px 22px),repeating-linear-gradient(90deg,transparent 0 21px,rgba(11,17,19,.13) 21px 22px),var(--cu)}
+.die .sw{background:var(--slate)}.die .na{background:var(--teal)}
+.die b{display:block;color:#0b1113;font-size:clamp(26px,3.6vw,42px);line-height:1;font-stretch:112%;letter-spacing:-.03em;font-weight:750}
+.die .na b,.die .sw b{font-size:clamp(23px,2.7vw,31px)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}
+.strip div{background:var(--bg2);padding:17px 18px}
+.strip dt,.k{font-size:13.5px;color:var(--mute)}
+.strip dd{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-top:5px}
+.strip small{display:block;font-size:13px;line-height:1.45;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:5px}
+.adv{margin-top:20px;font-size:14px;color:var(--mute);max-width:88ch}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(29px,4.2vw,42px);font-weight:720;font-stretch:110%;line-height:1.08;letter-spacing:-.025em;margin-bottom:14px}
+h3{font-size:18px;font-weight:650;line-height:1.35;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17.5px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:86ch}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}.mt{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:21px}
+.card h3{margin:0 0 6px}.card p,.card li{font-size:15px;color:var(--ink2)}
+.big{font-size:33px;font-weight:720;line-height:1.1;letter-spacing:-.025em;margin:7px 0 5px}
+.est,.op,.conf{font:600 11px/1 var(--mono);padding:3px 5px;border-radius:2px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#3a2f12;color:var(--amber)}.op{background:#1e2e46;color:#a9c1ea}.conf{border:1px solid #46585e;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:4px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px;color:var(--cu2)}.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#33241b;color:var(--ink);font-weight:650}tr.med td{background:var(--panel2);font-weight:650}
+table.txt td{white-space:normal;text-align:left;min-width:135px;vertical-align:top}table.txt th{text-align:left}
+.up{color:var(--green)}.dn{color:var(--red2)}
+.bars{display:flex;align-items:flex-end;gap:12px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:12.5px;color:var(--mute);min-width:0}
+.bars b{display:block;font:500 13px var(--mono);margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.6px);background:var(--cu);margin-bottom:8px;transform-origin:bottom}
+.bars i.e{background:repeating-linear-gradient(45deg,var(--cu) 0 3px,#4a3222 3px 8px)}
+.bars i.t{background:var(--teal)}.bars i.s{background:var(--slate)}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:650}
+.meter .r span:last-child{font:600 14px/1.8 var(--mono);white-space:nowrap}
+.meter p{font-size:14.5px;color:var(--mute);margin:2px 0 9px}
+.track{height:7px;background:#25343a;overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:var(--red2);transform-origin:left}
+.track i.a{background:var(--amber)}.track i.g{background:var(--green)}
+.ff{margin-top:46px;position:relative}
+.ff .row{display:grid;grid-template-columns:225px 1fr;align-items:center;min-height:54px;font-size:14.5px}
+.ff .row small{display:block;color:var(--mute);font-size:13px}
+.ff .lane{position:relative;height:20px;background:#1c292e}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:#566a72}
+.ff .lane i.me{background:var(--cu)}
+.ff .px{position:absolute;top:-10px;bottom:22px;left:225px;right:0;pointer-events:none}
+.ff .px u{position:absolute;left:39.7%;top:0;bottom:0;border-left:2px solid var(--ink);text-decoration:none}
+.ff .px span{position:absolute;top:-21px;left:-32px;font:600 13px var(--mono);white-space:nowrap}
+.ff .ax{margin-left:225px;display:flex;justify-content:space-between;font:400 12.5px/22px var(--mono);color:var(--mute)}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:var(--green)}.bear h3{color:var(--red2)}
+.verdict{background:#2c1f17;border:1px solid #6b452d;border-radius:4px;padding:44px 40px;margin-top:8px}
+.verdict .rate{font-size:clamp(62px,12vw,128px);font-weight:760;font-stretch:118%;line-height:.95;letter-spacing:-.045em;margin:14px 0 20px;color:var(--cu2)}
+.verdict .line{font-size:21px;line-height:1.42;font-weight:550;max-width:36em;margin-bottom:18px;color:var(--ink)}
+.verdict p{color:#e6d9d0}.verdict h3{margin:0 0 6px}
+.verdict .g2{margin-top:28px}.verdict .g2>div{background:rgba(0,0,0,.27);padding:20px;border-radius:4px}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font-size:84px;font-weight:760;line-height:1;letter-spacing:-.045em}.score small{font-size:28px;color:var(--mute);letter-spacing:0}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}footer p{margin-top:14px}
+footer .end{font-size:16px;color:var(--ink);font-weight:650;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .bars i,.track i{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.top{grid-template-columns:1fr;gap:34px}.g3,.g4,.strip{grid-template-columns:1fr 1fr}.cols{columns:1}.die{height:310px}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:30px 22px}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}.ff .lane{margin-top:6px}
+  .bars{gap:7px}.bars b{font-size:12px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip div{padding:14px}.strip dd{font-size:21px}.die div{padding:11px;font-size:13px}}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="tick">NASDAQ: AVGO. Semiconductors and infrastructure software</div>
+      <h1>Broadcom</h1>
+      <p class="log">Custom AI chips have doubled Broadcom's revenue in a year. A few AI labs drive the next leg, and Broadcom is now guaranteeing part of the financing behind their purchases.</p>
+      <p class="asof">Price as of the December 24, 2026 close. Report generated 2026-12-27 (UTC). The live price will have moved.</p>
+    </div>
+    <div>
+      <div class="pkg"><div class="die" role="img" aria-label="Fiscal 2026 revenue drawn to scale as a chip floorplan: AI chips 58 billion dollars, infrastructure software 31.6 billion, other chips 16.9 billion">
+        <div class="ai"><span>AI chips</span><span><b>$58.0B</b>54% of revenue, up 188%</span></div>
+        <div class="sw"><span>Infrastructure software</span><span><b>$31.6B</b>30%, up 17%</span></div>
+        <div class="na"><span>Other chips</span><span><b>$16.9B</b>16%, about flat</span></div>
+      </div></div>
+      <p class="note">Fiscal 2026 revenue of $106.5B, with each block's area drawn to scale.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup> Other chips is calculated by subtraction.</p>
+    </div>
+  </div>
+  <dl class="strip">
+    <div><dt>Share price</dt><dd>$398.38</dd><small>Up 14% over 52 weeks<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Market cap</dt><dd>$1.91T</dd><small>4.78B shares<sup><a href="#s3">3</a>,<a href="#s4">4</a></sup></small></div>
+    <div><dt>Enterprise value</dt><dd>$1.93T</dd><small>As calculated by StockAnalysis<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>52-week range</dt><dd>$278–$495</dd><small>Now about 20% below the high<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>P/E on FY2027 consensus</dt><dd>20.2×</dd><small>Adjusted EPS. 42.8× trailing GAAP<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></small></div>
+    <div><dt>Revenue, FY2026</dt><dd>$106.5B</dd><small class="up">+67% year over year<sup><a href="#s1">1</a></sup></small></div>
+    <div><dt>Free cash flow, FY2026</dt><dd>$45.3B</dd><small>42.5% of revenue<sup><a href="#s1">1</a></sup></small></div>
+    <div><dt>Dividend yield</dt><dd>0.72%</dd><small>$2.88 annualised<sup><a href="#s4">4</a></sup></small></div>
+  </dl>
+  <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate and <span class="op">OPINION</span> marks a judgment. Fiscal 2026 ended November 1, 2026, so it is also the latest twelve months. Per-share data is adjusted for the 10-for-1 split of July 2024.</p>
+  <p class="adv"><b>Conflict to note:</b> this report was written by Claude, an AI model made by Anthropic. Anthropic is a major Broadcom customer and is discussed below.</p>
+</div></header>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">Broadcom designs custom AI processors, which it calls XPUs, and the Ethernet chips that link them. It also sells VMware and other infrastructure software. Chips now bring in 70% of revenue, while software earns the higher margin.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>AI chip revenue is guided to more than double to $125B in fiscal 2027, and the shares trade near 20 times that year's expected earnings.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>That growth depends on a few AI labs raising huge sums. If their funding or demand slips, Broadcom loses sales while its guarantees come due.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <ul class="pts sub">
+    <li><b>December 9: results beat and the AI outlook rose.</b> Q4 revenue grew 97% to $35.4B.<sup><a href="#s1">1</a></sup> Management raised its fiscal 2027 AI outlook from $115B to $125B.<sup><a href="#s2">2</a></sup></li>
+    <li><b>The same call: no restatement of 2028 targets.</b> In September, CEO Hock Tan cited $230B of fiscal 2028 AI revenue and EPS above $30.<sup><a href="#s7">7</a></sup> In December he called momentum strong but declined to repeat either number.<sup><a href="#s2">2</a></sup></li>
+    <li><b>After results: a sharp rally.</b> The shares gained about 20% in six trading days.<sup><a href="#s8">8</a></sup></li>
+    <li><b>December 22–24: export controls.</b> Congress passed tighter chip export rules,<sup><a href="#s9">9</a></sup> and President Trump said he would sign them.<sup><a href="#s10">10</a></sup></li>
+  </ul>
+  <div class="call"><h3>Two different earnings figures</h3>
+    <p>GAAP EPS for fiscal 2026 was $9.31, while Broadcom's adjusted figure was $11.72.<sup><a href="#s1">1</a></sup> The main gaps are $7.9B of acquisition amortisation and $8.3B of stock pay. Excluding the amortisation is reasonable because it uses no cash. Stock pay is a real cost to shareholders, so this report treats adjusted EPS as somewhat generous.</p></div>
+  <h3>Analysis Complexity Score: 8/10 <span class="op">OPINION</span></h3>
+  <p class="sub">The accounts are clear. The difficulty lies in forecasting a handful of customers, and in valuing guarantees that barely existed a year ago.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Customers bring a chip architecture, and Broadcom turns it into a manufacturable product, arranges supply and sells the finished chips. TSMC makes the vast majority of its wafers.<sup><a href="#s3">3</a></sup></p>
+  <div class="tw" tabindex="0" role="region" aria-label="Segment table"><table>
+    <thead><tr><th>Segment, FY2026</th><th>Revenue</th><th>% of total</th><th>Growth</th><th>Operating margin</th><th>FY2025 margin</th></tr></thead>
+    <tbody>
+      <tr><td>Semiconductor solutions</td><td>$74.9B</td><td>70%</td><td class="up">+103%</td><td>61.0%</td><td>57.6%</td></tr>
+      <tr><td>&nbsp;&nbsp;of which AI</td><td>$58.0B</td><td>54%</td><td class="up">+188%</td><td>Not disclosed</td><td>Not disclosed</td></tr>
+      <tr><td>&nbsp;&nbsp;of which other</td><td>$16.9B</td><td>16%</td><td>About +1% <span class="est">EST</span></td><td>Not disclosed</td><td>Not disclosed</td></tr>
+      <tr><td>Infrastructure software</td><td>$31.6B</td><td>30%</td><td class="up">+17%</td><td>81.3%</td><td>76.8%</td></tr>
+      <tr class="hl"><td>Total</td><td>$106.5B</td><td>100%</td><td>+67%</td><td>51.4% GAAP</td><td>39.9% GAAP</td></tr>
+    </tbody></table></div>
+  <p class="note">Segment data from the 10-K and results release;<sup><a href="#s1">1</a>,<a href="#s3">3</a></sup> AI revenue from the call.<sup><a href="#s2">2</a></sup> Segment margins exclude $16.7B of unallocated costs. Growth in other chips uses fiscal 2025 AI revenue of $20.2B.<sup><a href="#s6">6</a></sup></p>
+  <div class="card mt"><h3>AI chip revenue by fiscal year, $B</h3><div class="bars an">
+    <div><b>20.2</b><i style="--h:9"></i>FY25</div><div><b>58</b><i style="--h:25"></i>FY26</div><div><b>125</b><i class="e" style="--h:54"></i>FY27 outlook</div><div><b>230</b><i class="e" style="--h:100"></i>FY28, stated in Sept.</div></div>
+    <p class="note">Hatched bars are management outlooks, not results.<sup><a href="#s2">2</a>,<a href="#s7">7</a></sup> The FY28 figure was not repeated in December.</p></div>
+  <h3>The customers behind the outlook</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="AI customer table"><table class="txt">
+    <thead><tr><th>Customer</th><th>What management said in September<sup><a href="#s7">7</a></sup></th></tr></thead>
+    <tbody>
+      <tr><td>Anthropic</td><td>1 gigawatt of Google-designed TPUs in 2026, another 5 in 2027 and 10 more in 2028.</td></tr>
+      <tr><td>OpenAI</td><td>1.3 gigawatts of its Jalapeño chip in 2027 and over 5 gigawatts in 2028.</td></tr>
+      <tr><td>Meta</td><td>3 gigawatts of its MTIA chips through 2028.</td></tr>
+      <tr><td>Google</td><td>TPU purchases in the "multi-tens of billions" of dollars a year.</td></tr>
+    </tbody></table></div>
+  <p class="note">Taken from a published partial transcript. Tan cautioned that actual production may come in below the gigawatt total.</p>
+  <h3>Geography and unit economics</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Shipment destination</td><td>Taiwan 24%, Singapore 21%, China including Hong Kong 14%<sup><a href="#s3">3</a></sup></td><td>Where goods are delivered, not where demand sits. China was 17% in fiscal 2025.</td></tr>
+      <tr><td>Chip gross margin, Q4</td><td>About 65%<sup><a href="#s2">2</a></sup></td><td>Well below software, so faster chip growth pulls the group figure down.</td></tr>
+      <tr><td>Software gross margin, Q4</td><td>94%<sup><a href="#s2">2</a></sup></td><td>Software is the cash base beneath the AI business.</td></tr>
+      <tr><td>Subscriptions and services</td><td>$21.0B, 20% of revenue<sup><a href="#s3">3</a></sup></td><td>The recurring share is shrinking as chips grow.</td></tr>
+      <tr><td>Contracted backlog</td><td>$186.0B, with about 35% due within 12 months<sup><a href="#s11">11</a></sup></td><td>About $65B, or 36% of fiscal 2027 consensus revenue <span class="est">EST</span>. The definition leaves out some orders.</td></tr>
+      <tr><td>Revenue per employee</td><td>$3.4M<sup><a href="#s4">4</a></sup></td><td>High, because manufacturing is outsourced.</td></tr>
+      <tr><td>VMware retention and churn</td><td>Information not publicly available</td><td>Management reported double-digit growth in recurring revenue without giving churn.<sup><a href="#s2">2</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> Operating profit does. Gross margin falls as custom chips grow, but overheads barely move, so operating margin has held near 66–67% on an adjusted basis. <span class="conf">Confidence: High</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue more than tripled in four years. VMware, bought in November 2023, drove the fiscal 2024 jump, and AI chips drove fiscal 2026.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $B</h3><div class="bars"><div><b>33.2</b><i style="--h:31"></i>FY22</div><div><b>35.8</b><i style="--h:34"></i>FY23</div><div><b>51.6</b><i style="--h:48"></i>FY24</div><div><b>63.9</b><i style="--h:60"></i>FY25</div><div><b>106.5</b><i style="--h:100"></i>FY26</div></div></div>
+    <div class="card"><h3>GAAP diluted EPS, $</h3><div class="bars"><div><b>2.65</b><i class="s" style="--h:28"></i>FY22</div><div><b>3.30</b><i class="s" style="--h:35"></i>FY23</div><div><b>1.23</b><i class="s" style="--h:13"></i>FY24</div><div><b>4.77</b><i class="s" style="--h:51"></i>FY25</div><div><b>9.31</b><i class="s" style="--h:100"></i>FY26</div></div></div>
+    <div class="card"><h3>Free cash flow, $B</h3><div class="bars"><div><b>16.3</b><i class="t" style="--h:36"></i>FY22</div><div><b>17.6</b><i class="t" style="--h:39"></i>FY23</div><div><b>19.4</b><i class="t" style="--h:43"></i>FY24</div><div><b>26.9</b><i class="t" style="--h:59"></i>FY25</div><div><b>45.3</b><i class="t" style="--h:100"></i>FY26</div></div></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Five-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026 (TTM)</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>33,203</td><td>35,819</td><td>51,574</td><td>63,887</td><td>106,531</td></tr>
+      <tr><td>Revenue growth</td><td>21.0%</td><td>7.9%</td><td>44.0%</td><td>23.9%</td><td>66.7%</td></tr>
+      <tr><td>Gross profit</td><td>22,095</td><td>24,690</td><td>32,509</td><td>43,294</td><td>73,013</td></tr>
+      <tr><td>Operating income</td><td>14,225</td><td>16,207</td><td>13,463</td><td>25,484</td><td>54,742</td></tr>
+      <tr><td>Net income</td><td>11,495</td><td>14,082</td><td>5,895</td><td>23,126</td><td>45,466</td></tr>
+      <tr><td>Diluted EPS</td><td>$2.65</td><td>$3.30</td><td>$1.23</td><td>$4.77</td><td>$9.31</td></tr>
+      <tr><td>Free cash flow</td><td>16,312</td><td>17,633</td><td>19,414</td><td>26,914</td><td>45,281</td></tr>
+      <tr><td>Gross margin</td><td>66.5%</td><td>68.9%</td><td>63.0%</td><td>67.8%</td><td>68.5%</td></tr>
+      <tr><td>Operating margin</td><td>42.8%</td><td>45.2%</td><td>26.1%</td><td>39.9%</td><td>51.4%</td></tr>
+      <tr><td>Net margin</td><td>34.6%</td><td>39.3%</td><td>11.4%</td><td>36.2%</td><td>42.7%</td></tr>
+      <tr><td>Free cash flow margin</td><td>49.1%</td><td>49.2%</td><td>37.6%</td><td>42.1%</td><td>42.5%</td></tr>
+      <tr><td>Return on invested capital</td><td>25.6%</td><td>31.3%</td><td>11.1%</td><td>20.4%</td><td>35.2%</td></tr>
+      <tr><td>Return on equity</td><td>48.2%</td><td>60.3%</td><td>13.5%</td><td>31.1%</td><td>46.9%</td></tr>
+    </tbody></table></div>
+  <p class="note">GAAP results from Broadcom filings.<sup><a href="#s1">1</a>,<a href="#s3">3</a>,<a href="#s12">12</a></sup> FY2022 EPS, FY2022–24 free cash flow and all returns are from StockAnalysis.<sup><a href="#s13">13</a></sup> Its gross and operating profit are higher because it treats some amortisation and one-off costs differently; this report uses the filed figures. Margins are calculated. FY2025 includes a $2.1B one-time tax benefit.</p>
+  <div class="grid g4 mt">
+    <div class="card"><p class="k">Revenue CAGR, FY22–26</p><div class="big">33.8%</div></div>
+    <div class="card"><p class="k">Operating income CAGR</p><div class="big">40.1%</div></div>
+    <div class="card"><p class="k">GAAP EPS CAGR</p><div class="big">36.9%</div></div>
+    <div class="card"><p class="k">Free cash flow CAGR</p><div class="big">29.1%</div></div>
+  </div>
+  <h3>Latest reported quarter: Q4 fiscal 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Fourth quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q4 FY26</th><th>Q3 FY26</th><th>Quarter change</th><th>Q4 FY25</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>35,442</td><td>29,591</td><td class="up">+19.8%</td><td>18,015</td><td class="up">+96.7%</td></tr>
+      <tr><td>Operating income, GAAP</td><td>19,436</td><td>15,955</td><td class="up">+21.8%</td><td>7,508</td><td class="up">+158.9%</td></tr>
+      <tr><td>Operating income, adjusted</td><td>23,551</td><td>20,095</td><td class="up">+17.2%</td><td>11,921</td><td class="up">+97.6%</td></tr>
+      <tr><td>Gross margin, adjusted</td><td>72.6%</td><td>75.0%</td><td class="dn">−2.4 pts</td><td>77.9%</td><td class="dn">−5.3 pts</td></tr>
+      <tr><td>Diluted EPS, GAAP</td><td>$3.22</td><td>$2.68</td><td class="up">+20.1%</td><td>$1.74</td><td class="up">+85.1%</td></tr>
+      <tr><td>Diluted EPS, adjusted</td><td>$3.91</td><td>$3.32</td><td class="up">+17.8%</td><td>$1.95</td><td class="up">+100.5%</td></tr>
+      <tr><td>Free cash flow</td><td>13,344</td><td>13,665</td><td class="dn">−2.3%</td><td>7,466</td><td class="up">+78.7%</td></tr>
+    </tbody></table></div>
+  <p class="note">From the results release.<sup><a href="#s1">1</a></sup> Q3 adjusted EPS is calculated from net income and share count.</p>
+  <div class="grid g3 mt">
+    <div class="card bull"><h3>What beat</h3><p>Revenue topped Broadcom's $34.8B guidance.<sup><a href="#s2">2</a></sup> AI revenue of $22.3B beat its $21.7B guidance.<sup><a href="#s7">7</a></sup> Software beat by $0.2B.<sup><a href="#s2">2</a></sup></p></div>
+    <div class="card bear"><h3>What disappointed</h3><p>Gross margin kept falling, and free cash flow slipped from Q3 despite higher sales. Management also declined to restate its 2028 targets.</p></div>
+    <div class="card"><h3>What guidance says</h3><p>Q1 revenue of $38.7B, up 100%, including $26.0B from AI.<sup><a href="#s1">1</a></sup> Gross margin falls to about 71%, with operating margin steady near 66%.<sup><a href="#s2">2</a></sup></p></div>
+  </div>
+  <div class="card mt"><h3>AI chip revenue by quarter, $B</h3><div class="bars an">
+    <div><b>6.5</b><i style="--h:25"></i>Q4 25</div><div><b>8.4</b><i style="--h:32"></i>Q1 26</div><div><b>10.6</b><i style="--h:41"></i>Q2 26</div><div><b>16.7</b><i style="--h:64"></i>Q3 26</div><div><b>22.3</b><i style="--h:86"></i>Q4 26</div><div><b>26.0</b><i class="e" style="--h:100"></i>Q1 27 guide</div></div>
+    <p class="note">Q3 and Q4 FY26 as reported.<sup><a href="#s2">2</a>,<a href="#s7">7</a></sup> Q4 FY25 and Q1 FY26 are derived from stated growth rates, and Q2 FY26 by subtraction from the $58B total <span class="est">EST</span>.</p></div>
+  <div class="call"><h3>Working capital is absorbing cash</h3><p>Receivables rose from $7.1B to $19.9B in a year. Measured against quarterly sales, that is about 51 days, up from 36 <span class="est">EST</span>. Inventory rose from $2.3B to $5.7B.<sup><a href="#s1">1</a></sup> Growth explains much of this, but one customer reportedly makes up 68% of receivables.<sup><a href="#s11">11</a></sup></p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">Reported debt is comfortable. The commitments that sit outside it are growing much faster and deserve more attention.</p>
+  <div class="grid g4">
+    <div class="card"><p class="k">Cash</p><div class="big">$28.6B</div><p>November 1, 2026</p></div>
+    <div class="card"><p class="k">Total debt, principal</p><div class="big">$58.8B</div><p>Fixed rate, average 4% coupon</p></div>
+    <div class="card"><p class="k">Net debt</p><div class="big">$30.2B</div><p>About 0.5× EBITDA <span class="est">EST</span></p></div>
+    <div class="card"><p class="k">Interest coverage</p><div class="big">18.2×</div><p>GAAP operating income over interest</p></div>
+  </div>
+  <p class="note">From filings and the call;<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup> net debt and coverage are calculated.</p>
+  <ul class="pts sub">
+    <li><b>Liquidity:</b> Broadcom has a $7.5B revolving credit line<sup><a href="#s3">3</a></sup> and reportedly no scheduled principal repayments in fiscal 2027.<sup><a href="#s11">11</a></sup></li>
+    <li><b>Credit rating:</b> S&amp;P affirmed A− with a stable outlook in November, having earlier dropped its positive outlook over AI customer risk. Fitch rates it A− with a positive outlook.<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <h3>Commitments beyond the debt line</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Commitments table"><table class="txt">
+    <thead><tr><th>Item</th><th>Size</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Residual value guarantees</td><td>$1.5B now, about $50B expected by the end of fiscal 2027<sup><a href="#s2">2</a></sup></td><td>Broadcom covers part of the loss if leased AI hardware is worth less than expected. Exposure declines over five-year leases.</td></tr>
+      <tr><td>Purchase commitments</td><td>$130.5B, of which $96.5B falls in fiscal 2028<sup><a href="#s11">11</a></sup></td><td>These secure supply, but become a burden if orders shrink. Management expects customer deposits to offset most prepayments.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td>Customer loan facility</td><td>Up to $15.7B, nothing drawn at year-end<sup><a href="#s11">11</a></sup></td><td>Broadcom could end up funding a customer's purchases directly.</td></tr>
+    </tbody></table></div>
+  <p class="note">Purchase commitments and the loan facility come from two secondary summaries of the 10-K that agree with each other. The filing's own notes could not be opened.</p>
+  <div class="call"><h3>Why the guarantees matter</h3><p>The expected $50B exposure equals about 58% of consensus fiscal 2027 free cash flow <span class="est">EST</span>. Management considers a payout unlikely.<sup><a href="#s3">3</a></sup> The concern is timing: guarantees would be called in the same AI downturn that cut chip orders. <span class="conf">Confidence: Medium</span></p></div>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Dividends and repurchases, $B</h3><div class="bars"><div><b>15.5</b><i class="t" style="--h:68"></i>FY22</div><div><b>15.3</b><i class="t" style="--h:67"></i>FY23</div><div><b>22.2</b><i class="t" style="--h:98"></i>FY24</div><div><b>17.5</b><i class="t" style="--h:77"></i>FY25</div><div><b>22.7</b><i class="t" style="--h:100"></i>FY26</div></div></div>
+    <div class="card"><h3>Diluted shares, billions</h3><div class="bars"><div><b>4.23</b><i class="s" style="--h:85"></i>FY22</div><div><b>4.27</b><i class="s" style="--h:85"></i>FY23</div><div><b>4.79</b><i class="s" style="--h:96"></i>FY24</div><div><b>4.85</b><i class="s" style="--h:97"></i>FY25</div><div><b>4.88</b><i class="s" style="--h:98"></i>FY26</div></div></div>
+  </div>
+  <p class="note">Cash returns from StockAnalysis, including shares withheld for tax.<sup><a href="#s13">13</a></sup> Share counts from filings;<sup><a href="#s1">1</a>,<a href="#s12">12</a></sup> FY24 is derived from net income and EPS.</p>
+  <p class="sub"><b>Dividend:</b> the quarterly rate rose 11% to $0.72,<sup><a href="#s1">1</a></sup> which management calls the 16th straight annual increase.<sup><a href="#s2">2</a></sup> Dividends used 27% of free cash flow.</p>
+  <p class="sub"><b>Buybacks:</b> Broadcom retired 25 million shares for $8.45B in fiscal 2026, about $338 each.<sup><a href="#s3">3</a></sup> The share count still rose, because stock awards outpaced repurchases. A new $20B authorisation runs through 2027.<sup><a href="#s1">1</a></sup></p>
+  <h3>Financial Strength Score: 8/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Cash generation and low net debt support a high score. The guarantees and supply commitments cost it two points. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">Broadcom looks expensive on past results and close to peers on expected earnings. The case rests on whether those expectations are met.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>EV / EBITDA</th><th>Trailing P/E</th><th>Forward P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Broadcom</td><td>$1,906B</td><td>66.7%</td><td>74.2%</td><td>18.2×</td><td>30.3×</td><td>42.8×</td><td>20.2×</td><td>2.4%</td></tr>
+      <tr><td>Nvidia</td><td>$3,410B</td><td>93.3%</td><td>74.9%</td><td>9.3×</td><td>13.9×</td><td>15.2×</td><td>9.8×</td><td>4.4%</td></tr>
+      <tr><td>AMD</td><td>$797B</td><td>41.9%</td><td>56.0%</td><td>17.4×</td><td>70.9×</td><td>104.3×</td><td>31.9×</td><td>0.9%</td></tr>
+      <tr><td>Marvell</td><td>$141B</td><td>35.1%</td><td>52.5%</td><td>13.5×</td><td>45.1×</td><td>100.6×</td><td>21.4×</td><td>1.3%</td></tr>
+      <tr><td>Qualcomm</td><td>$176B</td><td>−2.6%</td><td>53.1%</td><td>4.3×</td><td>17.4×</td><td>13.0×</td><td>17.1×</td><td>4.9%</td></tr>
+      <tr><td>Texas Instruments</td><td>$268B</td><td>20.3%</td><td>60.2%</td><td>13.2×</td><td>25.6×</td><td>38.1×</td><td>25.6×</td><td>2.7%</td></tr>
+      <tr><td>Oracle</td><td>$377B</td><td>27.5%</td><td>61.9%</td><td>6.8×</td><td>13.4×</td><td>20.5×</td><td>13.3×</td><td>−11.5%</td></tr>
+      <tr class="med"><td>Peer median</td><td></td><td>31.3%</td><td>58.1%</td><td>11.3×</td><td>21.5×</td><td>29.3×</td><td>19.2×</td><td>2.0%</td></tr>
+      <tr><td>Broadcom vs median</td><td></td><td>+35 pts</td><td>+16 pts</td><td>+61%</td><td>+41%</td><td>+46%</td><td>+5%</td><td>+0.4 pts</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, December 24, 2026 closes;<sup><a href="#s4">4</a>,<a href="#s15">15</a></sup> medians are calculated. Broadcom's gross margin here uses that site's definition, not GAAP. Qualcomm's trailing P/E is flattered by a tax benefit. Oracle is included as a software peer.</p>
+  <p class="sub"><b>Nvidia is the awkward comparison.</b> It is growing faster, earns a similar gross margin and trades at about half Broadcom's forward multiple. Buyers of Broadcom are paying for more durable growth, and that has yet to be proven.</p>
+  <h3>Against its own history: forward P/E at fiscal year-end</h3>
+  <div class="card"><div class="bars an"><div><b>11.7</b><i class="s" style="--h:27"></i>FY22</div><div><b>18.8</b><i class="s" style="--h:43"></i>FY23</div><div><b>28.6</b><i class="s" style="--h:65"></i>FY24</div><div><b>44.0</b><i class="s" style="--h:100"></i>FY25</div><div><b>18.8</b><i class="s" style="--h:43"></i>FY26</div><div><b>20.2</b><i style="--h:46"></i>Now</div></div>
+    <p class="note">Today's multiple is in the lower half of its five-year range. Trailing GAAP P/E was 17.1, 24.6, 133.8, 75.5 and 34.2 at the same dates, against 42.8 now.<sup><a href="#s13">13</a></sup> VMware amortisation distorts those figures.</p></div>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$398.38</span></u></div>
+    <div class="row"><div>52-week range<small>$278–$495</small></div><div class="lane"><i style="--l:15.6;--w:43.4"></i></div></div>
+    <div class="row"><div>This report: FY2027 earnings<small>$325–$564, midpoint $435</small></div><div class="lane"><i class="me" style="--l:25;--w:47.8"></i></div></div>
+    <div class="row"><div>This report: FY2028 check<small>$225–$550, midpoint $418</small></div><div class="lane"><i class="me" style="--l:5;--w:65"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$350–$690, average $502</small></div><div class="lane"><i style="--l:30;--w:68"></i></div></div>
+    <div class="ax"><span>$200</span><span>$325</span><span>$450</span><span>$575</span><span>$700</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>FY2027 adjusted EPS (analyst low, average, high)</td><td>$18.08</td><td>$19.75</td><td>$21.69</td></tr>
+      <tr><td>P/E applied</td><td>18×</td><td>22×</td><td>26×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$325</td><td>$435</td><td>$564</td></tr>
+      <tr><td>FY2028 adjusted EPS (author's low and middle, consensus high)</td><td>$18.00</td><td>$26.00</td><td>$30.81</td></tr>
+      <tr><td>P/E applied, then discounted one year at 12%</td><td>14×</td><td>18×</td><td>20×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$225</td><td>$418</td><td>$550</td></tr>
+    </tbody></table></div>
+  <p class="note">Consensus EPS from StockAnalysis;<sup><a href="#s5">5</a></sup> its $30.81 is labelled "next year" and is taken here as FY2028. Multiples and the discount rate are the author's assumptions. The FY2028 middle case sits below consensus because Broadcom would not restate its target. <span class="conf">Confidence: Low to Medium</span></p>
+  <h3>Outside estimates are more optimistic</h3>
+  <p class="sub">The average of 51 analysts is $502, with 48 rating the shares a buy or strong buy. The spread is wide: J.P. Morgan is at $600 and Bank of America at $425.<sup><a href="#s5">5</a></sup> Morningstar cut its fair value from $650 to $625, keeping a wide moat and a high uncertainty rating.<sup><a href="#s16">16</a></sup> Its figure uses 20 times fiscal 2028 earnings, so it relies on the outlook this report discounts.</p>
+  <div class="call"><h3>What has to be true at $398?</h3><p>To earn 12% over the next year, the shares must reach about $446. At 17 times earnings, that takes fiscal 2028 EPS near $26, more than double fiscal 2026 and about 87% of the $30 Tan cited in September <span class="est">EST</span>. If the multiple fell to 14, EPS would need to reach about $32, above his target.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">Hock Tan has run the company since 2006 and built it through acquisitions. The board is mostly independent, but his pay is extreme.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Chief executive</td><td>Hock Tan, 74 when the 2026 proxy was filed. The board wants to retain him through fiscal 2030.<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>Chief financial officer</td><td>Amie Thuener joined from Alphabet and took over from the retiring Kirsten Spears in June 2026.<sup><a href="#s17">17</a></sup></td></tr>
+      <tr><td>Board</td><td>Seven of eight nominees in 2026 were classed as independent, with annual elections and majority voting. The chair and CEO roles are separate.<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>Chair</td><td>Henry Samueli, a co-founder of the original Broadcom, has chaired since 2018. He has pledged 16.2M shares as loan security under an exception to the company's ban.<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>2025 CEO pay</td><td>$205.3M, almost all in one stock award.<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>Say on pay</td><td>92% support in the 2025 vote,<sup><a href="#s6">6</a></sup> which came before that award was granted. The 2026 result was not found.</td></tr>
+      <tr><td>Insider ownership</td><td>1.09% of shares.<sup><a href="#s4">4</a></sup> Tan recently sold about $17M of stock.<sup><a href="#s18">18</a></sup></td></tr>
+      <tr><td>Voting structure</td><td>The balance sheet shows one line of common stock, and no dual-class structure was found.<sup><a href="#s1">1</a></sup> The proxy's voting section could not be opened to confirm.</td></tr>
+      <tr><td>Related-party transactions</td><td>Not reviewed. That section of the proxy could not be opened.</td></tr>
+    </tbody></table></div>
+  <div class="call"><h3>The CEO's AI targets already look easy</h3><p>Tan's 2025 award pays in full if AI revenue reaches $90B over any four quarters from fiscal 2028 to 2030, and triple at $120B.<sup><a href="#s6">6</a></sup> Broadcom now expects $125B in fiscal 2027, before the measurement period even starts. At today's price, the maximum award would be worth about $730M <span class="est">EST</span>.</p></div>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">The VMware purchase looks successful so far. Software margin reached 81%, and debt has fallen from $68.9B at the end of fiscal 2024<sup><a href="#s19">19</a></sup> to $58.8B. Return on invested capital has recovered from 11% to 35%. The costs were a larger share count and strained relations with some VMware customers and partners.</p>
+  <h3>Governance Score: 6/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Board structure and shareholder rights are sound. Outsized pay, soft targets, the pledged shares and reliance on one leader hold the score back. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Customer concentration</span><span>9/10</span></div><p>Five end customers made up about half of revenue, up from about 40%.<sup><a href="#s3">3</a></sup> A delay at one lab could move the whole company.</p><div class="track"><i style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>AI spending cycle and macro</span><span>8/10</span></div><p>The outlook needs customers to keep raising outside capital. Chip cycles have often ended with orders cut quickly.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Customer financing (company-specific)</span><span>8/10</span></div><p>Guarantees may grow from $1.5B to about $50B in a year,<sup><a href="#s2">2</a></sup> tying Broadcom's balance sheet to its customers' success.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competition and customer dual-sourcing</span><span>8/10</span></div><p>Shares fell 11% on November 20 after an analyst said Google had cut 2027 orders for some Broadcom-designed TPUs by about 20% in favour of MediaTek. Google has not confirmed it.<sup><a href="#s20">20</a></sup></p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>7/10</span></div><p>At 18 times trailing revenue, a cut to fiscal 2028 expectations would hit both earnings and the multiple.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Gross margin</span><span>7/10</span></div><p>Adjusted gross margin fell from 77.9% to 72.6% in a year, with 71% guided. Overheads can absorb this only for so long.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Execution and supply</span><span>7/10</span></div><p>Doubling output again depends on TSMC wafers, scarce memory, and enough powered data centres to house the chips.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Export controls and geopolitics</span><span>6/10</span></div><p>China received 14% of shipments and Taiwan 24%.<sup><a href="#s3">3</a></sup> China has threatened countermeasures to the new export bill.<sup><a href="#s9">9</a></sup></p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Key person</span><span>6/10</span></div><p>Strategy and customer relationships centre on Tan. The board says it reviews succession yearly but has named no successor.<sup><a href="#s6">6</a></sup></p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>5/10</span></div><p>Better general-purpose GPUs, or more efficient AI models, could reduce the need for custom chips.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>VMware regulation and customer loss</span><span>5/10</span></div><p>European cloud group CISPE filed an EU antitrust complaint in March. Broadcom disputes it, and no ruling was found.<sup><a href="#s21">21</a></sup></p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Reported debt</span><span>3/10</span></div><p>Net debt is about half a year of EBITDA, and all borrowings are at fixed rates.</p><div class="track"><i class="g" style="--w:30"></i></div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Around early January 2027</td><td>Export-control bill signing</td><td>The detail will show how much China revenue is at risk.</td></tr>
+      <tr><td>Early March 2027 <span class="est">EST</span></td><td>Q1 fiscal 2027 results</td><td>Tests the $26.0B AI and 71% gross margin guidance. No date is confirmed; last year's report was on March 4.</td></tr>
+      <tr><td>Spring 2027 <span class="est">EST</span></td><td>Annual meeting and proxy</td><td>Vote on executive pay. The 2026 meeting was in April.</td></tr>
+      <tr><td>Through fiscal 2027</td><td>Fourth major XPU customer reaches volume<sup><a href="#s2">2</a></sup></td><td>Would spread the risk across more customers.</td></tr>
+      <tr><td>Late 2027</td><td>Tomahawk 7 network switch<sup><a href="#s2">2</a></sup></td><td>Supports the networking side, which serves the wider AI market.</td></tr>
+      <tr><td>No fixed date</td><td>Google's TPU supplier choices</td><td>Any confirmed shift to MediaTek or Marvell would weaken the moat.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>The $230B AI target for fiscal 2028 is restated</li><li>Gross margin settles at 70% or higher</li><li>Customer deposits cover supply prepayments</li><li>Top-five share of revenue stops rising</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>The $125B AI outlook for fiscal 2027 is cut</li><li>Adjusted operating margin falls below 62%</li><li>Guarantees run well past $50B, or one is called</li><li>A major AI lab delays deployments or struggles to raise money</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values about 12 months out, based on fiscal 2028 earnings. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 30% probability</h3><div class="big">$204</div><p class="dn">−49% from $398.38</p><ul class="pts"><li>EPS of $17 at 12 times earnings</li><li>AI labs cut or delay orders after 2027</li><li>Some guarantees are called and margins shrink</li></ul></div>
+    <div class="card"><h3>Base: 45% probability</h3><div class="big">$459</div><p class="up">+15% from $398.38</p><ul class="pts"><li>EPS of $27 at 17 times earnings</li><li>Fiscal 2027 AI outlook met, 2028 short of target</li><li>Lower gross margin offset by flat overheads</li></ul></div>
+    <div class="card bull"><h3>Bull: 25% probability</h3><div class="big">$620</div><p class="up">+56% from $398.38</p><ul class="pts"><li>EPS of $31 at 20 times earnings</li><li>AI revenue reaches $230B in fiscal 2028</li><li>Networking grows as fast as custom chips</li></ul></div>
+  </div>
+  <p class="sub">The probability-weighted value is about $423, or 6% above the current price. That is a modest reward for a stock that could plausibly halve or gain more than half.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>AI chip revenue rose 245% in Q4, and guidance keeps rising.</b> Demand is showing up in results, not just in announcements.</li>
+      <li><b>Contracted backlog stands at $186B.</b> Few companies this size have so much future revenue committed.</li>
+      <li><b>Adjusted operating margin held near 66% as gross margin fell five points.</b> Growth is reaching the bottom line despite cheaper mix.</li>
+      <li><b>Software earned $25.7B of segment operating profit.</b> It gives the company a steadier base if chip demand weakens.</li>
+      <li><b>Free cash flow reached $45.3B on $2.0B of capital spending.</b> Outsourced manufacturing lets it grow without building factories.</li>
+      <li><b>Broadcom says it works with all five leading US model builders.</b><sup><a href="#s2">2</a></sup> It can win even if market share shifts among them.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>Five end customers account for about half of revenue.</b> Buyers this large can push for lower prices or second suppliers.</li>
+      <li><b>Guarantees may reach about $50B by late 2027.</b> Vendor-backed demand is weaker evidence than demand customers fund themselves.</li>
+      <li><b>Tan would not restate the 2028 targets in December.</b> Consensus still assumes roughly $31 of EPS, so there is room for disappointment.</li>
+      <li><b>Nvidia trades at 9.8 times forward earnings against Broadcom's 20.2.</b> The premium could close if custom chips lose ground.</li>
+      <li><b>Purchase commitments of $130.5B dwarf $28.6B of cash.</b> A demand shock would leave supply it must still pay for.</li>
+      <li><b>Stock pay was $8.3B, and the share count rose despite buybacks.</b> Free cash flow yield falls from 2.4% to about 1.9% once stock pay is deducted.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>10/10</span></div><div class="track"><i class="g" style="--w:100"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+  </div>
+  <div class="score"><strong>76<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. It measures the company more than the stock. Growth and profitability lift it, while risk, governance and valuation pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Neutral</div>
+    <p class="line">An exceptional business whose price already counts on most of a 2028 plan that management declined to restate.</p>
+    <p>Fiscal 2026 was outstanding, and the fiscal 2027 outlook looks well supported. The midpoint of this report's fair-value range is $435, about 9% above the price, and the probability-weighted value is only 6% above it. That is thin compensation for heavy customer concentration and fast-growing guarantees, especially after a rally of roughly 25% since results. A price near $325, or a firm restatement of the 2028 targets with contained guarantees, would make the case for a Buy. Most analysts are more positive than this. <span class="conf">Confidence: Medium to Low</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>If fiscal 2028 EPS does pass $30, the shares trade at about 13 times those earnings, which would be cheap for a business of this quality.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>Orders, receivables and guarantees all depend on the same few AI labs, so a funding squeeze would hit everything at once.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm">Broadcom Q4 and fiscal 2026 results, Form 8-K Exhibit 99.1, December 9, 2026</a></li>
+    <li id="s2"><a href="https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-q4-2026-earnings-153026247.html">Broadcom Q4 fiscal 2026 earnings call transcript, Motley Fool via Yahoo Finance</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000094/avgo-20261101.htm">Broadcom Form 10-K for fiscal 2026</a> (MD&amp;A and main statements read; notes not accessible)</li>
+    <li id="s4"><a href="https://stockanalysis.com/stocks/avgo/statistics/">StockAnalysis: AVGO statistics</a> and <a href="https://stockanalysis.com/stocks/avgo/">overview</a>, December 24–27, 2026</li>
+    <li id="s5"><a href="https://stockanalysis.com/stocks/avgo/forecast/">StockAnalysis: AVGO forecast, updated December 23, 2026</a></li>
+    <li id="s6"><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm">Broadcom 2026 proxy statement</a> (partly read)</li>
+    <li id="s7"><a href="https://ponderanceofevidence.substack.com/p/broadcom-q3-2026-earnings-call-review">Partial transcript of Broadcom's Q3 call, September 2, 2026, with third-party commentary</a></li>
+    <li id="s8"><a href="https://www.fool.com/investing/2026/12/18/should-you-sell-broadcom-stock-after-a-20-rally-since-its-earnings-report/">Motley Fool, December 18, 2026</a></li>
+    <li id="s9"><a href="https://finance.yahoo.com/technology/articles/european-chip-stocks-slide-u-092730837.html">Yahoo Finance (Investing.com): export-control bill, December 22, 2026</a></li>
+    <li id="s10"><a href="https://chipdispatch.com/articles/chip-stocks-lose-ground-as-trump-vows-to-sign-semiconductor-export-bill">Chip Dispatch, December 25, 2026</a></li>
+    <li id="s11">Secondary summaries of the 10-K notes: <a href="https://www.vlsi.kr/en/broadcom-10k-rpo-purchase-commitments-en/">VLSI.kr</a> and <a href="https://www.crowdfundedwealth.com/articles/broadcom-avgo-10-k-fiscal-2026-vmware-ai-revenue-customers-debt">Crowdfunded Wealth</a></li>
+    <li id="s12"><a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016823000093/avgo-10292023x8kxex99.htm">Broadcom fiscal 2023 results, Form 8-K Exhibit 99.1</a></li>
+    <li id="s13">StockAnalysis: AVGO <a href="https://stockanalysis.com/stocks/avgo/financials/">financials</a>, <a href="https://stockanalysis.com/stocks/avgo/financials/ratios/">ratios</a> and <a href="https://stockanalysis.com/stocks/avgo/financials/cash-flow-statement/">cash flow</a></li>
+    <li id="s14">Credit ratings: <a href="https://cbonds.com/news/4191795/">Cbonds on S&amp;P</a>, <a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101715699">S&amp;P outlook revision</a> and <a href="https://tradersunion.com/news/companies/show/3989179-broadcom-ratings-affirmed-fitch-ai/">Traders Union on Fitch</a> (search summaries)</li>
+    <li id="s15">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/nvda/statistics/">Nvidia</a>, <a href="https://stockanalysis.com/stocks/amd/statistics/">AMD</a>, <a href="https://stockanalysis.com/stocks/mrvl/statistics/">Marvell</a>, <a href="https://stockanalysis.com/stocks/qcom/statistics/">Qualcomm</a>, <a href="https://stockanalysis.com/stocks/txn/statistics/">Texas Instruments</a>, <a href="https://stockanalysis.com/stocks/orcl/statistics/">Oracle</a></li>
+    <li id="s16"><a href="https://www.morningstar.com/stocks/broadcom-earnings-review-strong-ai-chip-growth-drives-2027-guidance-higher">Morningstar: Broadcom earnings review</a> (search summary; page not accessible)</li>
+    <li id="s17"><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-announces-planned-chief-financial-officer-transition">Broadcom: CFO transition, April 2, 2026</a> (search summary)</li>
+    <li id="s18"><a href="https://stockanalysis.com/stocks/avgo/">TipRanks headline listed on StockAnalysis, late December 2026</a></li>
+    <li id="s19"><a href="https://stockanalysis.com/stocks/avgo/financials/balance-sheet/">StockAnalysis: AVGO balance sheet</a> (its debt figure includes leases)</li>
+    <li id="s20"><a href="https://247wallst.com/investing/2026/11/20/broadcom-plunges-11-as-google-reportedly-shifts-tpu-orders-to-mediatek-overshadowing-goldmans-460-target-marvell-sinks-10/">24/7 Wall St., November 20, 2026, citing analyst Ming-Chi Kuo</a></li>
+    <li id="s21"><a href="https://money.usnews.com/investing/news/articles/2026-03-19/cloud-industry-group-calls-for-eu-interim-measure-against-broadcom-over-vmware">Reuters via U.S. News: CISPE complaint, March 19, 2026</a> (search summary)</li>
+  </ol>
+  <p><b>Limits of this report.</b> The notes to the 10-K could not be opened, so backlog, receivables concentration, purchase commitments and loan terms rely on secondary summaries. The proxy's ownership, voting and related-party sections were also unavailable, and legal proceedings were not reviewed. Customer deployment figures come from a partial third-party transcript.</p>
+  <p><b>Author's conflict.</b> This report was written by Claude, made by Anthropic, a Broadcom customer. It uses only public sources.</p>
+  <p>Report type: stock. Generated: 2026-12-27 (UTC). Prompt version: 3665b1c. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.an');
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
