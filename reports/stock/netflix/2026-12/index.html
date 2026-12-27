@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=netflix; name=Netflix; generated=2026-12-27; prompt=8db4c8e -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Stock Analysis · NFLX</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#0b0b0d;--bg2:#111114;--panel:#17171b;--panel2:#1e1e23;--line:#2c2c33;
+  --ink:#f4f1ec;--ink2:#cfcbc4;--mute:#a29e97;
+  --red:#e5202b;--red2:#ff6a6f;--amber:#f0b24a;--green:#4fc38a;--blue:#7fb2e5;
+  --disp:'Bebas Neue','Arial Narrow',Impact,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:16px/1.62 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+p{max-width:74ch}
+b,strong{font-weight:600;color:var(--ink)}
+/* playback scrubber: the page's one deliberate device */
+.player{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.95);border-bottom:1px solid var(--line)}
+.player .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+.player .wrap::-webkit-scrollbar{display:none}
+.player a{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.player a:hover,.player a:focus-visible{color:var(--ink)}
+.scrub{height:3px;background:var(--line)}
+.scrub i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.beam{position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 238deg at 104% -6%,transparent 0deg,rgba(229,32,43,.30) 14deg,rgba(255,150,130,.13) 25deg,transparent 42deg)}
+.hero .wrap{position:relative}
+.tick{font:500 13px var(--mono);color:var(--ink2)}
+h1{font:400 clamp(76px,16vw,184px)/.86 var(--disp);letter-spacing:.005em;margin:20px 0 22px}
+.log{font-size:clamp(18px,2.4vw,23px);line-height:1.42;max-width:34em;color:var(--ink2)}
+.asof{font:400 13px/1.6 var(--mono);color:var(--mute);margin-top:18px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
+.strip div{background:var(--bg2);padding:17px 18px}
+.strip dt,.k{font-size:13px;color:var(--mute)}
+.strip dd{font:400 31px/1.1 var(--disp);letter-spacing:.02em;margin-top:5px}
+.strip small{display:block;font:400 12.5px/1.45 Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-top:5px}
+.adv{margin-top:22px;font-size:14px;color:var(--mute);max-width:80ch}
+/* sections */
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font:400 clamp(36px,5.4vw,56px)/1 var(--disp);letter-spacing:.015em;margin-bottom:14px}
+h3{font-size:18px;font-weight:600;line-height:1.35;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:84ch}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:21px}
+.card h3{margin:0 0 6px}
+.card p,.card li{font-size:15px;color:var(--ink2)}
+.big{font:400 42px/1 var(--disp);letter-spacing:.015em;margin:8px 0 6px}
+.est,.op,.conf{font:600 11px/1 var(--mono);padding:3px 5px;border-radius:3px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#3a2d12;color:var(--amber)}
+.op{background:#1d2c3a;color:var(--blue)}
+.conf{border:1px solid #4a4a52;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:6px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px;color:var(--amber)}
+.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#30161a;color:var(--ink);font-weight:600}
+tr.med td{background:var(--panel2);font-weight:600}
+table.txt td{white-space:normal;text-align:left;min-width:130px}table.txt th{text-align:left}
+.up{color:var(--green)}.dn{color:var(--red2)}
+/* charts */
+.bars{display:flex;align-items:flex-end;gap:12px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:12.5px;color:var(--mute);min-width:0}
+.bars b{display:block;font:500 13px var(--mono);margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.6px);background:var(--red);border-radius:2px 2px 0 0;margin-bottom:8px;transform-origin:bottom}
+.bars i.x{background:repeating-linear-gradient(45deg,#8a6a2c 0 4px,#3a2d12 4px 8px);margin-bottom:0}
+.bars i.x+i{border-radius:0}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}
+.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.meter .r span:last-child{font:600 14px/1.8 var(--mono);white-space:nowrap}
+.meter p{font-size:14.5px;color:var(--mute);margin:2px 0 9px}
+.track{height:7px;background:#2a2a31;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:var(--red);transform-origin:left}
+.track i.a{background:var(--amber)}.track i.g{background:var(--green)}.track i.b{background:var(--blue)}
+.track i.m{background:#77747c}
+.ff{position:relative;margin-top:44px;padding-bottom:4px}
+.ff .row{display:grid;grid-template-columns:210px 1fr;align-items:center;min-height:52px;font-size:14.5px}
+.ff .row small{display:block;color:var(--mute);font-size:13px}
+.ff .lane{position:relative;height:22px;background:#202026}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:#5a5a64;border-radius:2px}
+.ff .lane i.me{background:var(--amber)}
+.ff .px{position:absolute;top:-12px;bottom:0;left:210px;right:0;pointer-events:none}
+.ff .px u{position:absolute;left:28.4%;top:0;bottom:0;border-left:2px solid var(--red2)}
+.ff .px u span{position:absolute;top:-20px;left:-34px;font:600 13px var(--mono);color:var(--red2);white-space:nowrap}
+.ff .ax{margin-left:210px;display:flex;justify-content:space-between;font:400 12.5px var(--mono);color:var(--mute)}
+svg text{font-family:'IBM Plex Mono',monospace;font-size:14px;fill:#cfcbc4}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:var(--green)}.bear h3{color:var(--red2)}
+.verdict{background:linear-gradient(125deg,#7d0d15,#3a080c 62%,#1c0709);border-radius:6px;padding:46px 40px;margin-top:8px}
+.verdict .rate{font:400 clamp(90px,17vw,176px)/.85 var(--disp);margin:10px 0 18px}
+.verdict .line{font-size:21px;line-height:1.42;font-weight:500;max-width:36em;margin-bottom:18px}
+.verdict p{color:#efdcd9}
+.verdict .g2{margin-top:28px}
+.verdict .g2>div{background:rgba(0,0,0,.28);padding:20px;border-radius:6px}
+.verdict h3{margin:0 0 6px}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font:400 104px/.9 var(--disp)}.score strong small{font-size:38px;color:var(--mute)}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}
+footer .end{font-size:16px;color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .bars i{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.track i{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}.cols{columns:1}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:32px 22px}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}
+  .ff .lane{margin-top:6px}.bars{gap:7px}.bars b{font-size:12px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip div{padding:14px}.strip dd{font-size:27px}}
+</style>
+</head>
+<body>
+
+<nav class="player" aria-label="Report sections">
+  <div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div>
+  <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
+</nav>
+
+<header class="hero">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tick">NASDAQ: NFLX. Communication Services, streaming entertainment</div>
+    <h1>Netflix</h1>
+    <p class="log">Profits are at a record and the shares are about 40% below their high. Revenue is growing at 12% while viewing grows at 2%, and the market doubts that gap can last.</p>
+    <p class="asof">Price as of the December 24, 2026 close. Report generated 2026-12-27 (UTC). The live price will have moved.</p>
+    <dl class="strip">
+      <div><dt>Share price</dt><dd>$65.59</dd><small>About 30% lower in 2026<sup><a href="#s16">16</a></sup></small></div>
+      <div><dt>Market cap</dt><dd>$269.3B</dd><small>4.106B shares<sup><a href="#s2">2</a>,<a href="#s6">6</a></sup></small></div>
+      <div><dt>Enterprise value</dt><dd>$278.6B</dd><small>As calculated by StockAnalysis<sup><a href="#s6">6</a></sup></small></div>
+      <div><dt>52-week range</dt><dd>$56.56–108.95</dd><small>Some sources quote a slightly narrower range<sup><a href="#s15">15</a></sup></small></div>
+      <div><dt>Trailing P/E</dt><dd>19.0×</dd><small>About 22.3× without a one-off fee <span class="est">EST</span></small></div>
+      <div><dt>Revenue, last 12 months</dt><dd>$49.7B</dd><small class="up">+14.7% year over year</small></div>
+      <div><dt>Free cash flow, last 12 months</dt><dd>$11.4B</dd><small>Includes the one-off fee<sup><a href="#s8">8</a></sup></small></div>
+      <div><dt>Dividend yield</dt><dd>None</dd><small>Cash goes to buybacks<sup><a href="#s6">6</a></sup></small></div>
+    </dl>
+    <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate. <span class="op">OPINION</span> marks a judgment. Share data is adjusted for the 10-for-1 split of November 2025.</p>
+  </div>
+</header>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">Netflix sells streaming subscriptions in four regions and is building an advertising business on top. It had more than 325 million paid memberships at the end of 2025<sup><a href="#s5">5</a></sup> and no longer reports the number each quarter.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>A business with 30%+ operating margins, double-digit growth and shrinking share count trades near 17 times 2027 consensus earnings, less than half its typical multiple of the past five years.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>Growth now leans on price rises and ads while hours watched barely increase. If viewers keep drifting to YouTube, pricing power fades and the low multiple is deserved.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <ul class="pts sub">
+    <li><b>October 20: strong quarter, softer outlook.</b> Q3 operating margin reached 34.6%, but 2026 ad revenue guidance fell from about $3B to $2.7B and free cash flow guidance from $12.5B to about $12.0B.<sup><a href="#s1">1</a></sup></li>
+    <li><b>October 14: job cuts.</b> Netflix announced about 1,000 cuts, roughly 6% of staff.<sup><a href="#s20">20</a></sup> They will take about 1.2 points off the Q4 margin.<sup><a href="#s1">1</a></sup></li>
+    <li><b>December 17: World Cup rights.</b> FIFA confirmed Netflix will show the 2030 and 2034 men's tournaments in the US.<sup><a href="#s17">17</a></sup> The reported price is $3.75B–$4B, about $700M above other offers.<sup><a href="#s18">18</a></sup></li>
+    <li><b>Late December: a rebound.</b> The shares rose 12% over seven sessions. The S&amp;P 500 rose 7.8% over the same days, so much of it was the market.<sup><a href="#s16">16</a></sup></li>
+  </ul>
+  <div class="call">
+    <h3>Read the headline P/E with care</h3>
+    <p>Netflix agreed to buy Warner Bros. in December 2025, then declined to raise its offer when Paramount Skydance bid more. It received a $2.8B termination fee, booked as other income in Q1 2026.<sup><a href="#s2">2</a>,<a href="#s4">4</a></sup></p>
+    <p>Assuming 22% tax, the fee added about $0.51 to earnings per share <span class="est">EST</span>. Without it, trailing EPS is about $2.94 instead of $3.45, and the P/E is about 22.3 instead of 19.0. <span class="conf">Confidence: Medium</span></p>
+  </div>
+  <h3>Analysis Complexity Score: 5/10 <span class="op">OPINION</span></h3>
+  <p class="sub">There is one core business and clean reporting. The difficulty lies in stripping out one-offs in both 2025 and 2026, and in judging engagement from limited disclosure.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Members pay monthly, and Netflix spreads a largely fixed content bill across them. Revenue is reported by region. Netflix does not disclose profit margin by region.</p>
+  <div class="grid g4 an">
+    <div class="card"><h3>US and Canada</h3><div class="big">$21.6B</div><p>43.5% of revenue</p><div class="track"><i style="--w:43.5"></i></div></div>
+    <div class="card"><h3>Europe, Middle East, Africa</h3><div class="big">$16.0B</div><p>32.2% of revenue</p><div class="track"><i style="--w:32.2"></i></div></div>
+    <div class="card"><h3>Latin America</h3><div class="big">$6.1B</div><p>12.3% of revenue</p><div class="track"><i style="--w:12.3"></i></div></div>
+    <div class="card"><h3>Asia-Pacific</h3><div class="big">$6.0B</div><p>12.0% of revenue</p><div class="track"><i style="--w:12"></i></div></div>
+  </div>
+  <p class="note">Twelve months to September 30, 2026. Calculated from quarterly filings.<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s5">5</a></sup></p>
+  <div class="tw" tabindex="0" role="region" aria-label="Regional revenue table"><table>
+    <thead><tr><th>Region</th><th>FY2025 revenue</th><th>% of total</th><th>First 9 months 2026 growth</th><th>Q3 2026 growth</th><th>Q3 growth, constant currency</th><th>Margin</th></tr></thead>
+    <tbody>
+      <tr><td>US and Canada</td><td>$19.96B</td><td>44.2%</td><td>11.5%</td><td>11%</td><td>11%</td><td>Not disclosed</td></tr>
+      <tr><td>EMEA</td><td>$14.51B</td><td>32.1%</td><td>14.1%</td><td>11%</td><td>9%</td><td>Not disclosed</td></tr>
+      <tr><td>Latin America</td><td>$5.36B</td><td>11.9%</td><td>18.9%</td><td>17%</td><td>12%</td><td>Not disclosed</td></tr>
+      <tr><td>Asia-Pacific</td><td>$5.35B</td><td>11.8%</td><td>15.8%</td><td>12%</td><td>15%</td><td>Not disclosed</td></tr>
+      <tr class="hl"><td>Total</td><td>$45.18B</td><td>100%</td><td>13.7%</td><td>12%</td><td>11%</td><td>29.5% (FY2025)</td></tr>
+    </tbody></table></div>
+  <h3>Unit economics</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Hours watched</td><td>More than 97B in the first half of 2026, up 2%<sup><a href="#s3">3</a></sup></td><td>Much slower than revenue. Price and ads are doing most of the work.</td></tr>
+      <tr><td>Revenue per hour watched</td><td>About $0.26 <span class="est">EST</span></td><td>First-half revenue of $24.8B divided by 97B hours.</td></tr>
+      <tr><td>Hours per membership per month</td><td>About 50 <span class="est">EST</span></td><td>Uses 325M memberships, a year-end 2025 floor, so the true figure is probably lower.</td></tr>
+      <tr><td>Advertising</td><td>More than $1.5B in 2025, about $2.7B guided for 2026<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup></td><td>Rises from 3.3% to 5.3% of revenue.</td></tr>
+      <tr><td>Ad-tier uptake</td><td>Over 60% of Q1 sign-ups in ad markets<sup><a href="#s4">4</a></sup></td><td>The cheaper tier is now the main way in where it is offered.</td></tr>
+      <tr><td>Churn</td><td>Rate not disclosed. Improved year over year in Q3<sup><a href="#s1">1</a></sup></td><td>Weak viewing growth has not yet become cancellations.</td></tr>
+      <tr><td>Revenue per employee</td><td>About $2.8M in 2025 <span class="est">EST</span></td><td>Uses about 16,000 staff, from a secondary source.<sup><a href="#s26">26</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> Yes. From 2021 to the last twelve months, gross margin rose from 41.6% to 50.7% and operating margin from 20.9% to 31.3%. Content cost does not rise in step with each new member. <span class="conf">Confidence: High</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Operating income more than doubled between 2021 and 2025, on revenue growth of 52%. Margin expansion has mattered more than sales growth.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $B</h3><div class="bars">
+      <div><b>29.7</b><i style="--h:59"></i>2021</div><div><b>31.6</b><i style="--h:63"></i>2022</div><div><b>33.7</b><i style="--h:67"></i>2023</div><div><b>39.0</b><i style="--h:78"></i>2024</div><div><b>45.2</b><i style="--h:90"></i>2025</div><div><b>49.7</b><i style="--h:99"></i>TTM</div></div></div>
+    <div class="card"><h3>Diluted EPS, $</h3><div class="bars">
+      <div><b>1.12</b><i style="--h:32"></i>2021</div><div><b>0.99</b><i style="--h:29"></i>2022</div><div><b>1.20</b><i style="--h:35"></i>2023</div><div><b>1.98</b><i style="--h:57"></i>2024</div><div><b>2.53</b><i style="--h:73"></i>2025</div><div><b>3.45</b><i class="x" style="--h:15"></i><i style="--h:85"></i>TTM</div></div></div>
+    <div class="card"><h3>Free cash flow, $B</h3><div class="bars">
+      <div><b>−0.1</b><i style="--h:1"></i>2021</div><div><b>1.6</b><i style="--h:14"></i>2022</div><div><b>6.9</b><i style="--h:61"></i>2023</div><div><b>6.9</b><i style="--h:61"></i>2024</div><div><b>9.5</b><i style="--h:83"></i>2025</div><div><b>11.4</b><i style="--h:100"></i>TTM</div></div></div>
+  </div>
+  <p class="note">TTM is the twelve months to September 30, 2026. The hatched EPS segment is the estimated effect of the termination fee. TTM free cash flow also includes the fee, before tax effects.<sup><a href="#s8">8</a></sup></p>
+  <div class="tw" tabindex="0" role="region" aria-label="Multi-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>TTM Sep 2026</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>29,698</td><td>31,616</td><td>33,723</td><td>39,001</td><td>45,183</td><td>49,735</td></tr>
+      <tr><td>Revenue growth</td><td>n/a</td><td>6.5%</td><td>6.7%</td><td>15.7%</td><td>15.9%</td><td>14.7%</td></tr>
+      <tr><td>Gross profit</td><td>12,365</td><td>12,447</td><td>14,008</td><td>17,963</td><td>21,908</td><td>25,208</td></tr>
+      <tr><td>Operating income</td><td>6,195</td><td>5,633</td><td>6,954</td><td>10,418</td><td>13,327</td><td>15,565</td></tr>
+      <tr><td>Net income</td><td>5,116</td><td>4,492</td><td>5,408</td><td>8,712</td><td>10,981</td><td>14,767*</td></tr>
+      <tr><td>Diluted EPS</td><td>$1.12</td><td>$0.99</td><td>$1.20</td><td>$1.98</td><td>$2.53</td><td>$3.45*</td></tr>
+      <tr><td>Free cash flow</td><td>−132</td><td>1,619</td><td>6,926</td><td>6,922</td><td>9,461</td><td>11,375*</td></tr>
+      <tr><td>Gross margin</td><td>41.6%</td><td>39.4%</td><td>41.5%</td><td>46.1%</td><td>48.5%</td><td>50.7%</td></tr>
+      <tr><td>Operating margin</td><td>20.9%</td><td>17.8%</td><td>20.6%</td><td>26.7%</td><td>29.5%</td><td>31.3%</td></tr>
+      <tr><td>Net margin</td><td>17.2%</td><td>14.2%</td><td>16.0%</td><td>22.3%</td><td>24.3%</td><td>29.7%*</td></tr>
+      <tr><td>Free cash flow margin</td><td>−0.4%</td><td>5.1%</td><td>20.5%</td><td>17.7%</td><td>20.9%</td><td>22.9%*</td></tr>
+      <tr><td>Return on invested capital</td><td>22.0%</td><td>16.1%</td><td>19.5%</td><td>28.7%</td><td>34.0%</td><td>35.9%</td></tr>
+      <tr><td>Return on equity</td><td>38.0%</td><td>24.5%</td><td>26.2%</td><td>38.4%</td><td>42.8%</td><td>53.5%*</td></tr>
+    </tbody></table></div>
+  <p class="note">*Flattered by the $2.8B fee. Financials and returns from StockAnalysis,<sup><a href="#s8">8</a>,<a href="#s9">9</a></sup> with 2024 and 2025 agreed to Netflix's letter.<sup><a href="#s5">5</a></sup> Growth and margins are calculated.</p>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card"><p class="k">Revenue CAGR, 2021–25</p><div class="big">11.1%</div></div>
+    <div class="card"><p class="k">Operating income CAGR, 2021–25</p><div class="big">21.1%</div></div>
+    <div class="card"><p class="k">EPS CAGR, 2021–25</p><div class="big">22.6%</div></div>
+    <div class="card"><p class="k">Free cash flow CAGR, 2023–25</p><div class="big">16.9%</div><p>2021 was negative, so a longer rate has no meaning.</p></div>
+  </div>
+
+  <h3>Growth is slowing</h3>
+  <div class="card">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Year over year revenue growth: Q3 2025 17.2 percent, Q4 2025 17.6, Q1 2026 16.2, Q2 2026 13.4, Q3 2026 11.8, Q4 2026 forecast 11.5" style="width:100%;height:auto;display:block">
+      <line x1="30" y1="200" x2="610" y2="200" stroke="#3a3a42"/>
+      <polyline points="60,54 160,50 260,62 360,86 460,100" fill="none" stroke="#e5202b" stroke-width="3"/>
+      <line x1="460" y1="100" x2="560" y2="102" stroke="#e5202b" stroke-width="3" stroke-dasharray="6 6"/>
+      <g fill="#e5202b"><circle cx="60" cy="54" r="5"/><circle cx="160" cy="50" r="5"/><circle cx="260" cy="62" r="5"/><circle cx="360" cy="86" r="5"/><circle cx="460" cy="100" r="5"/></g><circle cx="560" cy="102" r="5" fill="#17171b" stroke="#e5202b" stroke-width="2"/>
+      <g text-anchor="middle"><text x="60" y="38">17.2%</text><text x="160" y="34">17.6%</text><text x="260" y="46">16.2%</text><text x="360" y="70">13.4%</text><text x="460" y="84">11.8%</text><text x="560" y="86">11.5%</text>
+      <text x="60" y="224">Q3 25</text><text x="160" y="224">Q4 25</text><text x="260" y="224">Q1 26</text><text x="360" y="224">Q2 26</text><text x="460" y="224">Q3 26</text><text x="560" y="224">Q4 guide</text></g>
+    </svg>
+    <p class="note">Reported year-over-year revenue growth.<sup><a href="#s1">1</a></sup></p>
+  </div>
+
+  <h3>Latest reported quarter: Q3 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Third quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q3 2026</th><th>Company forecast</th><th>Q2 2026</th><th>Quarter change</th><th>Q3 2025</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>12,874</td><td>12,860</td><td>12,560</td><td class="up">+2.5%</td><td>11,510</td><td class="up">+11.8%</td></tr>
+      <tr><td>Operating income</td><td>4,459</td><td>4,268</td><td>4,193</td><td class="up">+6.3%</td><td>3,248</td><td class="up">+37.3%</td></tr>
+      <tr><td>Operating margin</td><td>34.6%</td><td>33.2%</td><td>33.4%</td><td class="up">+1.2 pts</td><td>28.2%</td><td class="up">+6.4 pts</td></tr>
+      <tr><td>Net income</td><td>3,664</td><td>3,452</td><td>3,401</td><td class="up">+7.7%</td><td>2,547</td><td class="up">+43.9%</td></tr>
+      <tr><td>Diluted EPS</td><td>$0.87</td><td>$0.82</td><td>$0.80</td><td class="up">+8.8%</td><td>$0.59</td><td class="up">+47.5%</td></tr>
+      <tr><td>Free cash flow</td><td>2,884</td><td>Not given</td><td>1,525</td><td class="up">+89.1%</td><td>2,660</td><td class="up">+8.4%</td></tr>
+    </tbody></table></div>
+  <p class="note">Results from the Q3 letter<sup><a href="#s1">1</a></sup> and forecasts from the Q2 letter.<sup><a href="#s3">3</a></sup></p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card bull"><h3>What beat</h3><p>Margin and EPS topped the company's forecast. Netflix attributed the beat mainly to the timing of expenses, so some of it may reverse.<sup><a href="#s1">1</a></sup></p></div>
+    <div class="card bear"><h3>What missed</h3><p>Advertising. Some ad products rolled out more slowly than expected, and the full-year target fell by about $300M.<sup><a href="#s1">1</a></sup></p></div>
+    <div class="card"><h3>What guidance says</h3><p>2026 revenue of $51.1B, 0.2% below the prior midpoint, with a 31.5% margin. Q4 revenue of $13.4B, a 26.0% margin and EPS of $0.67.<sup><a href="#s1">1</a></sup></p></div>
+  </div>
+  <div class="call"><h3>The 6.4-point margin gain overstates progress</h3><p>Q3 2025 included a $619M Brazilian tax charge, booked in cost of revenues.<sup><a href="#s22">22</a></sup> Adding all of it back puts that quarter's margin near 33.6%. On that basis the gain was about 1 point, and operating income grew about 15%, not 37% <span class="est">EST</span>. <span class="conf">Confidence: Medium</span></p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">Debt is modest against earnings. Netflix now spends slightly more on its own shares than it generates in free cash flow.</p>
+  <div class="grid g4">
+    <div class="card"><p class="k">Cash and short-term investments</p><div class="big">$8.2B</div><p>September 30, 2026</p></div>
+    <div class="card"><p class="k">Total debt</p><div class="big">$15.1B</div><p>$15.3B at face value</p></div>
+    <div class="card"><p class="k">Net debt, as reported by Netflix</p><div class="big">$7.1B</div><p>About 0.45× EBITDA <span class="est">EST</span></p></div>
+    <div class="card"><p class="k">Interest coverage</p><div class="big">18.2×</div><p>Operating income over interest</p></div>
+  </div>
+  <p class="note">Balance sheet from Netflix filings.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup> Coverage from StockAnalysis.<sup><a href="#s6">6</a></sup></p>
+  <ul class="pts sub">
+    <li><b>Liquidity:</b> an undrawn $3B credit line runs to April 2029. Notes of $1.0B were due in November 2026, and €-denominated notes worth $1.48B fall due in May 2027.<sup><a href="#s2">2</a></sup></li>
+    <li><b>Credit rating:</b> Moody's raised Netflix to A2 with a positive outlook on June 4, 2026.<sup><a href="#s19">19</a></sup></li>
+    <li><b>Content commitments:</b> streaming content obligations total $25.2B. Only $5.6B of content liabilities sit on the balance sheet, so the real fixed burden is larger than debt alone suggests.<sup><a href="#s1">1</a></sup></li>
+    <li><b>Dividends:</b> none, so there is no payout ratio.</li>
+  </ul>
+  <div class="grid g2 an" style="margin-top:26px">
+    <div class="card"><h3>Share repurchases, $B</h3><div class="bars">
+      <div><b>0.8</b><i style="--h:6"></i>2021</div><div><b>0</b><i style="--h:0"></i>2022</div><div><b>6.0</b><i style="--h:47"></i>2023</div><div><b>6.3</b><i style="--h:49"></i>2024</div><div><b>9.2</b><i style="--h:71"></i>2025</div><div><b>12.9</b><i style="--h:100"></i>TTM</div></div></div>
+    <div class="card"><h3>Diluted shares, billions</h3><div class="bars">
+      <div><b>4.55</b><i style="--h:91"></i>2021</div><div><b>4.51</b><i style="--h:90"></i>2022</div><div><b>4.50</b><i style="--h:90"></i>2023</div><div><b>4.39</b><i style="--h:88"></i>2024</div><div><b>4.34</b><i style="--h:87"></i>2025</div><div><b>4.20</b><i style="--h:84"></i>Q3 26</div></div></div>
+  </div>
+  <p class="note">Repurchases include taxes on share settlement.<sup><a href="#s8">8</a></sup> Authorisation remaining: $22.3B.<sup><a href="#s1">1</a></sup></p>
+  <p class="sub"><b>Buyback timing has been poor so far this year.</b> Netflix bought about 131 million shares in the first nine months of 2026 at an average near $83 <span class="est">EST</span>, about 26% above the current price. The $4.8B bought in Q3 was a quarterly record.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p>
+  <h3>Financial Strength Score: 9/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Low leverage, strong coverage and an upgraded rating support the score. It loses a point for large content commitments and buybacks that exceed free cash flow. <span class="conf">Confidence: High</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">Netflix is cheap against its own past. Against peers it is roughly in line on profit multiples and expensive on sales.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>EV / EBITDA</th><th>Trailing P/E</th><th>Forward P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Netflix</td><td>$269B</td><td>14.7%</td><td>50.7%</td><td>5.6×</td><td>17.5×</td><td>19.0×</td><td>18.3×</td><td>4.2%</td></tr>
+      <tr><td>Walt Disney</td><td>$233B</td><td>8.4%†</td><td>38.0%</td><td>2.7×</td><td>12.1×</td><td>24.2×</td><td>17.9×</td><td>4.5%</td></tr>
+      <tr><td>Spotify</td><td>$128B</td><td>11.3%</td><td>33.1%</td><td>5.6×</td><td>38.3×</td><td>38.7×</td><td>40.5×</td><td>2.7%</td></tr>
+      <tr><td>Alphabet (YouTube)</td><td>$3,600B</td><td>22.2%</td><td>60.9%</td><td>7.4×</td><td>18.8×</td><td>15.3×</td><td>21.3×</td><td>0.6%</td></tr>
+      <tr><td>Amazon (Prime Video)</td><td>$2,970B</td><td>15.4%</td><td>51.4%</td><td>4.0×</td><td>17.2×</td><td>22.2×</td><td>27.7×</td><td>−1.6%</td></tr>
+      <tr><td>Comcast</td><td>$97B</td><td>−0.3%</td><td>69.8%</td><td>1.4×</td><td>5.3×</td><td>8.7×</td><td>8.0×</td><td>20.2%</td></tr>
+      <tr><td>Skydance (Paramount)‡</td><td>$44B</td><td>2.5%</td><td>33.0%</td><td>2.0×</td><td>16.9×</td><td>n/a</td><td>n/a</td><td>1.1%</td></tr>
+      <tr class="med"><td>Peer median</td><td></td><td>9.9%</td><td>44.7%</td><td>3.3×</td><td>17.0×</td><td>22.2×</td><td>21.3×</td><td>1.9%</td></tr>
+      <tr><td>Netflix vs median</td><td></td><td>+4.8 pts</td><td>+6.0 pts</td><td>+69%</td><td>+3%</td><td>−14%</td><td>−14%</td><td>+2.3 pts</td></tr>
+    </tbody></table></div>
+  <p class="note">December 24, 2026 closes.<sup><a href="#s6">6</a>,<a href="#s25">25</a></sup> Medians are calculated. †Fiscal year to October 3, 2026; other rates are twelve months to September. ‡Skydance closed its Warner Bros. Discovery purchase in October, so its trailing figures do not describe the combined company. Alphabet and Amazon are far broader businesses, and gross margin definitions vary.</p>
+  <p class="sub">Without the termination fee, Netflix's trailing P/E of about 22.3 matches the peer median almost exactly <span class="est">EST</span>. The apparent 14% discount on that measure comes from the one-off. On 2027 consensus EPS of $3.76, the P/E is 17.4.<sup><a href="#s7">7</a></sup></p>
+
+  <h3>Against its own history: year-end P/E</h3>
+  <div class="card"><div class="bars an">
+    <div><b>52.2</b><i style="--h:100"></i>2021</div><div><b>29.2</b><i style="--h:56"></i>2022</div><div><b>39.4</b><i style="--h:75"></i>2023</div><div><b>43.7</b><i style="--h:84"></i>2024</div><div><b>36.2</b><i style="--h:69"></i>2025</div><div><b>19.0</b><i style="--h:36"></i>Now</div></div>
+    <p class="note">EV/EBITDA tells the same story: 43.3, 23.7, 30.4, 36.3 and 29.7 at the last five year-ends, against 17.5 now.<sup><a href="#s9">9</a></sup> Slower growth justifies part of the decline.</p></div>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$65.59</span></u></div>
+    <div class="row"><div>52-week range<small>$56.56–$108.95</small></div><div class="lane"><i style="--l:18.4;--w:58.2"></i></div></div>
+    <div class="row"><div>This report: earnings multiple<small>$64–$95, midpoint $79</small></div><div class="lane"><i class="me" style="--l:26.7;--w:34.4"></i></div></div>
+    <div class="row"><div>This report: cash-flow check<small>$57–$91</small></div><div class="lane"><i class="me" style="--l:18.9;--w:37.8"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$57–$126, average $83.24</small></div><div class="lane"><i style="--l:18.9;--w:76.7"></i></div></div>
+    <div class="ax"><span>$40</span><span>$70</span><span>$100</span><span>$130</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Earnings-multiple method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody><tr><td>2027 EPS</td><td>$3.55</td><td>$3.76 (consensus)</td><td>$3.95</td></tr><tr><td>P/E applied</td><td>18×</td><td>21×</td><td>24×</td></tr><tr class="hl"><td>Value per share</td><td>$64</td><td>$79</td><td>$95</td></tr></tbody></table></div>
+  <div class="tw" tabindex="0" role="region" aria-label="Cash flow sensitivity table"><table>
+    <thead><tr><th>Cash-flow check: annual growth for 10 years</th><th>8%</th><th>10%</th><th>12%</th><th>14%</th></tr></thead>
+    <tbody><tr class="hl"><td>Value per share</td><td>$57</td><td>$67</td><td>$78</td><td>$91</td></tr></tbody></table></div>
+  <p class="note">The cash-flow check starts from $10.5B, which is 2026 guidance less a $1.5B allowance for the fee. That allowance equals the rise in guidance when the fee arrived; a higher after-tax figure would lower these values. It uses a 9.5% discount rate, 3% terminal growth, $7.1B net debt and 4.106B shares. All are the author's assumptions. <span class="conf">Confidence: Medium</span></p>
+
+  <h3>Independent estimates disagree on size, not direction</h3>
+  <p class="sub">Analysts average $83.24 with a median of $80.50 in StockAnalysis data.<sup><a href="#s7">7</a></sup> Defense World reported $88.02 on December 13.<sup><a href="#s27">27</a></sup> The gap reflects different analyst samples and dates; this report uses the first because it was updated later and shows its range. Morningstar held its fair value at $80 with a narrow moat after Q3, according to a search summary of its note; the page itself could not be opened.<sup><a href="#s21">21</a></sup></p>
+  <div class="call"><h3>What has to be true at $65.59?</h3><p>Free cash flow must grow about 10% a year for a decade at a 9.5% discount rate. At 8.5% the hurdle is about 7%, and at 10.5% it is about 12% <span class="est">EST</span>. That is slower than Netflix's recent record, but it is roughly equal to today's revenue growth, so margins would need to hold and growth could not fade much further.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">The founder has left the board. Two long-serving co-CEOs now run the company under an independent chair.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Leadership</td><td>Ted Sarandos and Greg Peters are co-CEOs, and both sit on the board. Spencer Neumann is CFO.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Chair</td><td>Reed Hastings did not stand for re-election in June 2026. Jay Hoag, a director since 1999, became chair.<sup><a href="#s10">10</a>,<a href="#s11">11</a></sup></td></tr>
+      <tr><td>Board</td><td>12 directors, elected annually. Ten are not executives. Hoag's 27-year tenure invites questions about independence in practice.</td></tr>
+      <tr><td>2025 rejection of Hoag</td><td>He failed to win a majority in 2025, and the board declined his resignation.<sup><a href="#s11">11</a></sup> In 2026 he won about 93% of votes for or against.<sup><a href="#s10">10</a></sup></td></tr>
+      <tr><td>Voting structure</td><td>A single class of common stock is reported on the 10-Q cover. This report found no dual-class structure.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td>Insider ownership</td><td>0.59% of shares, about $1.6B at the current price.<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>2025 pay</td><td>Sarandos $53.9M, Peters $53.2M, Neumann $20.8M.<sup><a href="#s11">11</a></sup> About 83% of votes cast in 2026 backed executive pay.<sup><a href="#s10">10</a></sup></td></tr>
+      <tr><td>Shareholder rights</td><td>A proposal to allow action by written consent failed with about 44% support.<sup><a href="#s10">10</a></sup></td></tr>
+      <tr><td>Related parties</td><td>The proxy describes production work involving members of Sarandos's family. This comes from a partial, machine-extracted reading, so check the filing for terms.<sup><a href="#s11">11</a></sup></td></tr>
+    </tbody></table></div>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">Netflix grew mainly without large acquisitions, and return on invested capital rose from 16% in 2022 to 36%. Walking away from Warner Bros. showed price discipline and earned a $2.8B fee, though the attempt paused buybacks and unsettled investors. Buybacks have cut the share count, but 2026 purchases were made well above today's price.</p>
+  <h3>Governance Score: 7/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Annual elections and a mostly outside board are strengths. High pay, low insider ownership, a very long-tenured chair and the handling of the 2025 vote hold the score back. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Competition for attention</span><span>8/10</span></div><p>YouTube had 13.5% of US TV viewing in October and Netflix 6.4%.<sup><a href="#s12">12</a></sup> Lost time today can become lost pricing power later.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Slowing engagement (company-specific)</span><span>8/10</span></div><p>Hours watched rose 2% in the first half against revenue growth near 15%. Price rises cannot outrun viewing indefinitely.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Execution in advertising and live events</span><span>7/10</span></div><p>The 2026 ad target was cut by 10%, and ads are meant to be the next source of growth.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Content and sports cost inflation</span><span>7/10</span></div><p>World Cup rights alone reportedly cost up to $4B. Live programming is just over 5% of content spend but about 1% of hours.<sup><a href="#s3">3</a></sup></p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>6/10</span></div><p>At 5.6 times revenue, the shares depend on margins staying above 30%. A further slowdown could still compress the multiple.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Regulation, tax and privacy litigation</span><span>6/10</span></div><p>Texas sued in May over data practices<sup><a href="#s23">23</a></sup> and Florida reportedly followed in September.<sup><a href="#s24">24</a></sup> Brazil showed how a local tax can hit a quarter.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>6/10</span></div><p>Generative AI could cut production costs, but it could also flood free platforms with watchable video.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Creative talent and key people</span><span>5/10</span></div><p>Producer Shawn Levy left for Disney and director Noah Baumbach for Warner Bros.<sup><a href="#s14">14</a></sup> Hits depend on relationships.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Macro and currency</span><span>5/10</span></div><p>More than half of revenue comes from outside the US and Canada, and members can cancel monthly.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Balance sheet and leverage</span><span>3/10</span></div><p>Net debt is under half a year of EBITDA. The main exposure is content commitments.</p><div class="track"><i class="g" style="--w:30"></i></div></div>
+    <div class="meter"><div class="r"><span>Customer concentration</span><span>2/10</span></div><p>Hundreds of millions of households pay directly. The US and Canada, at 43.5% of revenue, are the only notable concentration.</p><div class="track"><i class="g" style="--w:20"></i></div></div>
+  </div>
+  <div class="card an" style="margin-top:30px"><h3>Share of US TV viewing, October 2026</h3>
+    <div class="meter"><div class="r"><span>Skydance (Paramount and Warner)</span><span>14.4%</span></div><div class="track"><i class="m" style="--w:96"></i></div></div>
+    <div class="meter"><div class="r"><span>YouTube</span><span>13.5%</span></div><div class="track"><i class="m" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Disney</span><span>11.3%</span></div><div class="track"><i class="m" style="--w:75"></i></div></div>
+    <div class="meter"><div class="r"><span>Netflix</span><span>6.4%</span></div><div class="track"><i style="--w:43"></i></div></div>
+    <p class="note">Nielsen data as reported by Adigitalboom.<sup><a href="#s12">12</a></sup> Skydance and Disney include broadcast and cable. Nielsen changed its method in September, so Netflix's fall from 7.7% in August is not a like-for-like decline.<sup><a href="#s13">13</a></sup></p></div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>January 21, 2027 (expected)</td><td>Q4 results<sup><a href="#s6">6</a></sup></td><td>First likely look at 2027 revenue and margin guidance, the main near-term test.</td></tr>
+      <tr><td>Q1 2027</td><td>Annual viewing report<sup><a href="#s3">3</a></sup></td><td>Shows whether second-half hours grew faster than 2%.</td></tr>
+      <tr><td>From March 2027</td><td>Ad tier opens in 15 more countries<sup><a href="#s1">1</a></sup></td><td>Widens the audience that Netflix can sell to advertisers.</td></tr>
+      <tr><td>Early 2027</td><td>Planned HBO Max and Paramount+ bundle<sup><a href="#s14">14</a></sup></td><td>A larger rival competing on price.</td></tr>
+      <tr><td>2027</td><td>Women's World Cup, exclusive in the US<sup><a href="#s18">18</a></sup></td><td>A rehearsal for the men's tournament in 2030.</td></tr>
+      <tr><td>No fixed date</td><td>Texas and Florida lawsuits</td><td>Could limit data use for ads or force design changes.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>2027 revenue guidance of 11% or more in constant currency</li><li>Operating margin guidance above 33%</li><li>Viewing hours growing 3% or more</li><li>Ad revenue on course for $4B or more in 2027</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>Revenue growth below 9%</li><li>Churn worsening after a price rise</li><li>Viewing hours flat or falling</li><li>Content cash spend well above 1.1 times amortisation</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values over about 12 months. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 30% probability</h3><div class="big">$48</div><p class="dn">−27% from $65.59</p><ul class="pts"><li>2027 EPS of $3.40 at 14 times earnings</li><li>Revenue growth slips to 7–8%</li><li>Ad growth disappoints again and churn rises</li></ul></div>
+    <div class="card"><h3>Base: 45% probability</h3><div class="big">$79</div><p class="up">+20% from $65.59</p><ul class="pts"><li>2027 EPS of $3.76 at 21 times earnings</li><li>Revenue growth of 10–11%</li><li>Margin rises by a point or two and buybacks continue</li></ul></div>
+    <div class="card bull"><h3>Bull: 25% probability</h3><div class="big">$109</div><p class="up">+66% from $65.59</p><ul class="pts"><li>2027 EPS of $4.05 at 27 times earnings</li><li>Revenue growth of 13% or more</li><li>Ad revenue passes $4.5B and viewing picks up</li></ul></div>
+  </div>
+  <p class="sub">The probability-weighted value is about $77, or 18% above the current price. A result near the bear case is a real possibility, so the average hides a wide spread.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>Operating margin rose from 17.8% in 2022 to 31.3%.</b> Content costs are spread over more revenue, so growth converts into profit.</li>
+      <li><b>The shares trade at 17.4 times 2027 consensus EPS.</b> That is well below any year-end trailing multiple since 2021, which leaves room for recovery.</li>
+      <li><b>Churn improved year over year in Q3.</b> Members are accepting price rises, the clearest sign of pricing power.</li>
+      <li><b>Ad revenue should grow about 80% in 2026, even after the cut.</b> At 5% of sales, it can still lift overall growth.</li>
+      <li><b>Buybacks over twelve months equal about 4.8% of market value.</b> A lower share price makes each dollar retire more stock.</li>
+      <li><b>Netflix says it reaches under 45% of broadband households in its market.</b><sup><a href="#s4">4</a></sup> There is still room to add members abroad.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>Hours watched grew 2% in the first half.</b> Revenue growth that comes from price has a ceiling.</li>
+      <li><b>Revenue growth fell from 17.6% to 11.8% in three quarters.</b> Shares valued for growth often lose their multiple as growth fades.</li>
+      <li><b>YouTube has twice Netflix's share of US TV viewing.</b> It pays for content largely through revenue sharing and carries less risk on each title.</li>
+      <li><b>The ad target was cut to $2.7B from $3B.</b> The most important new growth source is behind plan.</li>
+      <li><b>World Cup rights reportedly cost up to $4B, about $700M above rival bids.</b> Sports could erode the margin gains investors are paying for.</li>
+      <li><b>The Warner Bros. bid suggested a need for more content.</b> Rivals have since merged, and Netflix must keep pace alone.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+  </div>
+  <div class="score"><strong>76<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. Profitability and financial strength lift it. Slowing growth and competition for attention pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Buy</div>
+    <p class="line">A high-quality business at a reasonable price, held with modest conviction until viewing growth improves.</p>
+    <p>Netflix earns returns on capital above 30%, carries little debt and is reducing its share count. At about 17 times 2027 consensus earnings, the price already assumes that growth settles near 10%. The midpoint of this report's fair-value range is $79, about 20% above the current price. The margin of safety is thin, though: $65.59 sits just inside the low end of that range, and the shares have already rallied 12% in seven sessions. If January's guidance points to growth below 9%, this verdict would no longer hold. <span class="conf">Confidence: Medium to Low</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>Margins can keep rising as ads scale, so earnings could grow well ahead of revenue while buybacks shrink the share count.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>Viewing is a leading indicator. If hours stay flat, price rises will eventually meet resistance and growth will fall below what the price needs.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000290/ex991_q326.htm">Netflix Q3 2026 shareholder letter, Form 8-K, October 20, 2026</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000291/nflx-20260930.htm">Netflix Form 10-Q for September 30, 2026</a> (cover, financial statements and debt note read)</li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000211/ex991_q226.htm">Netflix Q2 2026 shareholder letter</a></li>
+    <li id="s4"><a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000137/ex991_q126.htm">Netflix Q1 2026 shareholder letter</a></li>
+    <li id="s5"><a href="https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm">Netflix Q4 2025 shareholder letter</a></li>
+    <li id="s6"><a href="https://stockanalysis.com/stocks/nflx/statistics/">StockAnalysis: NFLX statistics, December 27, 2026</a></li>
+    <li id="s7"><a href="https://stockanalysis.com/stocks/nflx/forecast/">StockAnalysis: NFLX forecast, updated December 18, 2026</a></li>
+    <li id="s8"><a href="https://stockanalysis.com/stocks/nflx/financials/">StockAnalysis: NFLX financial statements</a></li>
+    <li id="s9"><a href="https://stockanalysis.com/stocks/nflx/financials/ratios/">StockAnalysis: NFLX ratios</a></li>
+    <li id="s10"><a href="https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000189/nflx-20260604.htm">Netflix Form 8-K: 2026 annual meeting results</a></li>
+    <li id="s11"><a href="https://www.sec.gov/Archives/edgar/data/1065280/000119312526159286/d20613ddef14a.htm">Netflix 2026 proxy statement</a> (partly read)</li>
+    <li id="s12"><a href="https://adigitalboom.com/insights/nielsen-the-gauge/">Adigitalboom: Nielsen's The Gauge, December 16, 2026</a></li>
+    <li id="s13"><a href="https://www.tubefilter.com/2026/10/22/nielsen-the-gauge-youtube-record-watch-time-share-us-tv/">Tubefilter: The Gauge, August 2026 edition</a></li>
+    <li id="s14"><a href="https://finance.yahoo.com/markets/stocks/article/everything-thats-gone-wrong-for-netflix-this-year-165103693.html">Yahoo Finance: what went wrong for Netflix, December 24, 2026</a></li>
+    <li id="s15"><a href="https://www.fool.com/investing/2026/12/24/netflix-stock-fell-33-in-2026-is-it-finally-a-buy/">Motley Fool, December 24, 2026</a></li>
+    <li id="s16"><a href="https://www.trefis.com/stock/nflx/articles/638609/netflix-stock-rides-a-7-day-winning-streak-to-a-12-gain/2026-12-25">Trefis, December 25, 2026</a></li>
+    <li id="s17"><a href="https://www.cnbc.com/2026/12/17/fifa-announces-2030-2034-mens-world-cups-will-air-on-netflix-in-us.html">CNBC: FIFA confirms Netflix rights, December 17, 2026</a></li>
+    <li id="s18"><a href="https://stockanalysis.com/news/netflix-us-world-cup-rights-2030-2034/">StockAnalysis News, citing AP and CNBC, December 11, 2026</a></li>
+    <li id="s19"><a href="https://ratings.moodys.com/ratings-news/466756">Moody's rating action on Netflix</a> (search summary)</li>
+    <li id="s20"><a href="https://deadline.com/2026/10/netflix-layoffs-underway-1237156351/">Deadline: Netflix layoffs, October 2026</a> (search summary)</li>
+    <li id="s21"><a href="https://www.morningstar.com/stocks/after-earnings-is-netflix-stock-buy-sell-or-fairly-valued-5">Morningstar: Netflix after earnings</a> (search summary; page not accessible)</li>
+    <li id="s22"><a href="https://qz.com/netflix-q3-earnings-brazil-tax-hit-kpop-demon-hunters">Quartz: Brazil tax charge in Q3 2025</a> (search summary)</li>
+    <li id="s23"><a href="https://www.lexology.com/library/detail.aspx?g=351d4a0a-5041-4d29-ba1d-1e303c165bb8">Lexology: Texas attorney general's lawsuit</a> (search summary)</li>
+    <li id="s24"><a href="https://openclassactions.com/news/florida-ag-netflix-privacy-lawsuit.php">OpenClassActions: Florida lawsuit</a> (search summary, secondary source)</li>
+    <li id="s25">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/dis/statistics/">Disney</a>, <a href="https://stockanalysis.com/stocks/spot/statistics/">Spotify</a>, <a href="https://stockanalysis.com/stocks/googl/statistics/">Alphabet</a>, <a href="https://stockanalysis.com/stocks/amzn/statistics/">Amazon</a>, <a href="https://stockanalysis.com/stocks/cmcsa/statistics/">Comcast</a>, <a href="https://stockanalysis.com/stocks/psky/statistics/">Skydance</a></li>
+    <li id="s26"><a href="https://businesstats.com/netflix-employees/">BusinessStats: Netflix employees</a> (search summary, secondary source)</li>
+    <li id="s27"><a href="https://www.defenseworld.net/2026/12/13/netflix-inc-nasdaqnflx-stock-has-consensus-target-price-of-88-02-according-to-analysts.html">Defense World: consensus target, December 13, 2026</a> (search summary)</li>
+  </ol>
+  <p><b>Limits of this report.</b> The legal, tax-contingency and buyback-detail sections of the latest 10-Q could not be read, nor could the proxy's ownership table. Litigation and insider figures therefore rely on secondary sources. No 2026 Christmas Day NFL ratings were found.</p>
+  <p style="margin-top:14px">Report type: stock. Generated: 2026-12-27 (UTC). Prompt version: 8db4c8e. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('scrub'),els=document.querySelectorAll('.an');
+  function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}
+  addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
