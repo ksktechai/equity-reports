@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=anthropic; name=Anthropic; generated=2026-12-27; prompt=320da06 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropic Stock Analysis · ANT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+  :root{
+    --bg:#14110f;--deep:#1b1714;--panel:#241f1b;--line:#3a322c;
+    --ink:#f3ece2;--mute:#b9ada0;--faint:#94887b;
+    --clay:#d97757;--clay-soft:#eb9c80;--sand:#d8c3a0;--sky:#8fb4cf;
+    --green:#7fc79a;--amber:#e6b455;--red:#ec7070;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'Newsreader',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(1000px 560px at 85% -8%,rgba(217,119,87,.15),transparent 62%),var(--bg);
+    color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--clay-soft)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  sup a{font-family:var(--mono);font-size:10px;text-decoration:none;padding:0 1px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-soft)}
+
+  header.hero{position:relative;padding:76px 0 52px;border-bottom:1px solid var(--line);overflow:hidden}
+  .burst{position:absolute;right:-70px;top:-50px;width:440px;height:440px;opacity:.2;pointer-events:none}
+  .burst g{transform-origin:220px 220px;animation:turn 160s linear infinite}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  .hero-inner{position:relative;z-index:1}
+  .pills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .pill{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:5px 11px;border:1px solid var(--line);border-radius:100px;color:var(--mute);background:var(--deep)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 6px}
+  .ticker{font-family:var(--mono);font-weight:600;font-size:.32em;color:var(--clay-soft);border:1px solid rgba(217,119,87,.45);border-radius:8px;padding:6px 12px;margin-left:14px;position:relative;top:-.2em;background:rgba(217,119,87,.09)}
+  .sub{color:var(--mute);max-width:62ch;font-size:17px;margin-top:14px}
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:36px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+  .cell{background:var(--deep);padding:18px 16px}
+  .cell .v{font-family:var(--mono);font-weight:600;font-size:clamp(18px,2.3vw,24px)}
+  .cell .k{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:6px}
+  .clay{color:var(--clay-soft)}.pos{color:var(--green)}.neg{color:var(--red)}.amb{color:var(--amber)}
+  .conflict{margin-top:28px;border:1px solid var(--amber);border-radius:14px;padding:18px 22px;background:rgba(230,180,85,.07)}
+  .conflict strong{color:var(--amber)}
+  .conflict p{color:var(--mute);font-size:14.5px;margin-top:4px}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--clay-soft);border:1px solid rgba(217,119,87,.35);border-radius:6px;padding:2px 8px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;line-height:1.12}
+  h4{font-size:16px;font-weight:600;margin-top:36px}
+  .lede{color:var(--mute);max-width:70ch;margin-top:14px;font-size:16px}
+  .note{font-size:13px;color:var(--faint);margin-top:14px;max-width:85ch}
+  .conf{font-family:var(--mono);font-size:11px;color:var(--sky);border:1px solid rgba(143,180,207,.35);border-radius:4px;padding:1px 6px;white-space:nowrap}
+  .est{font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid rgba(230,180,85,.4);border-radius:4px;padding:1px 4px;white-space:nowrap}
+
+  .grid{display:grid;gap:18px;margin-top:28px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:linear-gradient(180deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+  .card h3{font-size:20px;font-weight:600}
+  .card p{color:var(--mute);font-size:14.5px;margin-top:8px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .row .l{color:var(--faint)}.row .r{font-family:var(--mono);font-weight:500;text-align:right}
+  .callout{margin-top:26px;border-left:2px solid var(--clay);background:linear-gradient(90deg,rgba(217,119,87,.09),transparent);padding:16px 22px;border-radius:0 12px 12px 0}
+  .callout b{display:block;color:var(--clay-soft);font-size:15px;margin-bottom:4px}
+  .callout p{color:var(--mute);font-size:15px}
+
+  .tbl{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--deep)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:11px;color:var(--faint);background:var(--panel);font-weight:500}
+  tr:last-child td{border-bottom:none}
+  td.n,th.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+  tr.me td{background:rgba(217,119,87,.1)}tr.med td{background:var(--panel);font-weight:600}
+
+  .chart{margin-top:26px;background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .ct{font-size:15px;font-weight:600}.cs{font-family:var(--mono);font-size:11px;color:var(--faint);margin:3px 0 14px}
+  svg.c{width:100%;height:auto;display:block}
+  .leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+  .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .grow{transform-box:fill-box;transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .grow.down{transform-origin:top}
+  .js .pre .grow{transform:scaleY(0)}
+
+  .hb{display:grid;grid-template-columns:200px 1fr 92px;gap:14px;align-items:center;padding:7px 0;font-size:13.5px}
+  .hb .t{height:16px;background:var(--panel);border-radius:4px;overflow:hidden}
+  .fill{display:block;height:100%;border-radius:4px;background:var(--clay);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .js .pre .fill{width:0!important}
+  .hb .q{font-family:var(--mono);text-align:right}
+
+  .risk{display:grid;grid-template-columns:1fr auto;gap:3px 18px;padding:13px 0;border-top:1px solid var(--line)}
+  .risk .nm{font-weight:500;font-size:15px}
+  .risk .why{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+  .meter{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:600;font-size:14px}
+  .track{width:130px;height:7px;background:var(--panel);border-radius:4px;overflow:hidden}
+  .hi{background:var(--red)}.md{background:var(--clay)}.lo{background:var(--amber)}
+
+  .col{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .col .h{padding:14px 22px;font-weight:600}
+  .bull .h{background:rgba(127,199,154,.13);color:var(--green)}.bear .h{background:rgba(236,112,112,.13);color:var(--red)}
+  .it{padding:14px 22px;border-top:1px solid var(--line)}
+  .it b{font-size:14.5px;font-weight:500;display:block}.it span{font-size:13.5px;color:var(--mute)}
+  .prob{font-family:var(--mono);font-size:34px;font-weight:600}
+  .tgt{font-family:var(--mono);font-weight:600;font-size:19px;margin:8px 0}
+
+  .tl{margin-top:26px}
+  .tl div.e{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:13px 0 13px 24px;border-left:1px solid var(--line);position:relative}
+  .tl div.e::before{content:"";position:absolute;left:-5px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--clay)}
+  .tl .d{font-family:var(--mono);font-size:13px;color:var(--clay-soft)}
+  .tl .x{font-size:15px}.tl .x span{display:block;font-size:13.5px;color:var(--mute)}
+
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:28px}
+  .sl{display:grid;grid-template-columns:150px 1fr 26px;gap:12px;align-items:center;font-size:13.5px;color:var(--mute)}
+  .sl .track{width:100%}.sl b{font-family:var(--mono);color:var(--ink);text-align:right}
+  .verdict{margin-top:30px;border:1px solid var(--clay);border-radius:18px;background:linear-gradient(160deg,var(--panel),var(--bg));padding:36px 28px;text-align:center}
+  .verdict .w{font-family:var(--serif);font-size:clamp(50px,9vw,80px);color:var(--clay-soft);line-height:1.1}
+  .verdict p{max-width:68ch;margin:16px auto 0;color:var(--mute);font-size:15px}
+  .src{columns:2;column-gap:34px;font-size:12.5px;color:var(--mute);margin:24px 0 0 20px}
+  .src li{break-inside:avoid;margin-bottom:7px;overflow-wrap:anywhere}
+  footer{padding:44px 0 66px;text-align:center}
+  footer p{font-size:13px;color:var(--faint);max-width:74ch;margin:0 auto 10px}
+  footer .big{color:var(--ink);font-size:15px}
+  @media(max-width:860px){
+    .strip{grid-template-columns:repeat(2,1fr)}
+    .g2,.g3,.g4,.scores{grid-template-columns:1fr}
+    .hb{grid-template-columns:110px 1fr 74px;gap:9px;font-size:12px}
+    .tl div.e{grid-template-columns:1fr;gap:3px}
+    .src{columns:1}.track{width:84px}.ticker{margin-left:8px}
+    .chart{padding:16px 10px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<main>
+
+<header class="hero">
+  <svg class="burst" viewBox="0 0 440 440" aria-hidden="true"><g id="burst" stroke="#d97757" stroke-width="13" stroke-linecap="round"></g></svg>
+  <div class="wrap hero-inner">
+    <div class="pills"><span class="pill">Nasdaq: ANT</span><span class="pill">Listed 19 Nov 2026</span><span class="pill">Generated 2026-12-27</span><span class="pill">Educational, not advice</span></div>
+    <div class="eyebrow">Listed-stock analysis</div>
+    <h1>Anthropic<span class="ticker">ANT</span></h1>
+    <p class="sub">Quarterly revenue is up twelvefold in a year. So is the ambition: $901B of signed spending, mostly on compute. The shares have risen 89% from the IPO price in five weeks.</p>
+    <div class="strip">
+      <div class="cell"><div class="v clay">$157.05</div><div class="k">Close, 24 Dec 2026</div></div>
+      <div class="cell"><div class="v">$2.10T</div><div class="k">Market cap, shares outstanding</div></div>
+      <div class="cell"><div class="v">~$2.86T</div><div class="k">Fully diluted value [EST]</div></div>
+      <div class="cell"><div class="v">~$1.96T</div><div class="k">Enterprise value [EST]</div></div>
+      <div class="cell"><div class="v">$73.85–161.87</div><div class="k">Range since listing</div></div>
+      <div class="cell"><div class="v">$35.3B</div><div class="k">Revenue, last 12 months</div></div>
+      <div class="cell"><div class="v pos">+1,127%</div><div class="k">Q3 revenue growth, YoY</div></div>
+      <div class="cell"><div class="v">−3% / +15%</div><div class="k">Q3 op. margin, GAAP / adjusted</div></div>
+      <div class="cell"><div class="v">None</div><div class="k">Dividend</div></div>
+      <div class="cell"><div class="v">Software / AI</div><div class="k">Sector</div></div>
+    </div>
+    <p class="note">The live price will have moved since generation. Price and range: StockAnalysis<sup><a href="#s1">[1]</a></sup>. Market cap and enterprise value are calculated in sections 05 and 06.</p>
+    <div class="conflict">
+      <strong>Conflict of interest: read this first</strong>
+      <p>This report was written by Claude, an AI model made by Anthropic, the company being analysed. Treat its judgements with extra scepticism. To limit discretion, the verdict follows a fixed rule stated in section 12. The report uses public sources only, and outside valuations are shown beside its own.</p>
+    </div>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Executive summary</h2></div>
+  <p class="lede">Anthropic builds the Claude family of AI models. It earns money mainly by charging businesses for usage (79% of revenue in the first nine months of 2026), and the rest comes from subscriptions<sup><a href="#s3">[3]</a></sup>. Its largest cost is the computing power needed to train and run those models.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Bull thesis</h3><p>Quarterly revenue has overtaken the figure reported for OpenAI<sup><a href="#s17">[17]</a></sup>, and operating losses have nearly closed while the company scales.</p></div>
+    <div class="card"><h3 class="neg">Bear thesis</h3><p>The price already assumes roughly $830B of 2031 revenue <span class="est">EST</span>, while most of the compute bill is owed whether or not that demand arrives.</p></div>
+  </div>
+  <h4>What changed most recently</h4>
+  <div class="grid g3">
+    <div class="card"><div class="tag">21 Dec</div><h3>New models, same price</h3><p>Claude Opus 5.6 and Sonnet 5.6 launched with unchanged API prices<sup><a href="#s14">[14]</a></sup>.</p></div>
+    <div class="card"><div class="tag">21–24 Dec</div><h3>A violent week</h3><p>The shares fell 11% in two sessions around Nasdaq-100 inclusion and a chip export-control vote, then rose 14% to a record close<sup><a href="#s1">[1]</a><a href="#s15">[15]</a></sup>.</p></div>
+    <div class="card"><div class="tag">30 Nov</div><h3>Next model delayed</h3><p>Pretraining moved from November to January at the earliest, to strengthen security and alignment. It can slip further<sup><a href="#s13">[13]</a></sup>.</p></div>
+  </div>
+  <div class="callout"><b>Analysis complexity: 9 / 10</b><p>There are only seven quarters of quarterly data, three defensible share counts, net losses dominated by accounting charges, and commitments running to 2045.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Business model</h2></div>
+  <p class="lede">Growth is coming largely from existing customers spending much more. Reported net revenue retention is about 900%, a company-defined and unaudited measure<sup><a href="#s3">[3]</a><a href="#s9">[9]</a></sup>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Revenue line</th><th class="n">9M 2026</th><th class="n">% of total</th><th class="n">2025</th><th>Margin</th></tr></thead>
+    <tbody>
+      <tr><td>Usage-based (API and consumption)</td><td class="n">$26.3B</td><td class="n">79%</td><td class="n">~$3.8B</td><td>Not publicly available</td></tr>
+      <tr><td>Subscriptions</td><td class="n">$6.9B</td><td class="n">21%</td><td class="n">~$0.8B</td><td>Not publicly available</td></tr>
+      <tr class="med"><td>Total</td><td class="n">$33.2B</td><td class="n">100%</td><td class="n">$4.6B</td><td>−4% operating (9M 2026)</td></tr>
+    </tbody></table></div>
+  <p class="note">Total revenue grew about 13-fold against the first nine months of 2025. Geography is available for H1 2026 only: US $11.8B (72%), international $4.5B (28%)<sup><a href="#s6">[6]</a></sup>. The 2025 split comes from a secondary summary. <span class="conf">Confidence: Medium</span></p>
+  <div class="grid g3">
+    <div class="card"><div class="tag">Customers</div>
+      <div class="row"><span class="l">Paying $100K+ a year</span><span class="r">11,900+</span></div>
+      <div class="row"><span class="l">Paying $1M+</span><span class="r">1,900+</span></div>
+      <div class="row"><span class="l">Paying $10M+</span><span class="r">~250</span></div>
+      <div class="row"><span class="l">Top five, share of revenue</span><span class="r">~25%</span></div></div>
+    <div class="card"><div class="tag">Distribution</div>
+      <div class="row"><span class="l">Via cloud marketplaces</span><span class="r">44%</span></div>
+      <div class="row"><span class="l">Any customer above 10%</span><span class="r">None</span></div>
+      <div class="row"><span class="l">US firms paying Anthropic</span><span class="r">43.8%</span></div>
+      <div class="row"><span class="l">US firms paying OpenAI</span><span class="r">40.6%</span></div></div>
+    <div class="card"><div class="tag">Unit economics</div>
+      <div class="row"><span class="l">Compute, % of revenue, 2025</span><span class="r">160%</span></div>
+      <div class="row"><span class="l">Compute, Q2 2026</span><span class="r">48%</span></div>
+      <div class="row"><span class="l">Compute, Q3 2026</span><span class="r amb">58%</span></div>
+      <div class="row"><span class="l">ARPU</span><span class="r">Not available</span></div></div>
+  </div>
+  <p class="note">Customers and channel<sup><a href="#s3">[3]</a><a href="#s9">[9]</a></sup>; business adoption is Ramp card data for September 2026, via a secondary source<sup><a href="#s16">[16]</a></sup>; compute ratios<sup><a href="#s6">[6]</a></sup>. Other surveys rank the vendors differently.</p>
+  <div class="callout"><b>Do the economics improve with scale? Yes, but not in a straight line.</b><p>Compute fell from 160% of revenue in 2025 to 48% in Q2 2026, then rose to 58% in Q3. The prospectus warns that compute cost is recognised before the revenue it supports, so margins can compress in build-out periods<sup><a href="#s2">[2]</a></sup>. <span class="conf">Confidence: Medium</span></p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Financial trajectory</h2></div>
+  <p class="lede">Five years of history are not available. The figures found start at 2023, when revenue was $41M.</p>
+  <div class="chart" data-anim>
+    <div class="ct">Quarterly revenue reached $17.0B in Q3 2026</div><div class="cs">$ billions, Q1 2025 to Q3 2026. 2026 quarters unaudited.</div>
+    <svg class="c" id="rev" viewBox="0 0 760 270" role="img" aria-label="Quarterly revenue in billions of dollars: 0.38, 0.79, 1.38, 2.04, 4.73, 11.56 and 16.96"></svg>
+  </div>
+  <div class="chart" data-anim>
+    <div class="ct">Operating profit appeared in Q2, then slipped back to a small loss</div><div class="cs">GAAP operating income, $ billions</div>
+    <svg class="c" id="op" viewBox="0 0 760 270" role="img" aria-label="Quarterly operating income in billions of dollars: minus 0.94, minus 1.20, minus 3.09, minus 2.84, minus 1.67, plus 0.97, minus 0.57"></svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">9M 2026</th><th class="n">LTM Q3 26</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td class="n">41</td><td class="n">386</td><td class="n">4,585</td><td class="n">33,242</td><td class="n">35,282</td></tr>
+      <tr><td>Gross profit (company cost-of-revenue basis)</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">1,812</td><td class="n">~85% margin</td><td class="n">n/a</td></tr>
+      <tr><td>Compute and infrastructure</td><td class="n">433</td><td class="n">2,522</td><td class="n">7,326</td><td class="n">18,808</td><td class="n">21,753</td></tr>
+      <tr><td>Operating income (GAAP)</td><td class="n neg">−551</td><td class="n neg">−2,980</td><td class="n neg">−8,060</td><td class="n neg">−1,260</td><td class="n neg">−4,096</td></tr>
+      <tr><td>Adjusted operating income</td><td class="n neg">−522</td><td class="n neg">−2,788</td><td class="n neg">−4,854</td><td class="n pos">4,081</td><td class="n">n/a</td></tr>
+      <tr><td>Net income (GAAP)</td><td class="n neg">−1,531</td><td class="n neg">−8,309</td><td class="n neg">−41,965</td><td class="n neg">−104,039</td><td class="n neg">~−120,900</td></tr>
+      <tr><td>EPS (GAAP)</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td><td class="n neg">−$59.74</td></tr>
+      <tr><td>Operating cash flow</td><td class="n">n/a</td><td class="n">n/a</td><td class="n neg">−2,637</td><td class="n pos">6,569</td><td class="n pos">5,956</td></tr>
+      <tr><td>Free cash flow (OCF less property and equipment)</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td><td class="n pos">5,644</td><td class="n">n/a</td></tr>
+      <tr><td>Operating margin</td><td class="n neg">−1,344%</td><td class="n neg">−772%</td><td class="n neg">−176%</td><td class="n neg">−4%</td><td class="n neg">−12%</td></tr>
+      <tr><td>Net margin</td><td class="n neg">−3,734%</td><td class="n neg">−2,153%</td><td class="n neg">−915%</td><td class="n neg">−313%</td><td class="n neg">−343%</td></tr>
+      <tr><td>Free cash flow margin</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td><td class="n pos">17%</td><td class="n">n/a</td></tr>
+    </tbody></table></div>
+  <p class="note">n/a = information not publicly available in the sources reviewed. Revenue, adjusted operating income and 2025–26 net loss: prospectus excerpts<sup><a href="#s2">[2]</a></sup>. Cost and quarterly lines<sup><a href="#s3">[3]</a><a href="#s6">[6]</a></sup>. Cash flow<sup><a href="#s5">[5]</a></sup>. LTM net loss and EPS<sup><a href="#s1">[1]</a></sup>. LTM revenue, operating income, compute and operating cash flow are calculated as 2025 less 9M 2025 plus 9M 2026. 2025 includes a $1.5B copyright settlement. <span class="conf">Confidence: High on revenue and operating income; Medium elsewhere</span></p>
+
+  <div class="grid g4">
+    <div class="card"><div class="tag">Revenue CAGR 2023–25</div><h3 class="pos">~+957%</h3><p>From a very small base.</p></div>
+    <div class="card"><div class="tag">EPS and FCF CAGR</div><h3>Not meaningful</h3><p>Losses or undisclosed in the base years.</p></div>
+    <div class="card"><div class="tag">Revenue per employee</div><h3>~$6.7M</h3><p>LTM revenue over about 5,300 staff<sup><a href="#s3">[3]</a></sup>. <span class="est">EST</span></p></div>
+    <div class="card"><div class="tag">ROIC and ROE</div><h3>Negative</h3><p>Trailing operating and net losses make a ratio uninformative.</p></div>
+  </div>
+
+  <h4>Latest reported quarter: Q3 2026</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="n">Q3 2025</th><th class="n">Q2 2026</th><th class="n">Q3 2026</th><th class="n">QoQ</th><th class="n">YoY</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td class="n">1,382</td><td class="n">11,555</td><td class="n">16,956</td><td class="n pos">+47%</td><td class="n pos">+1,127%</td></tr>
+      <tr><td>Compute and infrastructure</td><td class="n">2,047</td><td class="n">5,558</td><td class="n">9,860</td><td class="n neg">+77%</td><td class="n neg">+382%</td></tr>
+      <tr><td>Operating income</td><td class="n neg">−3,089</td><td class="n pos">974</td><td class="n neg">−567</td><td class="n">Profit to loss</td><td class="n">Narrowed</td></tr>
+      <tr><td>Adjusted operating income</td><td class="n">n/a</td><td class="n pos">2,235</td><td class="n pos">2,463</td><td class="n pos">+10%</td><td class="n">n/a</td></tr>
+      <tr><td>Adjusted operating margin</td><td class="n">n/a</td><td class="n">19%</td><td class="n">15%</td><td class="n neg">−4 pts</td><td class="n">n/a</td></tr>
+    </tbody></table></div>
+  <p class="note"><strong>Beat or miss:</strong> not applicable. Q3 was disclosed in the prospectus before the company was listed. <strong>Better:</strong> revenue, and a run-rate the company put at about $81B at the end of October. <strong>Worse:</strong> compute grew faster than revenue, and price cuts reportedly cost about $600M of Q3 revenue<sup><a href="#s7">[7]</a><a href="#s9">[9]</a></sup>. <strong>Guidance:</strong> no numeric guidance found<sup><a href="#s9">[9]</a></sup>.</p>
+  <div class="callout"><b>GAAP, adjusted and "gross margin" tell different stories</b><p>The $104B nine-month net loss is mostly a $94.3B non-cash charge as convertible notes and similar instruments rose in value. The operating line is the better guide. Adjusted figures add back stock pay, which was $3.3B over nine months and is a real cost to holders<sup><a href="#s2">[2]</a></sup>. The ~85% gross margin leaves out most compute, and one data vendor shows 48.6%<sup><a href="#s6">[6]</a><a href="#s11">[11]</a></sup>. This report relies on compute as a share of revenue.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>The compute bill, to scale</h2></div>
+  <p class="lede">Anthropic has about $900.9B of committed spending, nearly all for compute. That is about 26 times its last twelve months of revenue.</p>
+  <div class="chart" data-anim>
+    <div class="ct">Commitments dwarf both cash and revenue</div><div class="cs">$ billions, all bars on one scale</div>
+    <div class="hb"><span>Total committed</span><div class="t"><span class="fill" style="width:100%"></span></div><span class="q">$900.9B</span></div>
+    <div class="hb"><span>Due before 2031</span><div class="t"><span class="fill" style="width:50.1%"></span></div><span class="q">$451.6B</span></div>
+    <div class="hb"><span>Cash after IPO [EST]</span><div class="t"><span class="fill" style="width:27.1%;background:var(--green)"></span></div><span class="q">~$244B</span></div>
+    <div class="hb"><span>Due within 12 months</span><div class="t"><span class="fill" style="width:7.8%"></span></div><span class="q">$70.7B</span></div>
+    <div class="hb"><span>Revenue, last 12 months</span><div class="t"><span class="fill" style="width:3.9%;background:var(--sky)"></span></div><span class="q">$35.3B</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Counterparty</th><th class="n">Amount</th><th>Term</th><th>Can it be cancelled?</th></tr></thead>
+    <tbody>
+      <tr><td>Broadcom (TPU equipment leases)</td><td class="n">~$161.2B</td><td>Five-year leases</td><td>No, during the lease</td></tr>
+      <tr><td>Google</td><td class="n">≥$121.3B</td><td>To Jul 2033</td><td>Only for Google's uncured breach</td></tr>
+      <tr><td>SpaceXAI</td><td class="n">≤$120.5B</td><td>Into 2029</td><td class="pos">Yes, 90 days' notice after Jan and Mar 2027</td></tr>
+      <tr><td>Amazon</td><td class="n">≥$110.0B</td><td>To Apr 2036</td><td>Only for Amazon's uncured breach</td></tr>
+      <tr><td>Microsoft</td><td class="n">≥$47.2B</td><td>To Jun 2033</td><td>Breach or undelivered capacity</td></tr>
+      <tr><td>Nscale</td><td class="n">≤$44.6B</td><td>Into 2033</td><td>Limited cases</td></tr>
+      <tr><td>Lambda</td><td class="n">~$41.3B</td><td>Into 2034</td><td class="pos">$34.9B terminable by either party</td></tr>
+      <tr><td>Other, not itemised in sources</td><td class="n">~$255B</td><td>To 2045</td><td>Information not publicly available</td></tr>
+    </tbody></table></div>
+  <p class="note">Totals from the prospectus<sup><a href="#s2">[2]</a></sup>; counterparties from Kadoa's reading of the amended S-1<sup><a href="#s3">[3]</a></sup>. About $186B in total is terminable or conditional. An earlier amendment showed $895.4B; the later figure is used. "Other" is the remainder by subtraction. <span class="conf">Confidence: High on totals, Medium on the split</span></p>
+  <div class="callout"><b>Why this matters more than the net loss</b><p>Spending $451.6B before 2031 averages about $106B a year. Q3 compute spending annualises to about $39B. The contracts therefore only work if revenue keeps multiplying.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Balance sheet and share count</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th class="n">30 Sep 2026</th><th class="n">After IPO, as adjusted</th><th>Comment</th></tr></thead>
+    <tbody>
+      <tr><td>Cash and short-term investments</td><td class="n">$131.8B</td><td class="n">$232.4B</td><td>About $244B with the full underwriter option <span class="est">EST</span></td></tr>
+      <tr><td>Convertible notes (carrying value)</td><td class="n">$130.5B</td><td class="n">$109.7B</td><td>Amazon notes; principal is only $6.2B</td></tr>
+      <tr><td>Net cash</td><td class="n">$1.3B</td><td class="n">$122.6B</td><td>About $135B with the option <span class="est">EST</span></td></tr>
+      <tr><td>Stockholders' equity</td><td class="n">n/a</td><td class="n">$128.9B</td><td>Before the option</td></tr>
+      <tr><td>Interest coverage</td><td class="n">Not meaningful</td><td class="n">Not meaningful</td><td>GAAP operating loss</td></tr>
+    </tbody></table></div>
+  <p class="note">Prospectus capitalisation table<sup><a href="#s2">[2]</a></sup>. The option added 147M shares at $83, about $12.2B before fees<sup><a href="#s4">[4]</a></sup>.</p>
+  <h4>Which share count? It changes the valuation by about $760B</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th class="n">Shares</th><th class="n">Value at $157.05</th><th>What it includes</th></tr></thead>
+    <tbody>
+      <tr><td>Outstanding</td><td class="n">13.37B</td><td class="n">$2.10T</td><td>7.73B Class A plus 5.64B Class N</td></tr>
+      <tr><td>Plus options and RSUs</td><td class="n">16.17B</td><td class="n">$2.54T</td><td>1.77B options at a $2.91 average strike, 1.03B RSUs</td></tr>
+      <tr class="me"><td>Fully diluted <span class="est">EST</span></td><td class="n">~18.2B</td><td class="n">~$2.86T</td><td>Adds Amazon's remaining notes and donation-matching shares</td></tr>
+    </tbody></table></div>
+  <p class="note">Share counts from the prospectus and closing 8-K<sup><a href="#s2">[2]</a><a href="#s4">[4]</a></sup>; the diluted estimate builds on two independent tallies of about 18.0–18.1B before the option<sup><a href="#s10">[10]</a></sup>. StockAnalysis shows 13.68B shares and $2.15T, which appears to count the 313M-share private placement twice. <span class="conf">Confidence: High on outstanding, Medium on diluted</span></p>
+  <div class="grid g3">
+    <div class="card"><div class="tag">Dividends</div><h3>None</h3><p>There is no payout history, so no payout ratio applies.</p></div>
+    <div class="card"><div class="tag">Buybacks</div><h3>None found</h3><p>An employee tender in April 2026 was priced at about $25.91 a share<sup><a href="#s10">[10]</a></sup>. The share count is rising.</p></div>
+    <div class="card"><div class="tag">Financial strength, opinion</div><h3 class="amb">6 / 10</h3><p>Cash exceeds the next 12 months of commitments more than three times over. Long-dated obligations keep the score down.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Valuation</h2></div>
+  <p class="lede">At about 56 times trailing sales, ANT trades at six times the peer median. On forward sales the premium falls to about three times.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Company</th><th class="n">Mkt cap</th><th class="n">Growth</th><th class="n">Gross margin</th><th class="n">EV/Sales</th><th class="n">Fwd P/S</th><th class="n">EV/EBITDA</th><th class="n">P/E</th><th class="n">Fwd P/E</th><th class="n">FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="me"><td><strong>Anthropic</strong></td><td class="n">$2.10T</td><td class="n">+1,127%*</td><td class="n">~85%†</td><td class="n">~55.7×</td><td class="n">19.1×</td><td class="n">n/m</td><td class="n">Loss</td><td class="n">~366×</td><td class="n">~0.3%‡</td></tr>
+      <tr><td>Microsoft</td><td class="n">$3.47T</td><td class="n">+18%</td><td class="n">68%</td><td class="n">10.2×</td><td class="n">8.4×</td><td class="n">17.2×</td><td class="n">24.4×</td><td class="n">22.5×</td><td class="n">1.7%</td></tr>
+      <tr><td>Alphabet</td><td class="n">$3.60T</td><td class="n">+22%</td><td class="n">61%</td><td class="n">7.4×</td><td class="n">6.0×</td><td class="n">18.8×</td><td class="n">15.3×</td><td class="n">21.3×</td><td class="n">0.6%</td></tr>
+      <tr><td>Meta</td><td class="n">$1.88T</td><td class="n">+28%</td><td class="n">81%</td><td class="n">7.9×</td><td class="n">6.4×</td><td class="n">16.5×</td><td class="n">25.1×</td><td class="n">22.7×</td><td class="n">1.5%</td></tr>
+      <tr><td>Nvidia</td><td class="n">$3.41T</td><td class="n">+93%</td><td class="n">75%</td><td class="n">9.3×</td><td class="n">5.4×</td><td class="n">13.9×</td><td class="n">15.2×</td><td class="n">9.8×</td><td class="n">4.4%</td></tr>
+      <tr><td>Oracle</td><td class="n">$377B</td><td class="n">+28%</td><td class="n">62%</td><td class="n">6.8×</td><td class="n">3.5×</td><td class="n">13.4×</td><td class="n">20.5×</td><td class="n">13.3×</td><td class="n neg">−11.5%</td></tr>
+      <tr><td>Palantir</td><td class="n">$502B</td><td class="n">+87%</td><td class="n">85%</td><td class="n">67.4×</td><td class="n">41.9×</td><td class="n">146×</td><td class="n">147×</td><td class="n">90.3×</td><td class="n">0.8%</td></tr>
+      <tr><td>SpaceX</td><td class="n">$2.11T</td><td class="n">+129%</td><td class="n">57%</td><td class="n">64.2×</td><td class="n">14.2×</td><td class="n">175×</td><td class="n">Loss</td><td class="n">50.1×</td><td class="n neg">−1.9%</td></tr>
+      <tr class="med"><td>Peer median</td><td class="n"></td><td class="n">+28%</td><td class="n">68%</td><td class="n">9.3×</td><td class="n">6.4×</td><td class="n">17.2×</td><td class="n">22.4×</td><td class="n">22.5×</td><td class="n">0.8%</td></tr>
+    </tbody></table></div>
+  <p class="note">24 Dec 2026 closes, StockAnalysis<sup><a href="#s1">[1]</a><a href="#s12">[12]</a></sup>. *Q3 year on year; peers are trailing twelve months. †Not comparable; see section 03. ‡Nine months of cash flow only. ANT's EV/Sales uses this report's enterprise value: $2.10T plus $110B of notes less $244B of cash. The vendor's own figure is 61.0× and omits IPO cash. OpenAI, the closest rival, is unlisted. Its Q3 revenue was reportedly about $10B<sup><a href="#s17">[17]</a></sup>. <span class="conf">Confidence: Medium</span></p>
+
+  <h4>Against its own history</h4>
+  <div class="chart" data-anim>
+    <div class="ct">The sales multiple has almost doubled since the IPO</div><div class="cs">Fully diluted or post-money value ÷ annualised revenue of the quarter shown</div>
+    <svg class="c" id="mult" viewBox="0 0 760 270" role="img" aria-label="Value to annualised quarterly revenue: March 2025 41 times, September 2025 33, February 2026 20, May 2026 21, IPO 22, now 42"></svg>
+  </div>
+  <p class="note">Calculated from round values of $61.5B, $183B, $380B, $965B, about $1.51T at IPO and about $2.86T now<sup><a href="#s8">[8]</a></sup>. Funding rounds use the quarter in which they closed. The IPO and current bars both use Q3 2026. On the $81B October run-rate, today's multiple is about 35×, against about 19× at the IPO. A listed trading range covers only five weeks.</p>
+
+  <h4>Price against fair-value estimates</h4>
+  <div class="chart">
+    <div class="ct">The shares rose above this report's fair-value range in mid-December</div><div class="cs">Daily close, 19 Nov to 24 Dec 2026, US$</div>
+    <svg class="c" id="px" viewBox="0 0 760 320" role="img" aria-label="Daily closing price from 97.17 dollars on 19 November, a low of 81.91 on 24 November, to 157.05 on 24 December, with a fair-value band of 98 to 129 dollars"></svg>
+    <div class="leg"><span><i style="background:#d97757"></i>ANT close</span><span><i style="background:rgba(127,199,154,.35)"></i>This report's range, $98–129 [EST]</span><span><i style="background:#8fb4cf"></i>Morningstar, $92</span><span><i style="background:#94887b"></i>IPO price, $83</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Whose estimate</th><th class="n">Per share</th><th class="n">vs $157.05</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Arete Research (Street high)</td><td class="n">$300</td><td class="n pos">+91%</td><td>Winning enterprise share and converting it to profit</td></tr>
+      <tr><td>Citi</td><td class="n">$185</td><td class="n pos">+18%</td><td>Leadership in compute, models and adoption</td></tr>
+      <tr><td>Morgan Stanley, JPMorgan</td><td class="n">$175</td><td class="n pos">+11%</td><td>Compute footprint; coding and knowledge work</td></tr>
+      <tr><td>Analyst average (47 analysts)</td><td class="n">$149</td><td class="n neg">−5%</td><td>42 of 47 rate it a buy or better</td></tr>
+      <tr class="me"><td>This report's midpoint <span class="est">EST</span></td><td class="n">~$113</td><td class="n neg">−28%</td><td>2031 earnings, discounted; shown below</td></tr>
+      <tr><td>Morningstar</td><td class="n">$92</td><td class="n neg">−41%</td><td>47% five-year revenue growth; range $25–188</td></tr>
+      <tr><td>HSBC (Street low)</td><td class="n">$90</td><td class="n neg">−43%</td><td>Fixed compute commitments; range $37–173</td></tr>
+      <tr><td>Aswath Damodaran</td><td class="n">~$79 <span class="est">EST</span></td><td class="n neg">−50%</td><td>$1.44T total; per share is this report's division by 18.2B</td></tr>
+    </tbody></table></div>
+  <p class="note">Targets are third-party opinions, not facts or this report's recommendation. Several bullish brokers were IPO underwriters. Sources<sup><a href="#s1">[1]</a><a href="#s11">[11]</a><a href="#s18">[18]</a><a href="#s19">[19]</a><a href="#s20">[20]</a></sup>. MarketBeat shows a higher average of $153.55; the S&amp;P Global average via StockAnalysis is used.</p>
+  <div class="callout"><b>This report's fair-value range: $98–129 [EST, Low confidence]</b><p>Base case: 2031 revenue of $520–680B, a 28% operating margin, 20% tax and 25× earnings. The result is discounted four years at 11% and divided by 19.5B shares. Existing cash is assumed to be spent on the build-out. Small changes move the answer a lot.</p></div>
+  <div class="callout"><b>What has to be true at $157?</b><p>On the same assumptions, 2031 revenue must reach about $830B. That is about 73% growth a year for five years from the 2026 consensus of $53.8B. Three large banks reportedly forecast $854B to over $1T for 2031<sup><a href="#s21">[21]</a></sup>, so the price needs something close to their view.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Governance and management</h2></div>
+  <p class="lede">Public shareholders own part of the economics but not control. Two single shares decide most votes, and neither belongs to them.</p>
+  <div class="grid g3">
+    <div class="card"><div class="tag">Class F, one share</div><h3>50.1% of votes</h3><p>Held by a company owned by the seven co-founders<sup><a href="#s4">[4]</a></sup>. Nasdaq treats Anthropic as a controlled company<sup><a href="#s3">[3]</a></sup>.</p></div>
+    <div class="card"><div class="tag">Class T, one share</div><h3>Elects most of the board</h3><p>Held by the Long-Term Benefit Trust, whose trustees have no financial stake<sup><a href="#s3">[3]</a></sup>. The company is a public benefit corporation, so profit is not its only legal purpose.</p></div>
+    <div class="card"><div class="tag">Governance score, opinion</div><h3 class="amb">4 / 10</h3><p>Independent trustees are a real check on the founders. They answer to the mission, though, not to shareholders.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Topic</th><th>Finding</th></tr></thead>
+    <tbody>
+      <tr><td>Leadership</td><td>Dario Amodei (CEO) and Daniela Amodei (chair) are two of the seven co-founders who jointly hold the Class F share. Krishna Rao is CFO<sup><a href="#s3">[3]</a></sup>.</td></tr>
+      <tr><td>Board</td><td>Seven directors as of April 2026: the two Amodeis, Yasmin Razavi, Jay Kreps, Reed Hastings, Chris Liddell and Vas Narasimhan. Trust appointees are a majority<sup><a href="#s22">[22]</a></sup>. Formal independence status was not confirmed.</td></tr>
+      <tr><td>Insider ownership</td><td>Each co-founder held about 241–244M Class A shares before the IPO, roughly 1.8% each of shares now outstanding. They have pledged 80% of their equity to philanthropy<sup><a href="#s3">[3]</a><a href="#s9">[9]</a></sup>.</td></tr>
+      <tr><td>Insider selling</td><td>Each co-founder sold 3.38M shares in the IPO, about $280M. The CFO sold $75.2M on 27 November<sup><a href="#s8">[8]</a><a href="#s9">[9]</a></sup>.</td></tr>
+      <tr><td>Related parties</td><td>Amazon owns about 14.6% and Google about 13.4% of shares, before the option, all non-voting<sup><a href="#s8">[8]</a></sup>. Both are also suppliers, resellers and rivals.</td></tr>
+      <tr><td>Capital allocation</td><td>Too early to judge. No buyback programme was found, and M&amp;A returns are not publicly available.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Risk register</h2></div>
+  <p class="lede">Scored 1–10 by severity, highest first. Scores are opinion.</p>
+  <div style="margin-top:24px" data-anim>
+    <div class="risk"><span class="nm">Valuation</span><span class="meter"><span class="track"><span class="fill hi" style="width:100%"></span></span>10</span><span class="why">The price needs about $830B of 2031 revenue on this report's assumptions, so good results could still disappoint.</span></div>
+    <div class="risk"><span class="nm">Fixed commitments and leverage</span><span class="meter"><span class="track"><span class="fill hi" style="width:90%"></span></span>9</span><span class="why">$901B is committed and most of it cannot be cancelled. A demand shortfall would hit equity holders directly.</span></div>
+    <div class="risk"><span class="nm">Competition</span><span class="meter"><span class="track"><span class="fill hi" style="width:90%"></span></span>9</span><span class="why">OpenAI, Google and open models compete on every release, and customers can route between them.</span></div>
+    <div class="risk"><span class="nm">Margin and cost</span><span class="meter"><span class="track"><span class="fill md" style="width:80%"></span></span>8</span><span class="why">Compute rose from 48% to 58% of revenue in one quarter while prices were being cut.</span></div>
+    <div class="risk"><span class="nm">Regulatory and government</span><span class="meter"><span class="track"><span class="fill md" style="width:80%"></span></span>8</span><span class="why">On 25 September the D.C. Circuit upheld, 2–1, the Department of War's exclusion of Claude from its supply chain. A California court had vacated a separate designation in August<sup><a href="#s23">[23]</a></sup>.</span></div>
+    <div class="risk"><span class="nm">Technology and disruption</span><span class="meter"><span class="track"><span class="fill md" style="width:80%"></span></span>8</span><span class="why">The lead must be re-earned with each model, and pretraining of the next one has already slipped.</span></div>
+    <div class="risk"><span class="nm">Share supply and dilution</span><span class="meter"><span class="track"><span class="fill md" style="width:80%"></span></span>8</span><span class="why">About 15.5B share equivalents were locked up at IPO. Up to 1.7B could be freed after full-year results<sup><a href="#s24">[24]</a></sup>.</span></div>
+    <div class="risk"><span class="nm">Governance and mission</span><span class="meter"><span class="track"><span class="fill md" style="width:70%"></span></span>7</span><span class="why">Management may put safety ahead of near-term revenue, as the pretraining delay shows. Holders cannot overrule it.</span></div>
+    <div class="risk"><span class="nm">Execution</span><span class="meter"><span class="track"><span class="fill md" style="width:70%"></span></span>7</span><span class="why">About 5,300 people are managing $901B of commitments across at least seven major suppliers.</span></div>
+    <div class="risk"><span class="nm">Partner concentration</span><span class="meter"><span class="track"><span class="fill md" style="width:70%"></span></span>7</span><span class="why">44% of revenue flows through cloud marketplaces run by companies that also sell competing AI.</span></div>
+    <div class="risk"><span class="nm">Macro and AI cycle</span><span class="meter"><span class="track"><span class="fill md" style="width:70%"></span></span>7</span><span class="why">An AI spending pause would hit revenue quickly, because most of it is usage-based rather than subscription.</span></div>
+    <div class="risk"><span class="nm">Legal and copyright</span><span class="meter"><span class="track"><span class="fill lo" style="width:60%"></span></span>6</span><span class="why">A $1.5B copyright settlement was booked in 2025, and further claims are possible.</span></div>
+    <div class="risk"><span class="nm">Revenue quality</span><span class="meter"><span class="track"><span class="fill lo" style="width:60%"></span></span>6</span><span class="why">Usage that broke company policy was 5–7% of nine-month revenue and is being cut back<sup><a href="#s9">[9]</a></sup>.</span></div>
+    <div class="risk"><span class="nm">Key person</span><span class="meter"><span class="track"><span class="fill lo" style="width:60%"></span></span>6</span><span class="why">Voting control and strategy rest heavily on the founding group.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Catalysts and what to watch</h2></div>
+  <div class="tl">
+    <div class="e"><div class="d">5 Jan 2027</div><div class="x">Second lock-up release<span>Up to about 303M shares, then about 353M each on 19 January and 2 February<sup><a href="#s21">[21]</a><a href="#s24">[24]</a></sup>. Trackers differ slightly on sizes.</span></div></div>
+    <div class="e"><div class="d">January 2027</div><div class="x">Earliest start of next-model pretraining<span>Another delay would extend the gap before the next major capability step.</span></div></div>
+    <div class="e"><div class="d">Q1 2027, date not found</div><div class="x">First results as a listed company<span>Q4 consensus revenue is about $20.6B<sup><a href="#s21">[21]</a></sup>. The largest near-term unlock follows this report.</span></div></div>
+    <div class="e"><div class="d">Jan–Mar 2027</div><div class="x">SpaceXAI contracts become cancellable<span>Keeping or dropping up to $120.5B of capacity would show how confident management is in demand.</span></div></div>
+    <div class="e"><div class="d">By 17 May 2027</div><div class="x">Co-founders' first release<span>Up to 29% of their holdings, or earlier if Q1 results come first. The remainder follows by 18 November 2027<sup><a href="#s24">[24]</a></sup>.</span></div></div>
+    <div class="e"><div class="d">2027</div><div class="x">Possible OpenAI IPO<span>It would give investors a direct comparison and compete for the same capital.</span></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Would support the thesis</h3><p>Compute at or below 50% of revenue for two quarters. Q4 revenue above $21B. Positive GAAP operating income while capacity grows.</p></div>
+    <div class="card"><h3 class="neg">Would break the thesis</h3><p>Compute above 60% of revenue. Sequential growth below 10%. Further price cuts without matching volume. New non-cancellable commitments ahead of demand.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Scenarios</h2></div>
+  <p class="lede">These are illustrative estimates, not forecasts. All use 20% tax, an 11% discount rate over four years and 19.5B shares. <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card"><h3 class="neg">Bear</h3><div class="prob neg">30%</div><div class="tgt">~$24 [EST]</div><p>2031 revenue of $250B, an 18% margin and 20× earnings. Models commoditise and committed capacity runs under-used.</p></div>
+    <div class="card"><h3 class="clay">Base</h3><div class="prob clay">45%</div><div class="tgt">~$113 [EST]</div><p>2031 revenue of $600B, a 28% margin and 25× earnings. Anthropic stays a leader and compute falls below half of revenue.</p></div>
+    <div class="card"><h3 class="pos">Bull</h3><div class="prob pos">25%</div><div class="tgt">~$237 [EST]</div><p>2031 revenue of $950B, a 33% margin and 28× earnings. AI takes a large share of knowledge work and Anthropic keeps its lead.</p></div>
+  </div>
+  <div class="callout"><b>Probability-weighted value: about $118, 25% below the price [EST]</b><p>The spread from $24 to $237 matters more than the average. Reasonable people can hold very different views here.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Bull and bear</h2></div>
+  <div class="grid g2">
+    <div class="col bull"><div class="h">Bull case</div>
+      <div class="it"><b>Q3 revenue was $17.0B, up from $1.4B a year earlier</b><span>Demand at this scale is already in the accounts, not a projection.</span></div>
+      <div class="it"><b>Operating margin moved from −176% in 2025 to −4% in nine months</b><span>Losses narrowed sharply while the company was still building.</span></div>
+      <div class="it"><b>Operating cash flow was $6.6B in nine months</b><span>Customers are already funding part of the growth.</span></div>
+      <div class="it"><b>More than 11,900 customers pay $100K or more</b><span>No customer exceeds 10% of revenue, which limits single-account risk.</span></div>
+      <div class="it"><b>About $244B of cash after the IPO [EST]</b><span>That covers more than three years of commitments at the next-12-month rate.</span></div>
+      <div class="it"><b>Claude is sold on all three major clouds</b><span>Broad distribution lowers the cost of reaching large enterprises.</span></div>
+    </div>
+    <div class="col bear"><div class="h">Bear case</div>
+      <div class="it"><b>The shares trade at about 56× trailing sales</b><span>The peer median is 9.3×, so a slowdown would hurt twice: lower growth and a lower multiple.</span></div>
+      <div class="it"><b>Commitments total $901B against $35B of trailing revenue</b><span>Costs are largely fixed and revenue is largely usage-based.</span></div>
+      <div class="it"><b>Compute rose to 58% of Q3 revenue from 48%</b><span>Margin gains are not yet dependable.</span></div>
+      <div class="it"><b>Diluted shares are about 36% above shares outstanding [EST]</b><span>The headline market cap understates what buyers are paying.</span></div>
+      <div class="it"><b>The average analyst target is $149, below the price</b><span>Even a mostly bullish Street sees little upside from here.</span></div>
+      <div class="it"><b>Founders and the trust control the votes</b><span>Outside holders cannot change strategy if it goes wrong.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Scorecard and verdict</h2></div>
+  <div class="scores" data-anim>
+    <div class="sl">Business quality<span class="track"><span class="fill" style="width:80%"></span></span><b>8</b></div>
+    <div class="sl">Competitive moat<span class="track"><span class="fill" style="width:60%"></span></span><b>6</b></div>
+    <div class="sl">Management<span class="track"><span class="fill" style="width:70%"></span></span><b>7</b></div>
+    <div class="sl">Governance<span class="track"><span class="fill" style="width:40%"></span></span><b>4</b></div>
+    <div class="sl">Financial strength<span class="track"><span class="fill" style="width:60%"></span></span><b>6</b></div>
+    <div class="sl">Growth<span class="track"><span class="fill" style="width:100%"></span></span><b>10</b></div>
+    <div class="sl">Profitability<span class="track"><span class="fill" style="width:40%"></span></span><b>4</b></div>
+    <div class="sl">Valuation<span class="track"><span class="fill" style="width:20%"></span></span><b>2</b></div>
+    <div class="sl">Capital returns<span class="track"><span class="fill" style="width:20%"></span></span><b>2</b></div>
+    <div class="sl">Risk profile<span class="track"><span class="fill" style="width:30%"></span></span><b>3</b></div>
+  </div>
+  <p class="note">Overall score: 52 / 100, the simple sum of ten equally weighted categories. Higher is better, including for risk profile. All scores are opinion.</p>
+  <div class="verdict">
+    <div class="eyebrow">Educational verdict, not a recommendation</div>
+    <div class="w">Sell</div>
+    <p style="color:var(--ink);font-size:17px">An exceptional business at a price that already assumes much of the bull case.</p>
+    <p>Revenue growth is extraordinary and operating losses have nearly closed. The probability-weighted value of about $118 is still 25% below the price. Commitments are largely fixed while revenue is not, which widens the downside. The multiple has almost doubled since the IPO without a new earnings report. This is a judgement about price rather than about the business, and it rests on low-confidence estimates.</p>
+    <p><strong>Rule used:</strong> weighted value within 15% of the price is Neutral; 15–40% below is Sell; more than 40% below is Strong Sell; the reverse gives Buy and Strong Buy. Most Wall Street analysts disagree and rate the shares a buy. <span class="conf">Confidence: Low</span></p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Biggest reason bulls may be right</h3><p>Quarterly revenue grew from $1.4B to $17.0B in a single year. If annual revenue nears the $850B-plus that large banks reportedly expect in 2031, today's price is reasonable.</p></div>
+    <div class="card"><h3 class="neg">Biggest reason bears may be right</h3><p>$901B of commitments turns any demand shortfall into a direct loss for shareholders, and the price leaves little room for one.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">13</span><h2>Sources and limits</h2></div>
+  <p class="lede">The full prospectus was too large to open with the tools available. Prospectus figures come from search excerpts of the SEC document and from secondary readings of it. The closing 8-K was read directly. Check the filing before relying on any figure.</p>
+  <ol class="src">
+    <li id="s1"><a href="https://stockanalysis.com/stocks/ant/">StockAnalysis: ANT price, history, statistics, forecasts</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">SEC: Anthropic final prospectus (424B4), 19 Nov 2026</a> (excerpts; some lines from its amended S-1)</li>
+    <li id="s3"><a href="https://www.kadoa.com/companies/ipos/anthropic">Kadoa: amended S-1 data</a></li>
+    <li id="s4"><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm">SEC: 8-K on IPO closing, 25 Nov 2026</a></li>
+    <li id="s5"><a href="https://airacescoreboard.com/blog/anthropic-revenue-and-profit/">AI Race Scoreboard: revenue, profit and cash flow</a></li>
+    <li id="s6"><a href="https://www.useluminix.com/reports/company-overviews/anthropic-revenue-and-burn-rate">Luminix: revenue and cost history</a></li>
+    <li id="s7"><a href="https://www.mexc.com/learn/article/anthropic-q3-2026-results">MEXC: Q3 2026 results</a></li>
+    <li id="s8"><a href="https://blacklitt.com/insights/anthropic-ipo-valuation-investors-shareholding">Blacklitt: ownership and funding rounds</a></li>
+    <li id="s9"><a href="https://vitalykurdyumov.substack.com/p/anthropic-revenue-up-twelvefold-901">V. Kurdyumov: filing analysis, 22 Dec 2026</a></li>
+    <li id="s10">Diluted share tallies: <a href="https://456xresearch.substack.com/p/anthropics-133-trillion-fully-diluted">456X Research</a>, <a href="https://endurancecapitalhq.substack.com/p/issue-128-anthropic-two-valuations">Endurance Capital</a></li>
+    <li id="s11"><a href="https://www.fool.com/investing/2026/12/26/bought-anthropic-at-its-usd83-ipo-price-here-s-what-wall-street-thinks-the-ai-stock-will-be-worth-by-the-end-of-2027/">Motley Fool: analyst targets, 26 Dec 2026</a></li>
+    <li id="s12">StockAnalysis peers: <a href="https://stockanalysis.com/stocks/msft/statistics/">MSFT</a>, <a href="https://stockanalysis.com/stocks/googl/statistics/">GOOGL</a>, <a href="https://stockanalysis.com/stocks/meta/statistics/">META</a>, <a href="https://stockanalysis.com/stocks/nvda/statistics/">NVDA</a>, <a href="https://stockanalysis.com/stocks/orcl/statistics/">ORCL</a>, <a href="https://stockanalysis.com/stocks/pltr/statistics/">PLTR</a>, <a href="https://stockanalysis.com/stocks/spcx/statistics/">SPCX</a></li>
+    <li id="s13"><a href="https://techxplore.com/news/2026-12-anthropic-delays-latest-ai-safety.html">AP via Tech Xplore: training delay, 1 Dec 2026</a></li>
+    <li id="s14"><a href="https://stockanalysis.com/news/anthropic-launches-claude-opus-sonnet-5-6/">StockAnalysis: Opus 5.6 and Sonnet 5.6 launch</a> (search summary)</li>
+    <li id="s15"><a href="https://www.fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again/">Motley Fool: 22 Dec share-price fall</a></li>
+    <li id="s16"><a href="https://ai.blocksize.hr/blog/en/enterprise-llm-market-share-business-adoption-2026">Blocksize: enterprise adoption, citing Ramp</a> (search summary)</li>
+    <li id="s17"><a href="https://aibusinessweekly.net/p/openai-vs-anthropic">AI Business Weekly: OpenAI comparison</a> (search summary; OpenAI figure is unaudited and may be measured differently)</li>
+    <li id="s18"><a href="https://www.cnbc.com/2026/12/14/anthropic-stock-analyst-ratings-price-targets.html">CNBC: analyst initiations, 14 Dec 2026</a></li>
+    <li id="s19">Morningstar fair value: <a href="https://www.morningstar.com/business/insights/research/anthropic-ipo-analysis">Morningstar</a> (search excerpt), <a href="https://www.koreatimes.co.kr/world/20261126/anthropics-slide-tests-wall-streets-lofty-bets-on-future-ai-profits">Reuters via Korea Times</a></li>
+    <li id="s20"><a href="https://www.fool.com/investing/2026/12/04/here-s-what-anthropic-stock-is-really-worth-according-to-the-dean-of-valuation-hint-it-s-overvalued/">Motley Fool: Damodaran valuation, 4 Dec 2026</a></li>
+    <li id="s21"><a href="https://dccapital.substack.com/p/shorting-anthropic-is-the-wrong-trade">DC Capital: consensus, bank forecasts and unlocks</a> (author owns ANT)</li>
+    <li id="s22"><a href="https://www.anthropic.com/news/narasimhan-board">Anthropic: board announcement, Apr 2026</a> (search summary)</li>
+    <li id="s23"><a href="https://www.hklaw.com/en/insights/publications/2026/09/dc-circuit-upholds-exclusion-of-anthropic-from-dow-supply-chain">Holland &amp; Knight: D.C. Circuit ruling</a> (search summary)</li>
+    <li id="s24">Lock-up schedule: <a href="https://ceoeconomy.com/article/anthropic-lockup-schedule-employees-founders-sell-dates">CEO Economy</a>, <a href="https://finance.yahoo.com/markets/stocks/articles/anthropic-lock-calendar-ant-insiders-000000339.html">Leverage Shares via Yahoo Finance</a></li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Generated 2026-12-27 (UTC). Prompt version 320da06. Written by Claude, an AI model made by Anthropic, the subject of this report. The author is not a licensed financial advisor. Scores, fair values, probabilities and the verdict are opinion.</p>
+  <p class="big">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var F="font-family='IBM Plex Mono,monospace'";
+  var b='';for(var i=0;i<12;i++){b+="<line x1='220' y1='185' x2='220' y2='"+(i%2?50:28)+"' transform='rotate("+i*30+" 220 220)'/>";}
+  document.getElementById('burst').innerHTML=b;
+
+  function bars(id,labels,vals,fmt,color){
+    var W=760,top=28,bot=236,max=Math.max.apply(0,vals.concat(0)),min=Math.min.apply(0,vals.concat(0));
+    if(min<0){bot=214;}
+    var k=(bot-top)/(max-min),zero=top+max*k,step=W/vals.length,w=Math.min(66,step*.6),s='';
+    vals.forEach(function(v,i){
+      var x=step*i+(step-w)/2,h=Math.max(2,Math.abs(v)*k),y=v>=0?zero-h:zero,c=x+w/2;
+      s+="<rect class='grow"+(v<0?" down":"")+"' x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='3' fill='"+color(v,i)+"'/>";
+      s+="<text x='"+c+"' y='"+(v>=0?y-8:y+h+16)+"' text-anchor='middle' font-size='13' font-weight='600' fill='#f3ece2' "+F+">"+fmt(v)+"</text>";
+      s+="<text x='"+c+"' y='260' text-anchor='middle' font-size='12' fill='#b9ada0' "+F+">"+labels[i]+"</text>";
+    });
+    s+="<line x1='0' x2='"+W+"' y1='"+zero+"' y2='"+zero+"' stroke='#5a4e45'/>";
+    document.getElementById(id).innerHTML=s;
+  }
+  var q=['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'];
+  bars('rev',q,[.376,.787,1.382,2.04,4.731,11.555,16.956],function(v){return '$'+v.toFixed(1)},function(){return '#d97757'});
+  bars('op',q,[-.935,-1.2,-3.089,-2.836,-1.667,.974,-.567],function(v){return (v<0?'−':'+')+'$'+Math.abs(v).toFixed(1)},function(v){return v<0?'#ec7070':'#7fc79a'});
+  bars('mult',['Mar 25','Sep 25','Feb 26','May 26','IPO','24 Dec'],[40.9,33.1,20.1,20.9,22.3,42.2],function(v){return Math.round(v)+'×'},function(v,i){return i===5?'#d97757':'#8a6f5f'});
+
+  var p=[97.17,88.91,87.64,81.91,82.79,91.88,106.45,110.76,111.78,121.04,126.00,115.68,116.80,118.47,116.20,121.64,123.21,129.22,131.40,137.50,155.07,148.50,137.85,152.91,157.05];
+  var L=44,R=690,T=16,B=280,lo=70,hi=170;
+  function X(i){return L+(R-L)*i/(p.length-1)} function Y(v){return B-(v-lo)/(hi-lo)*(B-T)}
+  var s='';
+  [80,100,120,140,160].forEach(function(v){s+="<line x1='"+L+"' x2='"+R+"' y1='"+Y(v)+"' y2='"+Y(v)+"' stroke='#2e2722'/><text x='36' y='"+(Y(v)+4)+"' text-anchor='end' font-size='12' fill='#94887b' "+F+">"+v+"</text>";});
+  s+="<rect x='"+L+"' y='"+Y(129)+"' width='"+(R-L)+"' height='"+(Y(98)-Y(129))+"' fill='#7fc79a' opacity='.17'/>";
+  s+="<line x1='"+L+"' x2='"+R+"' y1='"+Y(92)+"' y2='"+Y(92)+"' stroke='#8fb4cf' stroke-width='1.5' stroke-dasharray='6 4'/>";
+  s+="<line x1='"+L+"' x2='"+R+"' y1='"+Y(83)+"' y2='"+Y(83)+"' stroke='#94887b' stroke-width='1.5' stroke-dasharray='2 4'/>";
+  s+="<polyline fill='none' stroke='#d97757' stroke-width='2.5' stroke-linejoin='round' points='"+p.map(function(v,i){return X(i)+','+Y(v)}).join(' ')+"'/>";
+  s+="<circle cx='"+X(24)+"' cy='"+Y(157.05)+"' r='4.5' fill='#eb9c80'/><text x='698' y='"+(Y(157.05)+4)+"' font-size='13' font-weight='600' fill='#f3ece2' "+F+">$157</text>";
+  [[0,'19 Nov'],[7,'1 Dec'],[13,'9 Dec'],[18,'16 Dec'],[24,'24 Dec']].forEach(function(d){s+="<text x='"+X(d[0])+"' y='306' text-anchor='middle' font-size='12' fill='#b9ada0' "+F+">"+d[1]+"</text>";});
+  document.getElementById('px').innerHTML=s;
+
+  var els=document.querySelectorAll('[data-anim]');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(el){el.classList.add('pre');io.observe(el);});
+})();
+</script>
+</body>
+</html>
