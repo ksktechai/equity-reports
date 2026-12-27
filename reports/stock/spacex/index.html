@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=spacex; name=SpaceX; generated=2026-12-27; prompt=33a90d8 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpaceX Stock Analysis · SPCX</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+
+  /* Identity: bare stainless steel and methane flame. Starship's hull, not the starfield of the IPO report. */
+  :root{
+    --void:#0a0b0d; --deep:#111316; --panel:#1a1d21; --line:#31363d;
+    --ink:#eceef1; --mute:#b0b6bf; --faint:#8b929d;
+    --steel:#c3cad3; --flame:#ff8b3d; --methane:#6db3ff; --violet:#b592ff;
+    --green:#52d3a0; --amber:#f0b64a; --red:#ff6a7f;
+    --mono:'IBM Plex Mono',ui-monospace,monospace; --serif:'Newsreader',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--void);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  a{color:var(--methane)}
+  a:focus-visible{outline:2px solid var(--methane);outline-offset:2px}
+  a.c{font-family:var(--mono);font-size:10px;text-decoration:none;vertical-align:super;line-height:0;margin-left:2px;color:var(--faint)}
+  a.c:hover{color:var(--methane)}
+
+  header.hero{position:relative;padding:76px 0 56px;border-bottom:1px solid var(--line);
+    background:repeating-linear-gradient(90deg,rgba(195,202,211,.028) 0 1px,transparent 1px 3px),linear-gradient(180deg,#24282e 0%,#14171a 55%,var(--void) 100%)}
+  /* hull weld seams */
+  header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 118px,rgba(195,202,211,.10) 118px 119px,rgba(0,0,0,.35) 119px 120px)}
+  .hero .wrap{position:relative}
+  .hero-tag{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+  .pill{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:5px 11px;border:1px solid var(--line);border-radius:100px;color:var(--mute);background:rgba(10,11,13,.6)}
+  .pill.live{color:var(--green);border-color:rgba(82,211,160,.4)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-.02em}
+  h1 .ticker{font-family:var(--mono);font-weight:600;font-size:.3em;color:var(--flame);border:1px solid rgba(255,139,61,.45);border-radius:8px;padding:6px 12px;margin-left:14px;vertical-align:middle;letter-spacing:.04em}
+  .sub{color:var(--mute);max-width:62ch;font-size:18px;margin-top:18px}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:38px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+  .strip .cell{background:var(--deep);padding:18px}
+  .strip .v{font-family:var(--mono);font-weight:600;font-size:clamp(18px,2.4vw,25px)}
+  .strip .k{font-size:12px;color:var(--faint);margin-top:5px}
+  .flame{color:var(--flame)}.meth{color:var(--methane)}.pos{color:var(--green)}.neg{color:var(--red)}.amb{color:var(--amber)}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--steel);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,4vw,39px);line-height:1.12;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:600;margin-bottom:6px}
+  h4{font-size:15px;font-weight:600;margin:34px 0 0}
+  .lede{color:var(--mute);max-width:70ch;margin-top:14px;font-size:16px}
+  .grid{display:grid;gap:18px;margin-top:28px}
+  .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+  .card p{color:var(--mute);font-size:15px}
+  .tagline{font-size:13px;color:var(--faint);margin-bottom:12px}
+  .big{font-family:var(--mono);font-size:28px;font-weight:600;margin:4px 0 8px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+  .row span:first-child{color:var(--faint)} .row span:last-child{font-family:var(--mono);text-align:right}
+  .callout{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .callout strong.q{display:block;margin-bottom:6px;color:var(--flame)}
+  .callout p{color:var(--mute);font-size:15px}
+  .note{font-size:13px;color:var(--faint);margin-top:14px;max-width:90ch}
+  .est{font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid rgba(240,182,74,.4);border-radius:4px;padding:1px 4px;margin-left:4px;white-space:nowrap}
+  .conf{font-family:var(--mono);font-size:12px;color:var(--steel);margin-top:14px}
+
+  .tbl{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--deep)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;font-weight:500;color:var(--faint);background:var(--panel)}
+  tr:last-child td{border-bottom:none}
+  td.n,th.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+  tr.me td{background:rgba(255,139,61,.07)} tr.med td{color:var(--steel);font-weight:600}
+  td.hit{background:rgba(255,139,61,.22);font-weight:600}
+
+  .chart{margin-top:24px;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .ct{font-size:15px;font-weight:600}.cs{font-size:12px;color:var(--faint);margin-bottom:10px}
+  .bars{display:flex;align-items:flex-end;gap:clamp(8px,2.5vw,26px);height:240px;margin-top:20px}
+  .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+  .stack{width:100%;max-width:74px;height:var(--h);display:flex;flex-direction:column;transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .stack i{display:block;width:100%}.stack i+i{border-top:2px solid var(--deep)}
+  .stack i:first-child{border-radius:4px 4px 0 0}
+  .top{font-family:var(--mono);font-size:12px;font-weight:600;margin-bottom:6px;white-space:nowrap}
+  .x{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px;text-align:center}
+  .steel{background:var(--steel)}.bflame{background:var(--flame)}.bmeth{background:var(--methane)}.bred{background:var(--red)}
+  .hatch{background:repeating-linear-gradient(135deg,rgba(240,182,74,.75) 0 4px,rgba(240,182,74,.2) 4px 8px)}
+  .mini .bars{height:150px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--mute)}
+  .legend span{display:flex;align-items:center;gap:6px}.legend i{width:11px;height:11px;border-radius:3px;display:block}
+  svg{width:100%;height:auto;display:block}
+  .scrollx{overflow-x:auto}.scrollx svg{min-width:640px}
+  #pline{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease}
+
+  .risk{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:13px 0;border-top:1px solid var(--line)}
+  .risk:first-child{border-top:none}
+  .risk b{font-weight:600;font-size:15px}.risk p{grid-column:1/-1;font-size:14px;color:var(--mute);max-width:85ch}
+  .meter{display:flex;align-items:center;gap:10px}
+  .track{width:130px;height:7px;background:#2a2f35;border-radius:4px;overflow:hidden}
+  .fill{height:100%;width:var(--w);border-radius:4px;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);background:var(--steel)}
+  .fill.r{background:var(--red)}.fill.o{background:var(--flame)}.fill.a{background:var(--amber)}.fill.g{background:var(--green)}
+  .sc{font-family:var(--mono);font-weight:600;font-size:14px;min-width:42px;text-align:right}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:26px}
+  .score{display:grid;grid-template-columns:140px 1fr 42px;gap:4px 12px;align-items:center;font-size:14px}
+  .score .track{width:100%}.score small{grid-column:1/-1;color:var(--faint);font-size:12.5px}
+
+  .bb{padding:0;overflow:hidden}.bb h3{padding:15px 22px;margin:0;border-bottom:1px solid var(--line)}
+  .bb ul{list-style:none;padding:4px 22px 14px}.bb li{padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+  .bb li:first-child{border-top:none}.bb li span{display:block;color:var(--mute);margin-top:3px}
+  .prob{font-family:var(--mono);font-size:32px;font-weight:600}
+  .when{display:grid;grid-template-columns:170px 1fr;gap:6px 20px;padding:13px 0;border-top:1px solid var(--line)}
+  .when:first-child{border-top:none}.when>span{font-family:var(--mono);font-size:13px;color:var(--methane)}.when p{color:var(--mute);font-size:14px}.when b{color:var(--ink);font-weight:600}
+  .verdict{margin-top:34px;border:1px solid var(--steel);border-radius:16px;padding:38px 26px;text-align:center;background:repeating-linear-gradient(90deg,rgba(195,202,211,.03) 0 1px,transparent 1px 3px),linear-gradient(180deg,#24282e,#14171a)}
+  .verdict .w{font-family:var(--serif);font-size:clamp(50px,9vw,84px);line-height:1.05;color:var(--red)}
+  .verdict p{max-width:68ch;margin:14px auto 0;color:var(--mute);font-size:16px}
+  .verdict .one{color:var(--ink);font-size:18px}
+  ol.src{margin:22px 0 0 26px;font-size:13px;color:var(--mute);columns:2;column-gap:36px}
+  ol.src li{margin-bottom:8px;break-inside:avoid;overflow-wrap:anywhere}ol.src li:target{color:var(--ink);background:rgba(255,139,61,.14)}
+  footer{padding:44px 0 66px;text-align:center;font-size:13px;color:var(--faint)}
+  footer .d{color:var(--ink);font-size:15px;max-width:64ch;margin:14px auto 0}
+
+  .js .anim:not(.in) .stack{transform:scaleY(0)}
+  .js .anim:not(.in) .fill{transform:scaleX(0)}
+  .js .anim:not(.in) #pline{stroke-dashoffset:1}
+  @media(max-width:860px){
+    .strip{grid-template-columns:repeat(2,1fr)}.g3,.g2,.scores{grid-template-columns:1fr}
+    ol.src{columns:1}.when{grid-template-columns:1fr}.track{width:90px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
+    .js .anim:not(.in) .stack,.js .anim:not(.in) .fill{transform:none}.js .anim:not(.in) #pline{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="hero-tag">
+    <span class="pill live">Nasdaq: SPCX</span>
+    <span class="pill">Generated 2026-12-27</span>
+    <span class="pill">Price as of 24 Dec 2026 close</span>
+    <span class="pill">Educational, not advice</span>
+  </div>
+  <h1>SpaceX<span class="ticker">SPCX</span></h1>
+  <p class="sub">Six months after listing, the rocket company earns most of its revenue renting AI computers. Growth is extraordinary. So is the bill, and so is the price.</p>
+  <div class="strip">
+    <div class="cell"><div class="v flame">$155.15</div><div class="k">Close, 24 Dec 2026<a class="c" href="#s7">7</a></div></div>
+    <div class="cell"><div class="v">$2.11T</div><div class="k">Market cap<a class="c" href="#s7">7</a></div></div>
+    <div class="cell"><div class="v">$2.06T</div><div class="k">Enterprise value<a class="c" href="#s7">7</a></div></div>
+    <div class="cell"><div class="v">$104.83–$225.64</div><div class="k">Range since June listing<a class="c" href="#s7">7</a></div></div>
+    <div class="cell"><div class="v meth">$14.6B</div><div class="k">Q3 revenue, +161% YoY<a class="c" href="#s1">1</a></div></div>
+    <div class="cell"><div class="v neg">−$39.3B</div><div class="k">Free cash flow, last 12 months<a class="c" href="#s8">8</a></div></div>
+    <div class="cell"><div class="v">64×</div><div class="k">EV / trailing revenue<a class="c" href="#s7">7</a></div></div>
+    <div class="cell"><div class="v">None</div><div class="k">Dividend<a class="c" href="#s7">7</a></div></div>
+  </div>
+  <p class="note">Sector: Industrials, Aerospace &amp; Defense (vendor classification). The live price will have moved since this page was generated.</p>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Executive summary</h2></div>
+  <p class="lede">SpaceX sells satellite internet (Starlink), launches rockets, and runs an AI business it calls Super Intelligence: Grok, X, the Cursor coding tool, and data centres rented to other AI labs. In Q3 2026 the AI segment brought in 52% of revenue, up from 15% a year earlier.<a class="c" href="#s2">2</a> Starlink still supplied 85% of operating profit.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Bull thesis in one line</h3><p>Starlink's profits and near-monopoly launch capability fund a compute business that management says will reach about $100B of annualised revenue by the end of December.<a class="c" href="#s12">12</a></p></div>
+    <div class="card"><h3 class="neg">Bear thesis in one line</h3><p>One customer supplies 34.5% of revenue on contracts reported to be cancellable at 90 days' notice, while the shares already price in roughly half a trillion dollars of 2030 sales.<a class="c" href="#s1">1</a><a class="c" href="#s17">17</a><span class="est">[EST]</span></p></div>
+  </div>
+  <h4>What changed most recently</h4>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>Starship came back whole</h3><p>Flight 16 (21–22 December) reached orbit, deployed 24 Starlink V3 satellites, and both stages were caught at the tower. Space.com calls it the first full recovery of an orbital rocket.<a class="c" href="#s18">18</a></p></div>
+    <div class="card"><h3>Tesla merger talks ended</h3><p>A Tesla 8-K dated 7 December said the two committees could not agree terms. SPCX rose 5.4% the next day to $135.13.<a class="c" href="#s19">19</a></p></div>
+    <div class="card"><h3>The main lock-up expired</h3><p>Up to 797.6M shares were freed on 8 December.<a class="c" href="#s16">16</a> The stock has since risen from $128.20 to $155.15, so the feared supply shock has not shown up in the price.<a class="c" href="#s28">28</a></p></div>
+  </div>
+  <div class="callout"><strong class="q">Analysis complexity: 9 / 10</strong><p>Three unrelated businesses, six months of trading history, heavy related-party financing, and an AI segment whose revenue roughly tripled in one quarter. Small changes in long-range assumptions move fair value by more than $100 a share.</p></div>
+  <div class="callout"><strong class="q">Conflict disclosure</strong><p>This report was written by Claude, an AI model made by Anthropic. Anthropic is reported to be SpaceX's largest compute customer and it competes with SpaceX's Grok.<a class="c" href="#s17">17</a> Read the sections on customer concentration and valuation with that in mind, and check them against the filings linked below.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Business model: three engines, very different economics</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3 class="meth">Connectivity (Starlink)</h3><div class="tagline">The profit engine</div>
+      <div class="row"><span>Q3 revenue</span><span>$5.25B</span></div><div class="row"><span>Growth YoY</span><span class="pos">+69%</span></div><div class="row"><span>Operating margin</span><span class="pos">45.1%</span></div><div class="row"><span>Subscribers</span><span>13.6M</span></div><div class="row"><span>ARPU per month</span><span>$69</span></div></div>
+    <div class="card"><h3 class="flame">Super Intelligence</h3><div class="tagline">Compute rental, Grok, X, Cursor</div>
+      <div class="row"><span>Q3 revenue</span><span>$7.56B</span></div><div class="row"><span>Growth YoY</span><span class="pos">+830%</span></div><div class="row"><span>Operating margin</span><span>5.7%</span></div><div class="row"><span>Q3 capex</span><span class="neg">$16.4B</span></div><div class="row"><span>Compute capacity</span><span>1.7 GW</span></div></div>
+    <div class="card"><h3>Space</h3><div class="tagline">Falcon, Dragon, Starship</div>
+      <div class="row"><span>Q3 revenue</span><span>$1.77B</span></div><div class="row"><span>Growth YoY</span><span>+6%</span></div><div class="row"><span>Operating margin</span><span>−0.4%</span></div><div class="row"><span>Q3 launches</span><span>35</span></div><div class="row"><span>of which customers</span><span>12</span></div></div>
+  </div>
+  <p class="note">Sources: 10-Q segment note<a class="c" href="#s2">2</a>, CNBC for ARPU<a class="c" href="#s10">10</a>, earnings-call transcript for GW<a class="c" href="#s12">12</a>, Leverage Shares for subscribers and launches<a class="c" href="#s34">34</a>. Margins calculated.</p>
+
+  <div class="tbl"><table><thead><tr><th>Segment, Q3 2026</th><th class="n">Revenue</th><th class="n">% of total</th><th class="n">YoY</th><th class="n">Op. income</th><th class="n">Adj. EBITDA</th><th class="n">Capex</th></tr></thead><tbody>
+    <tr><td>Connectivity</td><td class="n">$5,248M</td><td class="n">36%</td><td class="n">+69%</td><td class="n pos">$2,367M</td><td class="n">$3,499M</td><td class="n">$1,543M</td></tr>
+    <tr><td>Super Intelligence</td><td class="n">$7,560M</td><td class="n">52%</td><td class="n">+830%</td><td class="n pos">$431M</td><td class="n">$4,953M</td><td class="n">$16,444M</td></tr>
+    <tr><td>Space</td><td class="n">$1,767M</td><td class="n">12%</td><td class="n">+6%</td><td class="n neg">−$7M</td><td class="n">$357M</td><td class="n">$1,606M</td></tr>
+    <tr class="med"><td>Total</td><td class="n">$14,575M</td><td class="n">100%</td><td class="n">+161%</td><td class="n">$2,791M</td><td class="n">$8,809M</td><td class="n">$19,593M</td></tr>
+  </tbody></table></div>
+  <p class="note">Revenue, operating income and capex from the 10-Q.<a class="c" href="#s2">2</a> Segment EBITDA from SpaceCAPEX's summary of the release.<a class="c" href="#s11">11</a> AI operating income is after about $1.2B of stock compensation tied to the Cursor deal. A geographic revenue split was not found in the material reviewed.</p>
+
+  <h4>Unit economics</h4>
+  <div class="tbl"><table><thead><tr><th>Starlink</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">Q1 26</th><th class="n">Q2 26</th><th class="n">Q3 26</th></tr></thead><tbody>
+    <tr><td>ARPU, $ per month</td><td class="n">99</td><td class="n">91</td><td class="n">81</td><td class="n">66</td><td class="n">66</td><td class="n">69</td></tr>
+    <tr><td>Subscribers, period end</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">10.3M</td><td class="n">12.0M</td><td class="n">13.6M</td></tr>
+  </tbody></table></div>
+  <p class="note">ARPU: S-1 via VC Corner<a class="c" href="#s22">22</a>, Q2<a class="c" href="#s27">27</a>, Q3<a class="c" href="#s10">10</a>. Dashes mean not confirmed in sources reviewed. Churn: Information not publicly available in the material reviewed.</p>
+  <div class="callout"><strong class="q">Do the economics improve with scale?</strong><p>For Starlink, yes. Operating income doubled year on year on 69% more revenue, even as ARPU fell sharply, because satellites are a shared fixed cost.<a class="c" href="#s2">2</a> For compute, unproven. Management says new deployments pay back in under a year at current prices,<a class="c" href="#s12">12</a> but the segment has spent $40.0B of capex in nine months against $10.9B of revenue,<a class="c" href="#s2">2</a> and SemiAnalysis data cited by TIKR shows B300 and GB300 rental prices eased 10% in November.<a class="c" href="#s17">17</a></p></div>
+  <p class="conf">Confidence: High on segment figures, Low on the durability of AI margins</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Financial trajectory</h2></div>
+  <p class="lede">History has been recast to include xAI and X. The prospectus financials cover three years, so a five-year audited record on this basis is not publicly available.</p>
+  <div class="grid g3">
+    <div class="chart mini anim"><div class="ct">Revenue, $B</div><div class="cs">Fiscal years and 12 months to Sep 2026</div><div class="bars">
+      <div class="col"><div class="top">10.4</div><div class="stack" style="--h:26%"><i class="steel" style="height:100%"></i></div><div class="x">2023</div></div>
+      <div class="col"><div class="top">14.0</div><div class="stack" style="--h:35%"><i class="steel" style="height:100%"></i></div><div class="x">2024</div></div>
+      <div class="col"><div class="top">18.7</div><div class="stack" style="--h:46.6%"><i class="steel" style="height:100%"></i></div><div class="x">2025</div></div>
+      <div class="col"><div class="top">32.0</div><div class="stack" style="--h:80%"><i class="bflame" style="height:100%"></i></div><div class="x">TTM</div></div></div></div>
+    <div class="chart mini anim"><div class="ct">Cash burned (negative FCF), $B</div><div class="cs">Taller is worse. 2023 was +$0.1B</div><div class="bars">
+      <div class="col"><div class="top pos">+0.1</div><div class="stack" style="--h:1%"><i class="fill g" style="height:100%"></i></div><div class="x">2023</div></div>
+      <div class="col"><div class="top">−5.4</div><div class="stack" style="--h:11%"><i class="bred" style="height:100%"></i></div><div class="x">2024</div></div>
+      <div class="col"><div class="top">−14.1</div><div class="stack" style="--h:28.7%"><i class="bred" style="height:100%"></i></div><div class="x">2025</div></div>
+      <div class="col"><div class="top">−39.3</div><div class="stack" style="--h:80%"><i class="bred" style="height:100%"></i></div><div class="x">TTM</div></div></div></div>
+    <div class="chart mini anim"><div class="ct">Loss per share, $</div><div class="cs">Taller is worse. 2024 was +$0.01</div><div class="bars">
+      <div class="col"><div class="top">−1.68</div><div class="stack" style="--h:79.5%"><i class="bred" style="height:100%"></i></div><div class="x">2023</div></div>
+      <div class="col"><div class="top pos">+0.01</div><div class="stack" style="--h:1%"><i class="fill g" style="height:100%"></i></div><div class="x">2024</div></div>
+      <div class="col"><div class="top">−1.69</div><div class="stack" style="--h:80%"><i class="bred" style="height:100%"></i></div><div class="x">2025</div></div>
+      <div class="col"><div class="top">−0.55</div><div class="stack" style="--h:26%"><i class="bred" style="height:100%"></i></div><div class="x">TTM</div></div></div></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>$M</th><th class="n">FY2023</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">TTM Sep 26</th></tr></thead><tbody>
+    <tr><td>Revenue</td><td class="n">10,387</td><td class="n">14,015</td><td class="n">18,674</td><td class="n">32,043</td></tr>
+    <tr><td>Gross profit</td><td class="n">4,277</td><td class="n">6,019</td><td class="n">9,223</td><td class="n">18,186</td></tr>
+    <tr><td>Operating income, vendor-adjusted</td><td class="n">507</td><td class="n">742</td><td class="n neg">−2,064</td><td class="n">575</td></tr>
+    <tr><td>Operating income, GAAP</td><td class="n">not confirmed</td><td class="n">466</td><td class="n neg">−2,589</td><td class="n neg">−668</td></tr>
+    <tr><td>Net income (consolidated)</td><td class="n neg">−4,628</td><td class="n">791</td><td class="n neg">−4,937</td><td class="n neg">−2,760</td></tr>
+    <tr><td>EPS</td><td class="n neg">−$1.68</td><td class="n">$0.01</td><td class="n neg">−$1.69</td><td class="n neg">−$0.55</td></tr>
+    <tr><td>Operating cash flow</td><td class="n">4,520</td><td class="n">5,776</td><td class="n">6,785</td><td class="n">15,762</td></tr>
+    <tr><td>Free cash flow</td><td class="n">105</td><td class="n neg">−5,387</td><td class="n neg">−14,121</td><td class="n neg">−39,291</td></tr>
+    <tr><td>Gross margin</td><td class="n">41.2%</td><td class="n">42.9%</td><td class="n">49.4%</td><td class="n">56.8%</td></tr>
+    <tr><td>Operating margin (GAAP)</td><td class="n">—</td><td class="n">3.3%</td><td class="n neg">−13.9%</td><td class="n neg">−2.1%</td></tr>
+    <tr><td>Net margin</td><td class="n neg">−44.6%</td><td class="n">5.6%</td><td class="n neg">−26.4%</td><td class="n neg">−8.6%</td></tr>
+    <tr><td>FCF margin</td><td class="n">1.0%</td><td class="n neg">−38.4%</td><td class="n neg">−75.6%</td><td class="n neg">−122.6%</td></tr>
+  </tbody></table></div>
+  <p class="note">StockAnalysis<a class="c" href="#s8">8</a>, checked against the 10-Q<a class="c" href="#s1">1</a> and S-1 coverage<a class="c" href="#s22">22</a>. <b>Where sources conflict:</b> the vendor's operating income appears to leave out restructuring and acquisition-related stock compensation, so we trust the GAAP row. TTM GAAP is calculated as FY2025 plus nine months 2026 minus nine months 2025. FY2024 GAAP operating income comes from secondary S-1 coverage. TTM net loss attributable to shareholders was larger, at $3,431M.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Growth</h3><p>Revenue compounded at 34% a year from 2023 to 2025. EPS and free-cash-flow growth rates are not meaningful because the figures change sign or are negative.</p></div>
+    <div class="card"><h3>Returns<span class="est">[EST]</span></h3><p>Trailing ROIC is roughly zero, since operating income is slightly negative. Annualising Q3 gives about 9% before tax on $126B of net invested capital. FY2025 ROE was −14.7%.<a class="c" href="#s7">7</a></p></div>
+    <div class="card"><h3>Productivity</h3><p>Revenue per employee is $1.46M on 22,000 staff.<a class="c" href="#s7">7</a> The figure reflects rented GPUs more than labour efficiency.</p></div>
+  </div>
+
+  <h4>Latest quarter: Q3 2026, reported 20 October</h4>
+  <div class="tbl"><table><thead><tr><th></th><th class="n">Q3 2026</th><th class="n">Q2 2026</th><th class="n">Q3 2025</th><th>Versus consensus</th></tr></thead><tbody>
+    <tr><td>Revenue</td><td class="n">$14,575M</td><td class="n">$7,818M</td><td class="n">$5,576M</td><td class="pos">Beat $12.7B (LSEG) by about 15%</td></tr>
+    <tr><td>Operating income</td><td class="n">$2,791M</td><td class="n neg">−$143M</td><td class="n neg">−$273M</td><td>No consensus found</td></tr>
+    <tr><td>Net income</td><td class="n">$4,404M</td><td class="n neg">−$541M</td><td class="n neg">−$1,054M</td><td>No consensus found</td></tr>
+    <tr><td>Diluted EPS</td><td class="n">$0.35</td><td class="n neg">−$0.09</td><td class="n neg">−$0.36</td><td class="pos">Beat $0.10–$0.13</td></tr>
+    <tr><td>Adjusted EBITDA</td><td class="n">$8.8B</td><td class="n">$3.5B</td><td class="n">$2.2B</td><td class="pos">Beat about $6.6B</td></tr>
+    <tr><td>Capex</td><td class="n">$19.6B</td><td class="n">$18.4B</td><td class="n">$6.9B</td><td>Q4 guided to $35–40B</td></tr>
+  </tbody></table></div>
+  <p class="note">10-Q<a class="c" href="#s1">1</a>, CNBC<a class="c" href="#s10">10</a>, SpaceCAPEX<a class="c" href="#s11">11</a>, call transcript<a class="c" href="#s12">12</a>, Q2 breakdown<a class="c" href="#s27">27</a>. Q2 revenue and operating income are derived. CNBC quotes adjusted EPS of $0.45, a different basis from GAAP $0.35. We use GAAP.</p>
+  <div class="callout"><strong class="q">The profit was real, but flattered</strong><p>Net income of $4.4B exceeded operating income of $2.8B. The gap includes $1,025M of other income, of which $561M was an unrealised gain on The Boring Company, another Musk business, plus a $390M tax benefit.<a class="c" href="#s1">1</a><a class="c" href="#s3">3</a> Strip out other income and tax, and pre-tax profit was about $3.0B, or $0.24 a share. That still beats consensus. Management also said Q3 gross margin contained one-time benefits that will not repeat.<a class="c" href="#s12">12</a></p></div>
+
+  <div class="chart anim"><div class="ct">Quarterly revenue by segment, $B</div><div class="cs">Reported quarters, then forward statements by the company and its CEO</div><div class="bars">
+    <div class="col"><div class="top">5.6</div><div class="stack" style="--h:13.6%"><i class="bflame" style="height:14.6%"></i><i class="bmeth" style="height:55.5%"></i><i class="steel" style="height:29.9%"></i></div><div class="x">Q3 25</div></div>
+    <div class="col"><div class="top">4.7</div><div class="stack" style="--h:11.4%"><i class="bflame" style="height:17.4%"></i><i class="bmeth" style="height:69.4%"></i><i class="steel" style="height:13.2%"></i></div><div class="x">Q1 26</div></div>
+    <div class="col"><div class="top">7.8</div><div class="stack" style="--h:19%"><i class="bflame" style="height:32.8%"></i><i class="bmeth" style="height:54.9%"></i><i class="steel" style="height:12.3%"></i></div><div class="x">Q2 26</div></div>
+    <div class="col"><div class="top">14.6</div><div class="stack" style="--h:35.4%"><i class="bflame" style="height:51.9%"></i><i class="bmeth" style="height:36%"></i><i class="steel" style="height:12.1%"></i></div><div class="x">Q3 26</div></div>
+    <div class="col"><div class="top">~24.8</div><div class="stack" style="--h:60.2%"><i class="hatch" style="height:100%"></i></div><div class="x">Q4 26 [EST]</div></div>
+    <div class="col"><div class="top">33–37</div><div class="stack" style="--h:85%"><i class="hatch" style="height:100%"></i></div><div class="x">Q1 27 guide</div></div>
+  </div><div class="legend"><span><i class="bflame"></i>Super Intelligence</span><span><i class="bmeth"></i>Connectivity</span><span><i class="steel"></i>Space</span><span><i class="hatch"></i>Not yet reported</span></div></div>
+  <p class="note">Q4 is implied by Elon Musk's 6 November remark that revenue would rise about 70%. He said he was unsure of the exact number.<a class="c" href="#s25">25</a> Consensus for Q4 clusters near $22–23B. Q1 2027 is formal guidance, against an LSEG estimate of $22.2B at the time.<a class="c" href="#s10">10</a> The bar shows the $35B midpoint.</p>
+  <p class="conf">Confidence: High on reported results, Medium on Q1 guidance, Low on anything beyond</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Balance sheet and capital returns</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Liquidity</h3><div class="big pos">$89.9B</div><p>$51.3B cash plus $38.6B securities at 30 September, mostly from the IPO's $85.7B net proceeds.<a class="c" href="#s1">1</a></p></div>
+    <div class="card"><h3>Debt and finance leases</h3><div class="big">$38.8B</div><p>Includes $25B of notes due 2031–2056 at a weighted 5.86%.<a class="c" href="#s5">5</a> Net cash is about $51B counting securities.</p></div>
+    <div class="card"><h3>Q3 cash burn</h3><div class="big neg">−$10.0B</div><p>Operating cash flow of $9.6B<a class="c" href="#s34">34</a> less capex of $19.6B. Q4 capex guidance is roughly double Q3's.</p></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Item</th><th class="n">Figure</th><th>Why it matters</th></tr></thead><tbody>
+    <tr><td>Interest coverage, Q3</td><td class="n">4.1×</td><td>Only 0.4× over nine months. Q3 interest income of $873M exceeded the $675M interest expense, thanks to IPO cash.<a class="c" href="#s1">1</a></td></tr>
+    <tr><td>Off-balance-sheet chip lease (November)</td><td class="n">~$32B bonds</td><td>Apollo-backed Saturn Funding Trust issued bonds to buy Nvidia systems and lease them to SpaceX for about five years. The $25.2B main tranche yields 8.259%.<a class="c" href="#s20">20</a> None of this is in the September balance sheet.</td></tr>
+    <tr><td>Non-cancellable commitments</td><td class="n">$37.8B</td><td>$25.6B falls due in 2027, mainly AI infrastructure and cloud capacity.<a class="c" href="#s4">4</a></td></tr>
+    <tr><td>Contracted backlog</td><td class="n">$63.0B</td><td>About 67% is expected within a year, or some $42B. Consensus 2027 revenue is $183B, so most of it is not yet contracted.<a class="c" href="#s1">1</a><a class="c" href="#s9">9</a></td></tr>
+    <tr><td>Undrawn credit line</td><td class="n">$5.0B</td><td>Matures May 2031. No borrowings.<a class="c" href="#s5">5</a></td></tr>
+    <tr><td>Reported issuer rating</td><td class="n">Baa1</td><td>Investment grade at Moody's, per press coverage.<a class="c" href="#s21">21</a></td></tr>
+  </tbody></table></div>
+  <div class="callout"><strong class="q">Capital returns: dilution, not distribution</strong><p>There is no dividend, so no payout ratio. Shares outstanding stand at 13.58B: 8.25B Class A and 5.33B Class B.<a class="c" href="#s16">16</a> Vendor data shows the count up 117% in a year,<a class="c" href="#s7">7</a> reflecting the IPO, acquisitions and share conversions. Repurchases of $5.8B appear in trailing cash flows<a class="c" href="#s8">8</a>, but we could not confirm their purpose, and issuance of $108B dwarfs them. A growing count means total earnings must rise faster just to hold per-share value steady.</p></div>
+  <div class="callout"><strong class="q">Financial strength: 6 / 10</strong><p>Liquidity is ample today. At guided capex, though, the cash pile covers only a few quarters of spending without further growth in operating cash flow or new borrowing.<span class="est">[EST]</span> Confidence: Medium.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Valuation: what the price already assumes</h2></div>
+  <div class="tbl"><table><thead><tr><th>Company</th><th class="n">Mkt cap</th><th class="n">Rev. growth</th><th class="n">Gross margin</th><th class="n">EV/Rev</th><th class="n">Fwd P/S</th><th class="n">EV/EBITDA</th><th class="n">Fwd P/E</th><th class="n">FCF yield</th></tr></thead><tbody>
+    <tr class="me"><td><b>SpaceX</b></td><td class="n">$2.11T</td><td class="n">+129%</td><td class="n">57%</td><td class="n">64.2×</td><td class="n">14.2×</td><td class="n">175×</td><td class="n">50×</td><td class="n neg">−1.9%</td></tr>
+    <tr><td>Nvidia</td><td class="n">$3.41T</td><td class="n">+93%</td><td class="n">75%</td><td class="n">9.3×</td><td class="n">5.4×</td><td class="n">13.9×</td><td class="n">9.8×</td><td class="n">4.4%</td></tr>
+    <tr><td>Alphabet</td><td class="n">$3.60T</td><td class="n">+22%</td><td class="n">61%</td><td class="n">7.4×</td><td class="n">6.0×</td><td class="n">18.8×</td><td class="n">21.3×</td><td class="n">0.6%</td></tr>
+    <tr><td>Microsoft</td><td class="n">$3.47T</td><td class="n">+18%</td><td class="n">68%</td><td class="n">10.2×</td><td class="n">8.4×</td><td class="n">17.2×</td><td class="n">22.5×</td><td class="n">1.7%</td></tr>
+    <tr><td>Amazon</td><td class="n">$2.97T</td><td class="n">+15%</td><td class="n">51%</td><td class="n">4.0×</td><td class="n">3.2×</td><td class="n">17.2×</td><td class="n">27.7×</td><td class="n neg">−1.6%</td></tr>
+    <tr><td>Tesla</td><td class="n">$1.56T</td><td class="n">+8%</td><td class="n">19%</td><td class="n">14.7×</td><td class="n">13.1×</td><td class="n">149×</td><td class="n">184×</td><td class="n">0.2%</td></tr>
+    <tr><td>CoreWeave</td><td class="n">$31.7B</td><td class="n">+130%</td><td class="n">67%</td><td class="n">9.5×</td><td class="n">1.3×</td><td class="n">18.0×</td><td class="n">n/a</td><td class="n neg">−64%</td></tr>
+    <tr><td>Rocket Lab</td><td class="n">$35.7B</td><td class="n">+59%</td><td class="n">36%</td><td class="n">35.3×</td><td class="n">29.1×</td><td class="n">n/a</td><td class="n">820×</td><td class="n neg">−0.9%</td></tr>
+    <tr><td>T-Mobile</td><td class="n">$183B</td><td class="n">+9%</td><td class="n">63%</td><td class="n">3.2×</td><td class="n">1.9×</td><td class="n">8.4×</td><td class="n">12.7×</td><td class="n">10.2%</td></tr>
+    <tr class="med"><td>Peer median</td><td></td><td class="n">+20%</td><td class="n">62%</td><td class="n">9.4×</td><td class="n">5.7×</td><td class="n">17.2×</td><td class="n">22.5×</td><td></td></tr>
+  </tbody></table></div>
+  <p class="note">StockAnalysis, prices at 24 December close, trailing figures unless marked forward.<a class="c" href="#s33">33</a> Trailing P/E: SpaceX not meaningful (loss), Nvidia 15.2×, Alphabet 15.3×, Microsoft 24.4×, Amazon 22.2×, Tesla 432×, T-Mobile 16.7×, CoreWeave and Rocket Lab n/a. SpaceX FCF yield calculated.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Versus peers</h3><p>6.8 times the peer median on trailing sales, but 2.5 times on forward sales. Growth explains part of the premium. CoreWeave, the closest compute-rental peer, grows as fast and trades at 9.5× trailing.</p></div>
+    <div class="card"><h3>Versus its own past<span class="est">[EST]</span></h3><p>Price to last-reported trailing sales has run from about 142× at the June peak to 54× on 7 December. At 66× it sits near the low end. Six months is too short a history to anchor on, and we hold today's share count constant.</p></div>
+    <div class="card"><h3>On consensus</h3><p>About 47× 2027 EPS of $3.33 and 11× EV to 2027 revenue of $183B.<a class="c" href="#s9">9</a> That revenue estimate assumes sales almost quadruple in a year.</p></div>
+  </div>
+
+  <div class="chart anim"><div class="ct">Share price against fair-value estimates</div><div class="cs">Selected closes since listing, not a daily series. Shaded band is this report's fair-value range [EST]</div>
+    <div class="scrollx"><svg id="price" viewBox="0 0 900 370" role="img" aria-label="Share price from 160.95 dollars on 12 June to a 201.80 peak on 16 June, a 108.27 low on 5 August and 155.15 on 24 December, against a fair-value band of 44 to 185 dollars with a central value of 107"></svg></div>
+  </div>
+  <p class="note">Closes: FutureSearch<a class="c" href="#s26">26</a> and StockAnalysis<a class="c" href="#s28">28</a>. Other sources differ slightly on the peak and the low.</p>
+
+  <h4>Other people's estimates</h4>
+  <div class="tbl"><table><thead><tr><th>Source</th><th class="n">Per share</th><th class="n">vs $155.15</th><th>Basis</th></tr></thead><tbody>
+    <tr><td>Morningstar fair value (29 Oct)</td><td class="n">$70</td><td class="n neg">−55%</td><td>Space and Starlink $35, cash $7, AI $28. Narrow moat, very high uncertainty.<a class="c" href="#s13">13</a></td></tr>
+    <tr><td>Aswath Damodaran (June)</td><td class="n">~$100</td><td class="n neg">−36%</td><td>About $1.3T, segment by segment. Predates Q2 and Q3 results.<a class="c" href="#s14">14</a></td></tr>
+    <tr><td>Wall Street average, 43 analysts</td><td class="n">$254.10</td><td class="n pos">+64%</td><td>Median $242.50, range $70 to $800.<a class="c" href="#s9">9</a> Many covering banks underwrote the IPO.<a class="c" href="#s15">15</a></td></tr>
+  </tbody></table></div>
+  <p class="note">We give more weight to the independent estimates because their authors had no underwriting role. Damodaran's figure is the most dated.</p>
+
+  <h4>Our fair-value grid <span class="est">[EST]</span></h4>
+  <p class="lede" style="margin-top:6px">Value per share today, by 2030 revenue and net margin. Assumes 28× earnings in 2030, an 11% discount rate over four years, and 14.2B diluted shares.</p>
+  <div class="tbl"><table><thead><tr><th>2030 revenue</th><th class="n">15% margin</th><th class="n">20%</th><th class="n">25%</th><th class="n">30%</th></tr></thead><tbody>
+    <tr><td>$228B, Morningstar's model</td><td class="n hit">$44</td><td class="n">$59</td><td class="n">$74</td><td class="n">$89</td></tr>
+    <tr><td>$330B, Morgan Stanley's reported forecast</td><td class="n">$64</td><td class="n">$86</td><td class="n hit">$107</td><td class="n">$129</td></tr>
+    <tr><td>$474B, Goldman Sachs's reported forecast</td><td class="n">$92</td><td class="n">$123</td><td class="n">$154</td><td class="n hit">$185</td></tr>
+    <tr><td>$650B, illustrative</td><td class="n">$127</td><td class="n">$169</td><td class="n">$211</td><td class="n">$253</td></tr>
+  </tbody></table></div>
+  <p class="note">Revenue anchors: Morningstar<a class="c" href="#s35">35</a>, bank forecasts from the IPO period<a class="c" href="#s15">15</a>. Highlighted cells are our bear, base and bull cases. The method excludes extra dilution if growth is funded with new equity.</p>
+  <div class="callout"><strong class="q">Fair-value range: $44 to $185, central $107 <span class="est">[EST]</span></strong><p><b>What has to be true at $155?</b> Roughly $474B of revenue in 2030 at a 25% net margin, about 15 times the last twelve months' sales. That is the higher of the two underwriter forecasts we found. The average Street target needs something closer to $650B at 30%. Confidence: Low, because the range is wider than most companies' entire valuation.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Governance and management</h2></div>
+  <p class="lede">The operating record is exceptional. The shareholder protections are among the weakest of any very large listed company.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Leadership</h3><p>Elon Musk is CEO, CTO and chairman. Gwynne Shotwell has been president and COO since 2008 and a director since 2009.<a class="c" href="#s31">31</a> Bret Johnsen is CFO. Musk also runs Tesla, and Morningstar notes the charter says he need not give SpaceX first call on opportunities.<a class="c" href="#s13">13</a></p></div>
+    <div class="card"><h3>Control</h3><p>Class B shares carry 10 votes each. Musk holds about 42% of the equity and 82–85% of the votes, depending on source and date.<a class="c" href="#s15">15</a> Insiders own 45% of shares.<a class="c" href="#s7">7</a></p></div>
+    <div class="card"><h3>Board independence</h3><p>SpaceX is a controlled company and said it would not have independent majorities on its nominating and compensation committees. Shareholders waive jury trials and class actions in favour of arbitration, and need $1M of stock or 3% to force a vote.<a class="c" href="#s23">23</a></p></div>
+    <div class="card"><h3>Pay</h3><p>Musk was granted 1 billion performance shares tied to market value up to $7.5T and a permanent Mars colony of a million people. A further 302M are tied to orbital data centres.<a class="c" href="#s32">32</a></p></div>
+  </div>
+  <div class="callout"><strong class="q">Related parties: a third of the debt traces to a director's firm</strong><p>Equipment leases with Valor Equity Partners, founded and run by SpaceX director Antonio Gracias, are booked as $12.9B of debt, up from $4.5B in December. They cost $864M of interest in nine months. SpaceX also bought $480M of Tesla Megapacks and holds a stake in Musk's Boring Company that produced the $561M gain noted above.<a class="c" href="#s3">3</a></p></div>
+  <div class="callout"><strong class="q">Capital allocation: brilliant on rockets, unproven on deals</strong><p>Reusable launch and Starlink created enormous value from internal investment. The acquisitions are harder to judge. Cursor closed in August at a headline $60B, almost entirely in stock. The accounts record $42.5B of consideration, $36.6B of it goodwill, plus $23.4B of awards that will be expensed as pay.<a class="c" href="#s6">6</a> It contributed $608M of revenue in about seven weeks. No meaningful buyback record exists.</p></div>
+  <div class="callout"><strong class="q">Governance: 2 / 10</strong><p>Public holders have little say over pay, deals with Musk's other companies, or succession. Ending the Tesla merger talks over price shows the special committee could say no, which is the one encouraging data point. Confidence: High.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Risk register</h2></div>
+  <p class="lede">Severity out of 10, highest first. Scores are opinion.</p>
+  <div class="anim" style="margin-top:22px">
+    <div class="risk"><b>Valuation</b><div class="meter"><div class="track"><div class="fill r" style="--w:90%"></div></div><div class="sc">9</div></div><p>At 64× trailing sales, a merely good outcome can still mean a large loss.</p></div>
+    <div class="risk"><b>Customer concentration</b><div class="meter"><div class="track"><div class="fill r" style="--w:90%"></div></div><div class="sc">9</div></div><p>"Customer B" was 34.5% of Q3 revenue, about $5.0B and two-thirds of the AI segment.<a class="c" href="#s1">1</a> Bloomberg reportedly identified it as Anthropic, whose initial terms end in January and March 2027, after which either side can leave on 90 days' notice.<a class="c" href="#s17">17</a></p></div>
+    <div class="risk"><b>Governance</b><div class="meter"><div class="track"><div class="fill r" style="--w:90%"></div></div><div class="sc">9</div></div><p>One person controls the vote, and outside holders have limited legal recourse.</p></div>
+    <div class="risk"><b>Key person</b><div class="meter"><div class="track"><div class="fill r" style="--w:90%"></div></div><div class="sc">9</div></div><p>Strategy, capital access and the share price all lean on Musk, who divides his time across several companies.</p></div>
+    <div class="risk"><b>Compute pricing and AI cycle</b><div class="meter"><div class="track"><div class="fill o" style="--w:80%"></div></div><div class="sc">8</div></div><p>Management calls its pricing close to spot. Rents fell in November while lease payments stay fixed.<a class="c" href="#s17">17</a></p></div>
+    <div class="risk"><b>Cash burn and leverage</b><div class="meter"><div class="track"><div class="fill o" style="--w:80%"></div></div><div class="sc">8</div></div><p>Q4 capex of $35–40B compares with $9.6B of Q3 operating cash flow. The latest chip debt cost over 8%.<a class="c" href="#s12">12</a><a class="c" href="#s20">20</a></p></div>
+    <div class="risk"><b>Execution</b><div class="meter"><div class="track"><div class="fill o" style="--w:80%"></div></div><div class="sc">8</div></div><p>Musk targets about 13 GW of compute by the end of 2027 from 1.7 GW in September, alongside weekly Starship flights.<a class="c" href="#s12">12</a></p></div>
+    <div class="risk"><b>Related-party dealings</b><div class="meter"><div class="track"><div class="fill a" style="--w:70%"></div></div><div class="sc">7</div></div><p>Valor, Tesla and The Boring Company sit on the other side of material transactions.<a class="c" href="#s3">3</a></p></div>
+    <div class="risk"><b>Regulation and litigation</b><div class="meter"><div class="track"><div class="fill a" style="--w:70%"></div></div><div class="sc">7</div></div><p>Open matters include Grok image-generation suits, a Virginia notice of violation, a Clean Air Act case and an EU fine on X.<a class="c" href="#s4">4</a> Environmental groups challenged the licence for up to one million orbital data-centre satellites on 23 December.<a class="c" href="#s24">24</a></p></div>
+    <div class="risk"><b>Data-centre siting</b><div class="meter"><div class="track"><div class="fill a" style="--w:70%"></div></div><div class="sc">7</div></div><p>Texas's governor-elect campaigned on an immediate moratorium. It would need lawmakers' approval, and could raise the value of existing capacity.<a class="c" href="#s29">29</a></p></div>
+    <div class="risk"><b>Technology</b><div class="meter"><div class="track"><div class="fill a" style="--w:70%"></div></div><div class="sc">7</div></div><p>One full Starship recovery is not routine reuse, and orbital data centres remain unproven commercially.</p></div>
+    <div class="risk"><b>Margins</b><div class="meter"><div class="track"><div class="fill a" style="--w:60%"></div></div><div class="sc">6</div></div><p>Q3 gross margin included one-time benefits, and depreciation will climb behind the capex.</p></div>
+    <div class="risk"><b>Share supply</b><div class="meter"><div class="track"><div class="fill a" style="--w:60%"></div></div><div class="sc">6</div></div><p>Another 351.9M shares unlock after Q4 results. Musk's roughly 6.4B stay locked until June 2027.<a class="c" href="#s16">16</a></p></div>
+    <div class="risk"><b>Competition</b><div class="meter"><div class="track"><div class="fill" style="--w:50%"></div></div><div class="sc">5</div></div><p>Low in launch, higher in AI. Amazon Leo has over 400 satellites against Starlink's 10,000-plus, and had not begun commercial service in the latest reports we found.<a class="c" href="#s30">30</a></p></div>
+    <div class="risk"><b>Government and geopolitics</b><div class="meter"><div class="track"><div class="fill" style="--w:50%"></div></div><div class="sc">5</div></div><p>"Customer A", at 16.6% of revenue,<a class="c" href="#s1">1</a> matches the US government share Musk has cited.<a class="c" href="#s25">25</a> Starlink restrictions in Ukraine drew fresh scrutiny in December.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Catalysts and what to watch</h2></div>
+  <div style="margin-top:22px">
+    <div class="when"><span>January–March 2027</span><p><b>Compute contracts become cancellable.</b> An extension or repricing would support the bulls. An unconfirmed November report said Anthropic does not plan to extend past mid-2027.<a class="c" href="#s36">36</a></p></div>
+    <div class="when"><span>Late Jan–Feb 2027</span><p><b>Q4 results.</b> No date confirmed. Calendar sites range from 19 January to 25 February. Look for revenue against roughly $22–23B consensus and a December run rate of $8.3B a month.</p></div>
+    <div class="when"><span>Two days after Q4</span><p><b>Next unlock,</b> up to 351.9M shares, followed by 176M on 18 March.<a class="c" href="#s16">16</a></p></div>
+    <div class="when"><span>First half 2027</span><p><b>Starship cadence.</b> Management targets weekly flights and about 300 V3 satellites for the mobile service by mid-year.<a class="c" href="#s12">12</a></p></div>
+    <div class="when"><span>12 June 2027</span><p><b>Musk's lock-up ends.</b> The first anniversary also meets the 12-month seasoning test for the S&amp;P 500, which additionally requires sustained profitability.<a class="c" href="#s15">15</a></p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Would confirm the thesis</h3><p>Customer B below 25% of revenue while AI sales still grow. Starlink ARPU holding above $66. Operating cash flow covering at least half of capex. A second and third full Starship recovery.</p></div>
+    <div class="card"><h3 class="neg">Would break it</h3><p>A termination notice from a major compute customer. A second straight quarter of falling GPU rents. New equity to fund capex. Q1 revenue below the $33B low end of guidance.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Three scenarios</h2></div>
+  <p class="lede">Illustrative present values from the grid above, not forecasts or price targets for a date. <span class="est">[EST]</span></p>
+  <div class="grid g3">
+    <div class="card"><h3 class="neg">Bear</h3><div class="prob neg">30%</div><div class="big">$44</div><p>Revenue reaches $228B in 2030 at a 15% net margin. Compute becomes a commodity, a large tenant leaves, and depreciation eats Starlink's profits. About $0.6T of value.</p></div>
+    <div class="card"><h3 class="meth">Base</h3><div class="prob meth">45%</div><div class="big">$107</div><p>$330B at 25%. Starlink keeps compounding, compute grows but reprices lower, and Starship cuts launch cost without opening large new markets by 2030. About $1.5T.</p></div>
+    <div class="card"><h3 class="pos">Bull</h3><div class="prob pos">25%</div><div class="big">$185</div><p>$474B at 30%. Tenants diversify, compute stays scarce, Starlink mobile succeeds and Starship flies like an airline. About $2.6T. Musk's own targets go far beyond this.</p></div>
+  </div>
+  <p class="note">Probability-weighted value: about $108 a share, 31% below the 24 December close. Confidence: Low.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Bull versus bear</h2></div>
+  <div class="grid g2">
+    <div class="card bb"><h3 class="pos">Bull case</h3><ul>
+      <li><b>Starlink earned $2.37B in Q3 at a 45% margin.</b><a class="c" href="#s2">2</a><span>A proven, growing profit source that does not depend on AI.</span></li>
+      <li><b>Subscribers rose from 7.2M to 13.6M in a year.</b><a class="c" href="#s34">34</a><span>Scale spreads satellite costs, and no rival is close.</span></li>
+      <li><b>Starship achieved full recovery in December.</b><a class="c" href="#s18">18</a><span>Repeatable reuse would lower costs for every other part of the business.</span></li>
+      <li><b>Q1 guidance of $33–37B beat estimates by about half.</b><a class="c" href="#s10">10</a><span>Management claims visibility from signed compute contracts.</span></li>
+      <li><b>$89.9B of cash and securities.</b><a class="c" href="#s1">1</a><span>It can build capacity while weaker rivals struggle for finance.</span></li>
+      <li><b>The AI segment turned an operating profit.</b><a class="c" href="#s2">2</a><span>$431M after $1.2B of deal-related pay, against a $1.7B loss a year ago.</span></li>
+    </ul></div>
+    <div class="card bb"><h3 class="neg">Bear case</h3><ul>
+      <li><b>EV is 64× trailing revenue.</b><a class="c" href="#s7">7</a><span>Nearly seven times the peer median leaves little room for error.</span></li>
+      <li><b>One customer is 34.5% of revenue.</b><a class="c" href="#s1">1</a><span>It is also reported to be a direct AI competitor with a short exit clause.</span></li>
+      <li><b>Free cash flow was −$39.3B over 12 months.</b><a class="c" href="#s8">8</a><span>Spending is accelerating, so returns must arrive quickly.</span></li>
+      <li><b>Recent chip debt priced at 8.259%.</b><a class="c" href="#s20">20</a><span>Lenders want far more than on typical investment-grade bonds.</span></li>
+      <li><b>Musk controls more than 80% of votes.</b><a class="c" href="#s15">15</a><span>Investors cannot check capital allocation if it goes wrong.</span></li>
+      <li><b>Morningstar's fair value is $70.</b><a class="c" href="#s13">13</a><span>An independent model that credits rapid growth still sees 55% downside.</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Scorecard and verdict</h2></div>
+  <div class="scores anim">
+    <div class="score"><span>Business quality</span><div class="track"><div class="fill g" style="--w:80%"></div></div><div class="sc">8</div><small>Starlink and launch are superb. AI is unproven.</small></div>
+    <div class="score"><span>Competitive moat</span><div class="track"><div class="fill g" style="--w:70%"></div></div><div class="sc">7</div><small>Wide in space, thin in compute rental.</small></div>
+    <div class="score"><span>Management</span><div class="track"><div class="fill g" style="--w:70%"></div></div><div class="sc">7</div><small>Rare engineering record, stretched attention.</small></div>
+    <div class="score"><span>Governance</span><div class="track"><div class="fill r" style="--w:20%"></div></div><div class="sc">2</div><small>Control without accountability.</small></div>
+    <div class="score"><span>Financial strength</span><div class="track"><div class="fill a" style="--w:60%"></div></div><div class="sc">6</div><small>Large cash pile, faster burn.</small></div>
+    <div class="score"><span>Growth</span><div class="track"><div class="fill g" style="--w:100%"></div></div><div class="sc">10</div><small>+161% at this size has few precedents.</small></div>
+    <div class="score"><span>Profitability</span><div class="track"><div class="fill a" style="--w:40%"></div></div><div class="sc">4</div><small>One good quarter, trailing loss.</small></div>
+    <div class="score"><span>Valuation</span><div class="track"><div class="fill r" style="--w:20%"></div></div><div class="sc">2</div><small>Above our central estimate by 45%.</small></div>
+    <div class="score"><span>Capital returns</span><div class="track"><div class="fill r" style="--w:20%"></div></div><div class="sc">2</div><small>No dividend, heavy issuance.</small></div>
+    <div class="score"><span>Risk profile</span><div class="track"><div class="fill r" style="--w:30%"></div></div><div class="sc">3</div><small>Higher score means lower risk.</small></div>
+  </div>
+  <p class="note">Overall 51 / 100: the ten scores added together with equal weight. All scores are analytical opinion.</p>
+
+  <div class="verdict">
+    <div class="pill" style="display:inline-block">Educational opinion on the price, not a recommendation</div>
+    <div class="w">Sell</div>
+    <p style="font-family:var(--mono);font-size:14px;margin-top:6px">51 / 100 · Confidence: Low</p>
+    <p class="one">A remarkable company whose price already assumes that nearly everything works.</p>
+    <p>Starlink is a first-rate business, and Q3 showed that AI compute can produce real revenue quickly. But $155 needs roughly $474B of 2030 sales at strong margins, and our probability-weighted value is about $108. The growth leans on one short-notice customer, on compute prices that have begun to slip, and on borrowing that is getting dearer. Even our bull case offers only about 19% upside, against about 71% downside in the bear case. The view would move to Neutral if AI tenants diversify and operating cash flow starts to cover capex, or if the price falls towards the central estimate.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Biggest reason bulls may be right</h3><p>Forecasts have been far too low so far. Q1 guidance came in about 50% above consensus. If compute stays scarce, 2030 revenue could exceed every row in our grid.</p></div>
+    <div class="card"><h3 class="neg">Biggest reason bears may be right</h3><p>About a third of revenue comes from one customer who may soon be free to leave, while the chips and leases that serve it have to be paid for regardless.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Sources and method</h2></div>
+  <p class="lede">Filing figures come from the Q3 10-Q as published on EDGAR, read through automated text extraction. The company's Q3 results PDF and Morningstar's US site could not be opened. Where noted as reported, facts rest on secondary coverage. Items 14, 18, 20, 24, 25, 30, 31, 32, 35 were read as search extracts, not in full.</p>
+  <ol class="src">
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm">SpaceX 10-Q, quarter ended 30 Sep 2026</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R27.htm">10-Q Note 18, Segments</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R26.htm">10-Q Note 17, Related parties</a></li>
+    <li id="s4"><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R25.htm">10-Q Note 16, Commitments and legal matters</a></li>
+    <li id="s5"><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R18.htm">10-Q Note 9, Debt</a></li>
+    <li id="s6"><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/R29.htm">10-Q Note 20, Acquisitions</a></li>
+    <li id="s7"><a href="https://stockanalysis.com/stocks/spcx/statistics/">StockAnalysis, SPCX statistics</a></li>
+    <li id="s8"><a href="https://stockanalysis.com/stocks/spcx/financials/">StockAnalysis, SPCX financials and cash flow</a></li>
+    <li id="s9"><a href="https://stockanalysis.com/stocks/spcx/forecast/">StockAnalysis, SPCX consensus (S&amp;P Global data)</a></li>
+    <li id="s10"><a href="https://www.cnbc.com/2026/10/20/spacex-spcx-earnings-live-updates-q3-2026html.html">CNBC, Q3 2026 earnings coverage</a></li>
+    <li id="s11"><a href="https://www.spacecapex.com/en/analysis/spacex-q3-2026-results-ai-overtakes-starlink">SpaceCAPEX, Q3 segment analysis</a></li>
+    <li id="s12"><a href="https://za.investing.com/news/stock-market-news/earnings-call-transcript-spacex-tops-q3-2026-estimates-shares-jump-after-hours-93CH-4515183">Investing.com, Q3 call transcript</a></li>
+    <li id="s13"><a href="https://www.morningstar.com.au/stocks/spacex-earnings-we-raise-our-fair-value-estimate-scaling-data-centres-is-stock-buy">Morningstar Australia, 29 Oct 2026</a></li>
+    <li id="s14"><a href="https://en.fnnews.com/news/202606080810558704">Financial News, Damodaran valuation, June 2026</a></li>
+    <li id="s15"><a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX">Wikipedia, SpaceX IPO (voting, index rules, bank forecasts)</a></li>
+    <li id="s16"><a href="https://orbiteconomics.com/spacex-lockup-schedule/">Orbit Economics, lock-up schedule and share count</a></li>
+    <li id="s17"><a href="https://finance.yahoo.com/technology/ai/articles/anthropic-pay-spacex-much-3-103516903.html">TIKR via Yahoo Finance, Anthropic contract, 8 Dec 2026</a></li>
+    <li id="s18"><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase">Space.com, Starship Flight 16</a></li>
+    <li id="s19"><a href="https://www.heygotrade.com/en/news/spacex-spcx-stock-news-december-9-2026/">Gotrade, end of Tesla merger talks</a></li>
+    <li id="s20"><a href="https://www.tipranks.com/news/spacex-sold-32b-of-bonds-at-8-yields-to-buy-ai-chips-spcx-stock-falls">TipRanks, $32B chip-backed bond sale</a></li>
+    <li id="s21"><a href="https://www.briefs.co/news/spacex-lines-up-off-balance-sheet-chip-financing-with-a-firs/">Briefs, chip financing structure and ratings</a></li>
+    <li id="s22"><a href="https://www.thevccorner.com/p/spacex-spcx-ipo-s1-teardown-valuation-2026">VC Corner, S-1 teardown</a>; <a href="https://vesperosint.substack.com/p/we-read-spacexs-s-1-so-you-dont-have">Vesper, S-1 review</a></li>
+    <li id="s23"><a href="https://finance.yahoo.com/markets/stocks/articles/analysis-spacex-ipo-gives-musk-100130777.html">Reuters via Yahoo Finance, governance terms (pre-IPO filing)</a></li>
+    <li id="s24"><a href="https://newspaceeconomy.ca/2026/12/26/environmental-groups-fcc-starmind-application-for-review/">New Space Economy, FCC Starmind challenge</a></li>
+    <li id="s25"><a href="https://news.futunn.com/en/post/1003761345/spacex-surges-9-as-musk-says-q4-revenue-is-expected">Futunn, Musk's Q4 revenue remarks</a></li>
+    <li id="s26"><a href="https://futuresearch.ai/fact-sheets/spacex/">FutureSearch, SpaceX fact sheet</a></li>
+    <li id="s27"><a href="https://therationalinvestor.in/blog/spacex-business-breakdown-revenue-by-segment">The Rational Investor, Q2 segment breakdown</a></li>
+    <li id="s28"><a href="https://stockanalysis.com/stocks/spcx/history/">StockAnalysis, SPCX price history</a></li>
+    <li id="s29"><a href="https://finance.yahoo.com/technology/ai/articles/chamath-spacex-revenue-anthropic-could-161207294.html">TIKR via Yahoo Finance, data-centre freeze, 9 Nov 2026</a></li>
+    <li id="s30"><a href="https://www.cnbc.com/2026/07/02/amazon-has-deployed-enough-satellites-to-launch-leo-service-this-year.html">CNBC, Amazon Leo, July 2026</a></li>
+    <li id="s31"><a href="https://www.sec.gov/Archives/edgar/data/0001181412/000162828026040874/spacexukfwp.htm">SpaceX Form FWP, management biographies</a></li>
+    <li id="s32"><a href="https://uk.finance.yahoo.com/news/elon-musk-billion-shares-spacex-164407735.html">Yahoo Finance UK, Musk performance award</a></li>
+    <li id="s33"><a href="https://stockanalysis.com/stocks/nvda/statistics/">StockAnalysis, peer statistics pages (Nvidia shown)</a></li>
+    <li id="s34"><a href="https://leverageshares.com/us/insights/spacex-q3-2026-earnings/">Leverage Shares, Q3 summary</a>; <a href="https://investing.one/learning-hub/market-news-35/spacex-q3-2026-results-375">investing.one, Q3 cash flow</a></li>
+    <li id="s35"><a href="https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-merger-does-strategic-024446546.html">Yahoo Finance, Morningstar model revenue assumptions</a></li>
+    <li id="s36"><a href="https://teslanorth.com/2026/11/11/anthropic-spacex-compute-contract-mid-2027/">Tesla North, unconfirmed contract report</a></li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Generated 2026-12-27 · Prompt version 33a90d8 · Prices as of the 24 December 2026 close</p>
+  <p style="margin-top:8px">The author is an AI model and not a licensed financial advisor. Estimates marked [EST], scores, scenarios and the verdict are opinion.</p>
+  <p class="d">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  // Price vs fair-value chart
+  var svg=document.getElementById('price'), NS='http://www.w3.org/2000/svg';
+  var d=[[0,160.95],[4,201.80],[18,170.86],[54,108.27],[110,150.86],[130,147.79],[131,159.31],[140,134.72],[171,137.92],[178,128.20],[195,155.15]];
+  function X(t){return 46+t/195*650} function Y(p){return 330-p/220*310}
+  function add(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;svg.appendChild(e);return e}
+  function txt(x,y,s,c,anchor){add('text',{x:x,y:y,fill:c||'#8b929d','font-size':12,'font-family':'IBM Plex Mono, monospace','text-anchor':anchor||'start'},s)}
+  add('rect',{x:46,y:Y(185),width:650,height:Y(44)-Y(185),fill:'#c3cad3',opacity:.09});
+  [0,50,100,150,200].forEach(function(p){add('line',{x1:46,x2:696,y1:Y(p),y2:Y(p),stroke:'#31363d'});txt(38,Y(p)+4,'$'+p,null,'end')});
+  [[185,'Bull case $185','#52d3a0'],[107,'Base case $107','#6db3ff'],[70,'Morningstar $70','#f0b64a'],[44,'Bear case $44','#ff6a7f']].forEach(function(r){
+    add('line',{x1:46,x2:696,y1:Y(r[0]),y2:Y(r[0]),stroke:r[2],'stroke-dasharray':'5 5','stroke-width':1.3});txt(706,Y(r[0])+4,r[1],r[2])});
+  add('path',{id:'pline',pathLength:1,d:'M'+d.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' L'),fill:'none',stroke:'#ff8b3d','stroke-width':2.6,'stroke-linejoin':'round'});
+  d.forEach(function(p){add('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.4,fill:'#ff8b3d'})});
+  txt(X(4)+9,Y(201.8)+2,'$201.80, 16 Jun','#eceef1');
+  txt(X(54),Y(108.27)+20,'$108.27, 5 Aug','#eceef1','middle');
+  txt(706,Y(155.15)+4,'$155.15, 24 Dec','#ff8b3d');
+  [[0,'Jun'],[49,'Aug'],[111,'Oct'],[172,'Dec']].forEach(function(m){txt(X(m[0]),352,m[1])});
+
+  // Scroll animation. Content stays fully visible without JS or observer support.
+  if(!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.anim').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
