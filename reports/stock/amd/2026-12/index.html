@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=amd; name=AMD; generated=2026-12-28; prompt=153cc90 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMD Stock Analysis · AMD</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#111113;--bg2:#17171a;--panel:#1d1d21;--panel2:#26262b;--line:#36363d;
+  --ink:#f5f3f0;--ink2:#cfccc8;--mute:#a09da0;
+  --or:#ff6b2c;--or2:#ff9c6e;--sky:#7fc4dc;--gold:#f0c25a;--vio:#b7a2ee;--green:#6fd08c;--red2:#ff7d8a;
+  --f:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}p{max-width:74ch}b,strong{font-weight:700;color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(17,17,19,.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:13px;padding-bottom:13px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--or2)}
+/* hero: one tile per $1B of revenue, earned versus expected */
+.hero{padding:54px 0;border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}
+.top>*{min-width:0}
+.tick{font-size:14.5px;font-weight:500;color:var(--ink2)}
+h1{font-size:clamp(84px,14vw,158px);font-weight:900;line-height:.86;letter-spacing:-.065em;margin:16px 0 24px -5px}
+.log{font-size:clamp(18px,2.1vw,21px);line-height:1.45;color:var(--ink2)}
+.asof{font-size:14px;color:var(--mute);margin-top:18px}
+.tiles svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:44px}
+.strip div{background:var(--panel);padding:17px 18px;border-radius:5px}
+.strip dt,.k{font-size:14px;color:var(--mute)}
+.strip dd{font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-top:5px}
+.strip small{display:block;font-size:13px;line-height:1.45;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:5px}
+.adv{margin-top:20px;font-size:14px;color:var(--mute);max-width:88ch}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(31px,4.6vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-bottom:14px}
+h3{font-size:18.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17.5px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:86ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}.mt{margin-top:22px}
+.card{background:var(--panel);border-radius:6px;padding:21px}
+section:nth-of-type(even) .card{background:#202025}
+.card h3{margin:0 0 6px}.card p,.card li{font-size:15px;color:var(--ink2)}
+.card p.note{font-size:13.5px;color:var(--mute)}
+.big{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.04em;margin:7px 0 5px}
+.est,.op,.conf{font:700 11px/1 var(--f);letter-spacing:.02em;padding:3px 5px;border-radius:3px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#3d3214;color:var(--gold)}.op{background:#322b4a;color:#cfc1f8}.conf{border:1px solid #57575f;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:6px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px;color:var(--or2)}.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+.tw{overflow-x:auto;border-radius:6px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#3a2118;color:var(--ink);font-weight:700}tr.med td{background:var(--panel2);font-weight:700}
+table.txt td{white-space:normal;text-align:left;min-width:135px;vertical-align:top}table.txt th{text-align:left}
+.up{color:var(--green)}.dn{color:var(--red2)}
+.bars{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:12.5px;color:var(--mute);min-width:0}
+.bars b{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.6px);background:var(--c,var(--or));border-radius:3px 3px 0 0;margin-bottom:8px;transform-origin:bottom}
+.bars i.e{background:none;border:2px dashed var(--or);border-bottom:0}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.meter .r span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter p{font-size:14.5px;color:var(--mute);margin:2px 0 9px}
+/* ten tiles, filled left to right */
+.track{height:10px;position:relative;background:#37373f;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:var(--red2);transform-origin:left}
+.track i.a{background:var(--gold)}.track i.g{background:var(--green)}
+.ff{margin-top:46px;position:relative}
+.ff .row{display:grid;grid-template-columns:225px 1fr;align-items:center;min-height:54px;font-size:14.5px}
+.ff .row small{display:block;color:var(--mute);font-size:13px}
+.ff .lane{position:relative;height:20px;background:#28282d;border-radius:3px;overflow:hidden}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:#6b6b76}
+.ff .lane i.me{background:var(--or)}
+.ff .px{position:absolute;top:-10px;bottom:22px;left:225px;right:0;pointer-events:none;z-index:2}
+.ff .px u{position:absolute;left:55.2%;top:0;bottom:0;border-left:2px solid var(--ink);text-decoration:none}
+.ff .px span{position:absolute;top:-23px;left:-28px;font-size:14px;font-weight:700;white-space:nowrap}
+.ff .ax{margin-left:225px;display:flex;justify-content:space-between;font-size:13px;line-height:22px;color:var(--mute)}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:var(--green)}.bear h3{color:var(--red2)}
+.verdict{background:var(--or);border-radius:8px;padding:44px 40px;margin-top:8px;color:#1b0b03}
+.verdict b,.verdict h3{color:#1b0b03}
+.verdict .op{background:#1b0b03;color:#ffd9c6}.verdict .conf{border-color:#1b0b03;color:#1b0b03}
+.verdict .rate{font-size:clamp(64px,14vw,150px);font-weight:900;line-height:.9;letter-spacing:-.065em;margin:16px 0 22px}
+.verdict .line{font-size:22px;line-height:1.38;font-weight:700;letter-spacing:-.01em;max-width:34em;margin-bottom:18px}
+.verdict h3{margin:0 0 6px}
+.verdict .g2{margin-top:28px}.verdict .g2>div{background:#1b0b03;color:#f3ded3;padding:20px;border-radius:6px}.verdict .g2 h3{color:var(--or2)}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font-size:92px;font-weight:900;line-height:1;letter-spacing:-.06em}.score small{font-size:28px;color:var(--mute);letter-spacing:0;font-weight:500}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}.cols .track{margin-top:8px}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}footer p{margin-top:14px}
+footer .end{font-size:16px;color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .bars i,.track i{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.top{grid-template-columns:1fr;gap:34px}.g3,.g4,.strip{grid-template-columns:1fr 1fr}.cols{columns:1}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:30px 20px}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}.ff .lane{margin-top:6px}
+  .bars{gap:6px}.bars b{font-size:12.5px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip div{padding:14px}.strip dd{font-size:22px}}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="tick">Advanced Micro Devices. NASDAQ: AMD. Semiconductors</div>
+      <h1>AMD</h1>
+      <p class="log">Server chips have made AMD a much bigger company. The share price now assumes it will double again in 2027, led by AI systems that only began shipping in volume last quarter.</p>
+      <p class="asof">Price as of the December 24, 2026 close. Report generated 2026-12-28 (UTC). The live price will have moved.</p>
+    </div>
+    <div class="tiles">
+      <svg viewBox="0 0 474 314" role="img" aria-label="Grid of 96 tiles, each worth one billion dollars of revenue. 45 solid tiles are the last twelve months: 26 data center, 12 client, 3 gaming, 4 embedded. 51 outlined tiles are the extra revenue analysts expect in 2027.">
+        <defs>
+          <pattern id="p1" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="34" rx="4" fill="#ff6b2c"/></pattern>
+          <pattern id="p2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="34" rx="4" fill="#f0c25a"/></pattern>
+          <pattern id="p3" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="34" rx="4" fill="#b7a2ee"/></pattern>
+          <pattern id="p4" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="34" height="34" rx="4" fill="#7fc4dc"/></pattern>
+          <pattern id="p5" width="40" height="40" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="32" height="32" rx="4" fill="none" stroke="#77757c" stroke-width="1.5" stroke-dasharray="4 3"/></pattern>
+        </defs>
+        <rect width="480" height="80" fill="url(#p1)"/><rect y="80" width="80" height="40" fill="url(#p1)"/>
+        <rect x="80" y="80" width="400" height="40" fill="url(#p2)"/><rect y="120" width="80" height="40" fill="url(#p2)"/>
+        <rect x="80" y="120" width="120" height="40" fill="url(#p3)"/>
+        <rect x="200" y="120" width="160" height="40" fill="url(#p4)"/>
+        <rect x="360" y="120" width="120" height="40" fill="url(#p5)"/><rect y="160" width="480" height="160" fill="url(#p5)"/>
+      </svg>
+      <div class="key"><span><i style="background:#ff6b2c"></i>Data center</span><span><i style="background:#f0c25a"></i>Client PCs</span><span><i style="background:#b7a2ee"></i>Gaming</span><span><i style="background:#7fc4dc"></i>Embedded</span><span><i style="border:1.5px dashed #a09da0"></i>Still to be earned</span></div>
+      <p class="note">One tile is $1B of revenue, rounded. Solid tiles are the last 12 months, $45.4B.<sup><a href="#s1">1</a>,<a href="#s7">7</a></sup> Outlined tiles are the extra $51B in the $96B analysts expect for 2027.<sup><a href="#s5">5</a></sup> <span class="est">EST</span></p>
+    </div>
+  </div>
+  <dl class="strip">
+    <div><dt>Share price</dt><dd>$481.10</dd><small>Up 124% over 52 weeks<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Market cap</dt><dd>$797B</dd><small>1.66B shares<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Enterprise value</dt><dd>$790B</dd><small>AMD holds net cash<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>52-week range</dt><dd>$188–$659</dd><small>Now 27% below the high<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>P/E on 2027 consensus</dt><dd>27.3×</dd><small>Adjusted EPS of $17.65. 104× trailing GAAP<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></small></div>
+    <div><dt>Revenue, last 12 months</dt><dd>$45.4B</dd><small class="up">+42% year over year<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Free cash flow, 12 months</dt><dd>$6.8B</dd><small>14.9% of revenue<sup><a href="#s1">1</a>,<a href="#s7">7</a></sup></small></div>
+    <div><dt>Dividend yield</dt><dd>None</dd><small>AMD pays no dividend<sup><a href="#s4">4</a></sup></small></div>
+  </dl>
+  <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate and <span class="op">OPINION</span> marks a judgment. "Last 12 months" means the four quarters to September 26, 2026.</p>
+  <p class="adv"><b>Conflict to note:</b> this report was written by Claude, an AI model made by Anthropic. Anthropic is an AMD customer, and AMD has agreed to invest up to $5B in it.<sup><a href="#s13">13</a></sup></p>
+</div></header>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">AMD designs processors for servers, PCs, game consoles and industrial equipment, and outsources the manufacturing. Data center chips, meaning EPYC server CPUs and Instinct AI accelerators, now bring in 58% of revenue and most of the growth.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>AMD is taking server share from Intel while becoming the second supplier of AI accelerators, and management expects revenue to grow more than 80% in 2027.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>The shares already price in that growth. It depends on a new product and a few AI labs, two of which could receive 320 million nearly free AMD shares.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <ul class="pts sub">
+    <li><b>November 3: a record quarter and a bigger 2027 outlook.</b> Q3 revenue rose 45% to $13.4B. AMD guided Q4 to about $17B<sup><a href="#s1">1</a></sup> and said 2027 revenue should grow more than 80%.<sup><a href="#s2">2</a></sup></li>
+    <li><b>November 13–17: two AI acquisitions closed.</b> AMD bought World Labs for about $8.2B in stock and Taalas for up to about $2.9B in cash and stock.<sup><a href="#s21">21</a></sup></li>
+    <li><b>November 23: warrant shares registered for resale.</b> The filing covers up to 160M shares each for OpenAI and Meta. Neither warrant can be exercised yet.<sup><a href="#s12">12</a></sup></li>
+    <li><b>December 21–27: export controls.</b> Congress passed tighter limits on chip sales to China, and AMD fell 5.8% on December 22.<sup><a href="#s17">17</a></sup> President Trump said on December 27 that he will let the bill become law without signing it.<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <div class="call"><h3>Three versions of Q3 earnings</h3>
+    <p>GAAP EPS was $1.46 and adjusted EPS was $2.09. GAAP profit took a $1.1B non-cash charge on the customer warrants, partly offset by a $555M tax benefit.<sup><a href="#s1">1</a></sup> Adjusted EPS removes both, but also leaves out $523M of stock pay. This report relies on adjusted EPS for valuation because consensus uses it, and treats it as somewhat generous. Management expects the warrant charges to grow.<sup><a href="#s2">2</a></sup></p></div>
+  <h3>Analysis Complexity Score: 8/10 <span class="op">OPINION</span></h3>
+  <p class="sub">The business is easy to describe. The hard parts are forecasting a product that has been shipping for only a few months, and valuing warrants whose cost rises with the share price.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">AMD earns money by selling chips and, increasingly, complete AI racks. It relies on TSMC to make its leading-edge processors.<sup><a href="#s27">27</a></sup></p>
+  <div class="tw" tabindex="0" role="region" aria-label="Segment table"><table>
+    <thead><tr><th>Segment, last 12 months</th><th>Revenue</th><th>% of total</th><th>Q3 growth, year over year</th><th>Operating margin</th></tr></thead>
+    <tbody>
+      <tr><td>Data Center</td><td>$26.4B</td><td>58%</td><td class="up">+97%</td><td>31.6%</td></tr>
+      <tr><td>Client</td><td>$12.0B</td><td>26%</td><td class="up">+7%</td><td rowspan="2">16.2% combined</td></tr>
+      <tr><td>Gaming</td><td>$3.1B</td><td>7%</td><td class="dn">−40%</td></tr>
+      <tr><td>Embedded</td><td>$3.9B</td><td>9%</td><td class="up">+29%</td><td>39.2%</td></tr>
+      <tr class="hl"><td>Total</td><td>$45.4B</td><td>100%</td><td>+45%</td><td>17.7% GAAP</td></tr>
+    </tbody></table></div>
+  <p class="note">Calculated from company releases.<sup><a href="#s1">1</a>,<a href="#s7">7</a></sup> Segment margins exclude $4.3B of unallocated costs, mainly acquisition amortisation and stock pay.</p>
+  <div class="grid g3 mt">
+    <div class="card"><h3>Server CPUs</h3><p>Cloud and enterprise sales each more than doubled in Q3. Management expects server revenue to double again in 2027.<sup><a href="#s2">2</a></sup> Mercury Research puts AMD's unit share at a record 35.5%, up from 27.8% a year earlier.<sup><a href="#s20">20</a></sup></p></div>
+    <div class="card"><h3>AI accelerators</h3><p>The MI450 family and its Helios rack began volume shipments in Q3. AMD named Anthropic, Meta, Microsoft, OpenAI and Oracle as lead customers.<sup><a href="#s2">2</a></sup> AI revenue is not disclosed separately.</p></div>
+    <div class="card"><h3>PCs, consoles and embedded</h3><p>Costly memory is hurting PC demand, and AMD is planning for a double-digit fall in PC units in 2027. Embedded chips are growing again, with over $18B of design wins expected in 2026.<sup><a href="#s2">2</a></sup></p></div>
+  </div>
+  <div class="card mt"><h3>Data Center revenue by quarter, $B</h3><div class="bars an">
+    <div><b>4.3</b><i style="--h:34"></i>Q3 25</div><div><b>5.4</b><i style="--h:42"></i>Q4 25</div><div><b>5.8</b><i style="--h:45"></i>Q1 26</div><div><b>6.7</b><i style="--h:52"></i>Q2 26</div><div><b>8.5</b><i style="--h:67"></i>Q3 26</div><div><b>12.8</b><i class="e" style="--h:100"></i>Q4 26 guide</div></div>
+    <p class="note">Q1 is calculated by subtraction. The Q4 figure applies management's guidance of about 50% sequential growth.<sup><a href="#s2">2</a></sup> <span class="est">EST</span></p></div>
+  <h3>The three large AI agreements</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="AI customer agreements table"><table class="txt">
+    <thead><tr><th>Customer</th><th>Size</th><th>What AMD gives in return</th></tr></thead>
+    <tbody>
+      <tr><td>OpenAI</td><td>Up to 6 gigawatts</td><td>Warrant for up to 160M shares at $0.01 each<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Meta</td><td>Up to 6 gigawatts</td><td>Warrant for up to 160M shares at $0.01 each<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Anthropic</td><td>Up to 2 gigawatts, starting in the first half of 2027</td><td>Equity investment of up to $5B, released as milestones are met. No warrants<sup><a href="#s13">13</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="sub">"Up to" matters here. AMD's formal backlog on contracts longer than a year was only $246M in September,<sup><a href="#s3">3</a></sup> so these figures are plans rather than firm orders.</p>
+  <h3>Unit economics and geography</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Adjusted gross margin</td><td>56% in Q3, about 55% guided for Q4<sup><a href="#s1">1</a></sup></td><td>AI racks appear to earn less than server CPUs, so rapid AI growth weighs on the group figure.</td></tr>
+      <tr><td>Data Center operating margin</td><td>34%, up from 25% a year ago<sup><a href="#s2">2</a></sup></td><td>Scale is spreading research costs over more sales.</td></tr>
+      <tr><td>Sales billed outside the US</td><td>57% in Q3, down from 64%<sup><a href="#s15">15</a></sup></td><td>US cloud and AI buyers are driving growth.</td></tr>
+      <tr><td>China and Hong Kong</td><td>$7.8B in 2025, 22% of revenue<sup><a href="#s15">15</a></sup></td><td>Includes PCs and consoles assembled there. The CFO called China AI chip sales "not material" in Q2 and Q3.<sup><a href="#s16">16</a></sup></td></tr>
+      <tr><td>Revenue per employee</td><td>$1.47M<sup><a href="#s4">4</a></sup></td><td>Outsourced manufacturing keeps headcount low.</td></tr>
+      <tr><td>AI gross margin, customer retention</td><td>Information not publicly available</td><td>The most important margin for the thesis is not reported.</td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> Operating margin clearly does: the adjusted figure rose from 24% to 29% in a year. Gross margin may not, because the fastest-growing product appears to carry a lower one. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue doubled between 2021 and 2025, yet GAAP earnings per share barely moved. The $49B Xilinx deal added shares and amortisation. Profit is only now catching up.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $B</h3><div class="bars"><div><b>16.4</b><i style="--h:36"></i>FY21</div><div><b>23.6</b><i style="--h:52"></i>FY22</div><div><b>22.7</b><i style="--h:50"></i>FY23</div><div><b>25.8</b><i style="--h:57"></i>FY24</div><div><b>34.6</b><i style="--h:76"></i>FY25</div><div><b>45.4</b><i style="--h:100"></i>12 mo</div></div></div>
+    <div class="card"><h3>GAAP diluted EPS, $</h3><div class="bars" style="--c:var(--vio)"><div><b>2.57</b><i style="--h:56"></i>FY21</div><div><b>0.84</b><i style="--h:18"></i>FY22</div><div><b>0.53</b><i style="--h:11"></i>FY23</div><div><b>1.00</b><i style="--h:22"></i>FY24</div><div><b>2.65</b><i style="--h:57"></i>FY25</div><div><b>4.61</b><i style="--h:100"></i>12 mo</div></div></div>
+    <div class="card"><h3>Free cash flow, $B</h3><div class="bars" style="--c:var(--sky)"><div><b>3.2</b><i style="--h:48"></i>FY21</div><div><b>3.1</b><i style="--h:46"></i>FY22</div><div><b>1.1</b><i style="--h:17"></i>FY23</div><div><b>2.4</b><i style="--h:36"></i>FY24</div><div><b>5.5</b><i style="--h:82"></i>FY25</div><div><b>6.8</b><i style="--h:100"></i>12 mo</div></div></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Five-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>Last 12 months</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>16,434</td><td>23,601</td><td>22,680</td><td>25,785</td><td>34,639</td><td>45,436</td></tr>
+      <tr><td>Revenue growth</td><td>68.3%</td><td>43.6%</td><td>−3.9%</td><td>13.7%</td><td>34.3%</td><td>41.9%</td></tr>
+      <tr><td>Gross profit</td><td>7,929</td><td>10,603</td><td>10,460</td><td>12,725</td><td>17,152</td><td>24,406</td></tr>
+      <tr><td>Operating income</td><td>3,648</td><td>1,264</td><td>401</td><td>1,900</td><td>3,694</td><td>8,050</td></tr>
+      <tr><td>Net income</td><td>3,162</td><td>1,320</td><td>854</td><td>1,641</td><td>4,335</td><td>7,619</td></tr>
+      <tr><td>Diluted EPS</td><td>$2.57</td><td>$0.84</td><td>$0.53</td><td>$1.00</td><td>$2.65</td><td>$4.61</td></tr>
+      <tr><td>Free cash flow</td><td>3,220</td><td>3,115</td><td>1,121</td><td>2,405</td><td>5,519</td><td>6,760</td></tr>
+      <tr><td>Gross margin</td><td>48.2%</td><td>44.9%</td><td>46.1%</td><td>49.4%</td><td>49.5%</td><td>53.7%</td></tr>
+      <tr><td>Operating margin</td><td>22.2%</td><td>5.4%</td><td>1.8%</td><td>7.4%</td><td>10.7%</td><td>17.7%</td></tr>
+      <tr><td>Net margin</td><td>19.2%</td><td>5.6%</td><td>3.8%</td><td>6.4%</td><td>12.5%</td><td>16.8%</td></tr>
+      <tr><td>Free cash flow margin</td><td>19.6%</td><td>13.2%</td><td>4.9%</td><td>9.3%</td><td>15.9%</td><td>14.9%</td></tr>
+      <tr><td>Return on invested capital</td><td>72.8%</td><td>4.5%</td><td>0.8%</td><td>3.1%</td><td>6.7%</td><td>12.9%</td></tr>
+      <tr><td>Return on equity</td><td>47.4%</td><td>4.2%</td><td>1.5%</td><td>2.9%</td><td>7.1%</td><td>12.0%</td></tr>
+    </tbody></table></div>
+  <p class="note">GAAP results from company filings.<sup><a href="#s1">1</a>,<a href="#s7">7</a>,<a href="#s8">8</a></sup> Returns, revenue growth and FY2021–23 free cash flow are from StockAnalysis.<sup><a href="#s6">6</a></sup> That site shows FY2025 free cash flow of $6.7B because it includes a discontinued business; this report uses AMD's continuing-operations basis. FY2025 net income includes an $853M release of tax reserves.<sup><a href="#s7">7</a></sup></p>
+  <div class="grid g4 mt">
+    <div class="card"><p class="k">Revenue CAGR, FY21–25</p><div class="big">20.5%</div></div>
+    <div class="card"><p class="k">Operating income CAGR</p><div class="big">0.3%</div></div>
+    <div class="card"><p class="k">GAAP EPS CAGR</p><div class="big">0.8%</div></div>
+    <div class="card"><p class="k">Free cash flow CAGR</p><div class="big">14.4%</div></div>
+  </div>
+  <h3>Latest reported quarter: Q3 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Third quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q3 2026</th><th>Q2 2026</th><th>Quarter change</th><th>Q3 2025</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>13,377</td><td>11,536</td><td class="up">+16.0%</td><td>9,246</td><td class="up">+44.7%</td></tr>
+      <tr><td>Operating income, GAAP</td><td>2,832</td><td>1,990</td><td class="up">+42.3%</td><td>1,270</td><td class="up">+123.0%</td></tr>
+      <tr><td>Operating income, adjusted</td><td>3,923</td><td>3,094</td><td class="up">+26.8%</td><td>2,238</td><td class="up">+75.3%</td></tr>
+      <tr><td>Gross margin, adjusted</td><td>56%</td><td>56%</td><td>Flat</td><td>54%</td><td class="up">+2 pts</td></tr>
+      <tr><td>Diluted EPS, GAAP</td><td>$1.46</td><td>$1.38</td><td class="up">+5.8%</td><td>$0.75</td><td class="up">+94.7%</td></tr>
+      <tr><td>Diluted EPS, adjusted</td><td>$2.09</td><td>$1.66</td><td class="up">+25.9%</td><td>$1.20</td><td class="up">+74.2%</td></tr>
+      <tr><td>Free cash flow</td><td>554</td><td>1,558</td><td class="dn">−64.4%</td><td>1,530</td><td class="dn">−63.8%</td></tr>
+    </tbody></table></div>
+  <p class="note">From the results release;<sup><a href="#s1">1</a></sup> changes are calculated.</p>
+  <div class="grid g3 mt">
+    <div class="card bull"><h3>What beat</h3><p>Revenue exceeded the top of AMD's guidance. Server sales more than doubled, against an outlook of more than 80% growth.<sup><a href="#s2">2</a></sup></p></div>
+    <div class="card bear"><h3>What disappointed</h3><p>Free cash flow fell to 4% of revenue as inventory rose about $3B in one quarter. Gaming fell 40%, and PC demand softened late in the period.</p></div>
+    <div class="card"><h3>What guidance says</h3><p>Q4 revenue of about $17B, up 66%,<sup><a href="#s1">1</a></sup> against roughly $16.2B expected.<sup><a href="#s25">25</a></sup> Gross margin slips to about 55%. The guide implies adjusted EPS near $2.92. <span class="est">EST</span></p></div>
+  </div>
+  <div class="call"><h3>Growth is using up cash</h3><p>Inventory rose from $7.9B to $11.5B in nine months, and receivables from $6.3B to $9.2B.<sup><a href="#s1">1</a></sup> This fits a company preparing for a steep ramp. It also means that a delay would leave AMD holding expensive stock. Earnings and cash should converge in 2027 if the plan works.</p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">AMD has more cash than debt. As with its AI peers, the larger promises sit outside the debt line.</p>
+  <div class="grid g4">
+    <div class="card"><p class="k">Cash and short-term investments</p><div class="big">$15.8B</div><p>September 26, 2026</p></div>
+    <div class="card"><p class="k">Total debt</p><div class="big">$7.1B</div><p>Up from $3.2B in June</p></div>
+    <div class="card"><p class="k">Net cash</p><div class="big">$8.7B</div><p>$6.6B if leases count as debt</p></div>
+    <div class="card"><p class="k">Interest coverage</p><div class="big">46×</div><p>Q3 operating income over interest</p></div>
+  </div>
+  <p class="note">From the results release and StockAnalysis;<sup><a href="#s1">1</a>,<a href="#s6">6</a></sup> net cash and coverage are calculated. AMD sold $4.75B of notes in August and has an undrawn $5B credit line.<sup><a href="#s3">3</a></sup></p>
+  <h3>Commitments beyond the debt line</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Commitments table"><table class="txt">
+    <thead><tr><th>Item</th><th>Size</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Purchase commitments</td><td>$48.8B, including $22.2B due in 2027. Up from $30.3B in June</td><td>Secures wafers and memory, but AMD owes the money even if customers cut orders. It is about three times cash.</td></tr>
+      <tr><td>Data center leases not yet started</td><td>$13.3B over 10 to 15 years</td><td>AMD expects to pass these to partners. Until then, the obligation is AMD's.</td></tr>
+      <tr><td>Guarantees for partners</td><td>Up to $8.5B, mostly data center leases</td><td>AMD would pay if a partner defaults. None had by September.</td></tr>
+      <tr><td>Cloud capacity purchases</td><td>$6.2B</td><td>AMD is renting computing power, some of which may come from its own customers.</td></tr>
+      <tr><td>Equity investments</td><td>Up to $5.1B</td><td>AMD is funding companies that may buy its chips.</td></tr>
+    </tbody></table></div>
+  <p class="note">From the Q3 10-Q notes,<sup><a href="#s3">3</a></sup> read through an automated summary of the filing rather than line by line. The June purchase figure is from that quarter's 10-Q.<sup><a href="#s28">28</a></sup> The comments on circular demand are the author's.</p>
+  <div class="call"><h3>The warrants are the largest hidden cost</h3>
+    <p>OpenAI and Meta can together earn 320M AMD shares at a cent each. That equals 19% of today's share count, worth about $154B at the current price <span class="est">EST</span>. If every share vested, existing holders would own about 84% of the company instead of 100%.</p>
+    <p>Vesting requires chip purchases of up to 6 gigawatts per customer and rising share-price targets, with the last at $600. None had vested by September 26.<sup><a href="#s3">3</a>,<a href="#s12">12</a></sup> So heavy dilution should only arrive alongside heavy sales. It still caps how much of the upside reaches shareholders. <span class="conf">Confidence: High on terms, Low on timing</span></p></div>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Share repurchases, $B</h3><div class="bars" style="--c:var(--sky)"><div><b>2.0</b><i style="--h:49"></i>FY21</div><div><b>4.1</b><i style="--h:100"></i>FY22</div><div><b>1.4</b><i style="--h:34"></i>FY23</div><div><b>1.6</b><i style="--h:39"></i>FY24</div><div><b>1.9</b><i style="--h:47"></i>FY25</div><div><b>2.2</b><i style="--h:54"></i>12 mo</div></div></div>
+    <div class="card"><h3>Diluted shares, billions</h3><div class="bars" style="--c:var(--vio)"><div><b>1.23</b><i style="--h:74"></i>FY21</div><div><b>1.57</b><i style="--h:95"></i>FY22</div><div><b>1.63</b><i style="--h:98"></i>FY23</div><div><b>1.64</b><i style="--h:99"></i>FY24</div><div><b>1.64</b><i style="--h:99"></i>FY25</div><div><b>1.66</b><i style="--h:100"></i>Q3 26</div></div></div>
+  </div>
+  <p class="note">Repurchases from StockAnalysis, including shares withheld for employee tax.<sup><a href="#s6">6</a></sup> Share counts from filings.<sup><a href="#s1">1</a>,<a href="#s7">7</a>,<a href="#s8">8</a></sup></p>
+  <p class="sub"><b>Buybacks:</b> open-market purchases have nearly stopped, at $221M in the first nine months of 2026.<sup><a href="#s1">1</a></sup> Another $9.2B is authorised.<sup><a href="#s3">3</a></sup> The World Labs deal then added 15M shares.<sup><a href="#s21">21</a></sup> <b>Dividend:</b> none, so there is no payout ratio.</p>
+  <h3>Financial Strength Score: 8/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Net cash and easy access to credit support a high score. Fast-growing supply commitments and partner guarantees cost it two points. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">AMD costs more than most peers on every earnings measure. The premium shrinks quickly if the 2027 and 2028 forecasts come true.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>EV / EBITDA</th><th>Trailing P/E</th><th>Forward P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>AMD</td><td>$797B</td><td>41.9%</td><td>56.0%</td><td>17.4×</td><td>70.9×</td><td>104.3×</td><td>31.9×</td><td>0.9%</td></tr>
+      <tr><td>Nvidia</td><td>$3,410B</td><td>93.3%</td><td>74.9%</td><td>9.3×</td><td>13.9×</td><td>15.2×</td><td>9.8×</td><td>4.4%</td></tr>
+      <tr><td>Broadcom</td><td>$1,910B</td><td>66.7%</td><td>74.2%</td><td>18.2×</td><td>30.3×</td><td>42.8×</td><td>20.2×</td><td>2.4%</td></tr>
+      <tr><td>Intel</td><td>$303B</td><td>12.1%</td><td>40.2%</td><td>5.0×</td><td>15.6×</td><td>Loss</td><td>40.9×</td><td>1.2%</td></tr>
+      <tr><td>Arm</td><td>$198B</td><td>23.8%</td><td>97.4%</td><td>35.6×</td><td>172.6×</td><td>210.4×</td><td>71.8×</td><td>0.6%</td></tr>
+      <tr><td>Qualcomm</td><td>$176B</td><td>−2.6%</td><td>53.1%</td><td>4.3×</td><td>17.4×</td><td>13.0×</td><td>17.1×</td><td>4.9%</td></tr>
+      <tr><td>Marvell</td><td>$141B</td><td>35.1%</td><td>52.5%</td><td>13.5×</td><td>45.1×</td><td>100.6×</td><td>21.4×</td><td>1.3%</td></tr>
+      <tr class="med"><td>Peer median</td><td></td><td>29.5%</td><td>63.6%</td><td>11.4×</td><td>23.8×</td><td>42.8×</td><td>20.8×</td><td>1.8%</td></tr>
+      <tr><td>AMD vs median</td><td></td><td>+12 pts</td><td>−8 pts</td><td>+52%</td><td>+197%</td><td>+144%</td><td>+54%</td><td>−0.9 pts</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, December 24, 2026 closes;<sup><a href="#s4">4</a>,<a href="#s10">10</a></sup> medians are calculated. Its gross margin excludes some acquisition amortisation, so AMD's 56.0% compares with 53.7% under GAAP. Its forward P/E of 31.9× covers a nearer period than the 27.3× on 2027 earnings quoted above. The Intel trailing P/E is left out of the median.</p>
+  <p class="sub"><b>Nvidia is the hard comparison.</b> It is growing more than twice as fast, earns a much higher gross margin and trades at less than a third of AMD's forward multiple. AMD holders are betting that it is earlier in its growth, and that buyers will pay to have a second supplier.</p>
+  <h3>Against its own history</h3>
+  <div class="grid g2 an">
+    <div class="card"><h3>Forward P/E at year-end</h3><div class="bars" style="--c:var(--vio)"><div><b>46.6</b><i style="--h:100"></i>FY21</div><div><b>20.3</b><i style="--h:44"></i>FY22</div><div><b>44.4</b><i style="--h:95"></i>FY23</div><div><b>27.7</b><i style="--h:59"></i>FY24</div><div><b>38.7</b><i style="--h:83"></i>FY25</div><div><b>31.9</b><i style="--h:68;--c:var(--or)"></i>Now</div></div></div>
+    <div class="card"><h3>EV / revenue at year-end</h3><div class="bars" style="--c:var(--vio)"><div><b>10.6</b><i style="--h:61"></i>FY21</div><div><b>4.3</b><i style="--h:25"></i>FY22</div><div><b>10.4</b><i style="--h:60"></i>FY23</div><div><b>7.8</b><i style="--h:45"></i>FY24</div><div><b>10.0</b><i style="--h:58"></i>FY25</div><div><b>17.4</b><i style="--h:100;--c:var(--or)"></i>Now</div></div></div>
+  </div>
+  <p class="note">From StockAnalysis.<sup><a href="#s6">6</a></sup> On expected earnings AMD sits slightly below its five-year-end average of 35.6×. On actual sales it has not been this expensive at any of those dates. The gap is the growth still to be delivered.</p>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$481.10</span></u></div>
+    <div class="row"><div>52-week range<small>$188–$659</small></div><div class="lane"><i style="--l:6.4;--w:78.4"></i></div></div>
+    <div class="row"><div>This report: 2027 earnings<small>$330–$624, midpoint $494</small></div><div class="lane"><i class="me" style="--l:30;--w:49"></i></div></div>
+    <div class="row"><div>This report: 2028 check<small>$273–$650, midpoint $472</small></div><div class="lane"><i class="me" style="--l:20.5;--w:62.8"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$500–$1,250 (off scale), average $643</small></div><div class="lane"><i style="--l:58.3;--w:41.7"></i></div></div>
+    <div class="ax"><span>$150</span><span>$300</span><span>$450</span><span>$600</span><span>$750</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>2027 adjusted EPS (middle is consensus)</td><td>$15.00</td><td>$17.65</td><td>$19.50</td></tr>
+      <tr><td>P/E applied</td><td>22×</td><td>28×</td><td>32×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$330</td><td>$494</td><td>$624</td></tr>
+      <tr><td>2028 adjusted EPS (consensus is $25.48)</td><td>$17.00</td><td>$23.00</td><td>$28.00</td></tr>
+      <tr><td>P/E applied, then discounted one year at 12%</td><td>18×</td><td>23×</td><td>26×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$273</td><td>$472</td><td>$650</td></tr>
+    </tbody></table></div>
+  <p class="note">Consensus is from StockAnalysis and TIKR.<sup><a href="#s5">5</a>,<a href="#s18">18</a></sup> Other EPS figures, the multiples and the discount rate are the author's assumptions. The 2028 middle case is 10% below consensus to allow for warrant dilution and execution risk. <span class="conf">Confidence: Low to Medium</span></p>
+  <h3>Outside estimates are higher</h3>
+  <p class="sub">The average of 54 analyst targets is $643, and 47 of them rate the shares a buy or strong buy. Even the lowest target, $500, is above the price.<sup><a href="#s5">5</a></sup> Morningstar is more cautious, with a $570 fair value, a narrow moat and a very high uncertainty rating.<sup><a href="#s19">19</a></sup> Such broad agreement leaves little room for a positive surprise.</p>
+  <div class="call"><h3>What has to be true at $481?</h3><p>To earn 12% over the next year, the shares must reach about $539. At 22 times earnings, that takes 2028 EPS of about $24.50, three times the $8.09 expected for 2026 and close to full consensus <span class="est">EST</span>. If the multiple fell to 18, EPS would need to be about $30, well above consensus.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">Lisa Su has led one of the industry's great turnarounds. She also chairs the board, and her pay and share sales have both been large.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Chief executive</td><td>Lisa Su, CEO since October 2014 and also chair since 2022.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Chief financial officer</td><td>Jean Hu, who is also treasurer.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td>Board</td><td>Eight nominees in 2026, seven of them independent, with Nora Denzel as lead independent director. Directors need a majority of votes.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Voting structure</td><td>One vote per share.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>2025 CEO pay</td><td>$55.2M, of which $50.6M was stock and options.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Say on pay</td><td>About 85% support in 2025.<sup><a href="#s11">11</a></sup> Holders approved pay again in 2026, but the exact vote was not found.</td></tr>
+      <tr><td>Insider ownership</td><td>All 16 directors and officers held 8.1M shares in March, under 1%. Su held 4.3M.<sup><a href="#s11">11</a></sup> No shares were pledged.</td></tr>
+      <tr><td>Insider sales</td><td>Su reportedly sold about $264M of stock in 2026, including 40,000 shares on December 15 under a pre-arranged plan.<sup><a href="#s22">22</a></sup></td></tr>
+      <tr><td>Related-party transactions</td><td>Not reviewed. That section of the proxy could not be opened.</td></tr>
+    </tbody></table></div>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">Xilinx, bought with stock in 2022, broadened the business but has yet to earn a strong return: goodwill and acquired intangibles still make up 43% of assets, and return on invested capital is 13%. Buying ZT Systems for its rack engineers and then selling its factories looks shrewd now that Helios is shipping. World Labs is harder to judge. AMD paid about $8.2B for a research team, and no revenue figure was found.</p>
+  <h3>Governance Score: 6/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Voting rights and board independence are sound. The combined chair and CEO role, heavy reliance on one leader, and promising customers up to 19% of the company hold the score back. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Valuation</span><span>9/10</span></div><p>At 104 times trailing earnings, a cut to 2027 forecasts would hit both profit and the multiple.</p><div class="track"><i style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Customer concentration</span><span>8/10</span></div><p>The AI plan rests on a few labs and cloud companies. AMD's exact exposure to each could not be confirmed.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Execution and supply</span><span>8/10</span></div><p>Revenue must roughly double while AMD ramps a new GPU, a new CPU and its first rack-scale system together.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competition</span><span>8/10</span></div><p>Nvidia leads in AI chips and software. Google, Amazon and Broadcom's customers are building their own, and OpenAI is among them.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>AI spending cycle and macro</span><span>8/10</span></div><p>Many buyers rely on outside funding. The shares fell more than once in December on worries about AI financing.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Warrant dilution (company-specific)</span><span>7/10</span></div><p>Up to 320M shares could be issued for almost nothing, just as the investment case succeeds.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Gross margin and costs</span><span>6/10</span></div><p>Margin is guided down a point as AI racks grow. Rising memory prices add pressure if AMD cannot pass them on.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Export controls and Taiwan</span><span>6/10</span></div><p>Direct AI sales to China are small, but a coming rule on cloud access could reach further.<sup><a href="#s15">15</a></sup> China has threatened to retaliate,<sup><a href="#s14">14</a></sup> and AMD's advanced chips depend on TSMC.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Key person</span><span>6/10</span></div><p>Su is closely tied to strategy, customer trust and the share price.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>5/10</span></div><p>More efficient AI models or Arm-based server chips could shrink the market AMD is targeting.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>PC and console downturn</span><span>5/10</span></div><p>A third of sales face a weak market. Client and Gaming is guided down more than 20% in Q4.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Debt and off-balance-sheet promises</span><span>4/10</span></div><p>Reported debt is easily covered. The $48.8B of purchase commitments would matter more in a downturn.</p><div class="track"><i class="a" style="--w:40"></i></div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>January 1, 2027 (reported)<sup><a href="#s17">17</a></sup></td><td>Export-control bill becomes law</td><td>Watch the cloud-access rule due within 60 days, and any response from China.</td></tr>
+      <tr><td>January 5, 2027<sup><a href="#s24">24</a></sup></td><td>AMD keynote at CES</td><td>New PC products, more useful for sentiment than for 2027 earnings.</td></tr>
+      <tr><td>February 2, 2027<sup><a href="#s4">4</a></sup></td><td>Q4 results and Q1 guidance</td><td>The first full quarter of Helios shipments. Tests the $17B revenue and 55% margin guidance.</td></tr>
+      <tr><td>First half of 2027</td><td>First gigawatt for Anthropic begins<sup><a href="#s13">13</a></sup></td><td>Shows whether customers can power and deploy racks on time.</td></tr>
+      <tr><td>2027, no date set</td><td>First warrant shares vest</td><td>Each vests after about 1 gigawatt of deliveries. It would confirm demand and start the dilution.</td></tr>
+      <tr><td>Around May 2027 <span class="est">EST</span></td><td>Annual meeting</td><td>Vote on pay. The 2026 meeting was in May.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>Data Center revenue passes $12.8B in Q4 and keeps rising in Q1</li><li>Adjusted gross margin holds at 55% or higher</li><li>Free cash flow recovers above 15% of revenue</li><li>Management raises the 80% growth outlook for 2027</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>Helios deliveries slip by a quarter or more</li><li>Adjusted gross margin falls below 52%</li><li>Inventory keeps growing faster than sales after Q1</li><li>OpenAI or Meta scales back its deployment plans</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values about 12 months out, based on 2028 earnings. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 30% probability</h3><div class="big">$210</div><p class="dn">−56% from $481.10</p><ul class="pts"><li>EPS of $14 at 15 times earnings</li><li>AI labs slow spending or Helios slips</li><li>AMD writes down inventory and margins fall</li></ul></div>
+    <div class="card"><h3>Base: 45% probability</h3><div class="big">$529</div><p class="up">+10% from $481.10</p><ul class="pts"><li>EPS of $23 at 23 times earnings</li><li>2027 outlook met, slower growth in 2028</li><li>Gross margin stays near 55%</li></ul></div>
+    <div class="card bull"><h3>Bull: 25% probability</h3><div class="big">$728</div><p class="up">+51% from $481.10</p><ul class="pts"><li>EPS of $28 at 26 times earnings, after some warrant dilution</li><li>MI500 wins multi-gigawatt orders</li><li>Server share gains continue</li></ul></div>
+  </div>
+  <p class="sub">The probability-weighted value is about $483, almost exactly today's price. On these assumptions, the shares offer no clear reward for a very wide range of outcomes.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>Data Center revenue grew 97% in Q3 and is guided up another 50% in Q4.</b> The ramp is appearing in results, not just announcements.</li>
+      <li><b>Management expects 2027 revenue growth above 80%.</b> That is more than twice the pace AMD promised a year ago.</li>
+      <li><b>Server unit share reached 35.5%, from 27.8% a year earlier.</b> This business would be growing quickly even without AI accelerators.</li>
+      <li><b>Data Center operating margin rose from 25% to 34%.</b> Added sales are turning into profit faster than costs are rising.</li>
+      <li><b>Five leading AI buyers already run Helios racks.</b> Large customers want an alternative to Nvidia and are using it.</li>
+      <li><b>AMD has $8.7B of net cash.</b> It can fund the ramp without stretching its balance sheet.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>The shares trade at 17.4 times sales, against 4 to 11 at the last five year-ends.</b> Much of the growth has been paid for in advance.</li>
+      <li><b>Nvidia trades at 9.8 times forward earnings and AMD at 31.9.</b> The market leader is far cheaper, so AMD's premium could close.</li>
+      <li><b>OpenAI and Meta can earn 320M shares.</b> Customers who are paid in stock are weaker proof of demand than those who pay full price.</li>
+      <li><b>Free cash flow was $554M in Q3, 4% of revenue.</b> Record profit is not yet arriving as cash.</li>
+      <li><b>Purchase commitments rose from $30.3B to $48.8B in a quarter.</b> AMD carries the cost if orders fall short.</li>
+      <li><b>Formal long-term backlog is just $246M.</b> The gigawatt plans can shrink with little warning.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>10/10</span></div><div class="track"><i class="g" style="--w:100"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+  </div>
+  <div class="score"><strong>66<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. Growth and management lift it. Valuation, capital returns and risk pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Neutral</div>
+    <p class="line">AMD is executing superbly, and at $481 investors are already paying for most of the next two years.</p>
+    <p>Server CPUs are winning share, Helios is shipping, and the 2027 outlook is among the strongest of any large company. Yet the midpoints of this report's fair-value ranges, $494 and $472, sit on either side of the current price, and the probability-weighted value is $483. The outcomes are also lopsided: the bear case loses slightly more than the bull case gains. A price near $370, or two quarters of proof that Helios can grow with gross margin at 55% and cash flow recovering, would strengthen the case for a Buy. Most analysts are more positive than this. <span class="conf">Confidence: Medium to Low</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>Analysts have repeatedly raised their forecasts. If 2028 EPS passes $28, the shares trade at about 17 times those earnings, with server and AI demand still growing.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>The plan depends on a few AI labs taking huge volumes of a new product. If they pause, AMD faces falling orders, unsold inventory and a shrinking multiple together.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm">AMD Q3 2026 results, Form 8-K Exhibit 99.1, November 3, 2026</a></li>
+    <li id="s2"><a href="https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf">AMD Q3 2026 prepared remarks, November 3, 2026</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000191/amd-20260926.htm">AMD Form 10-Q for the quarter ended September 26, 2026</a> (main statements read directly; notes read through an automated summary)</li>
+    <li id="s4"><a href="https://stockanalysis.com/stocks/amd/statistics/">StockAnalysis: AMD statistics</a> and <a href="https://stockanalysis.com/stocks/amd/">overview</a>, December 24–27, 2026</li>
+    <li id="s5"><a href="https://stockanalysis.com/stocks/amd/forecast/">StockAnalysis: AMD forecast, updated December 22, 2026</a></li>
+    <li id="s6">StockAnalysis: AMD <a href="https://stockanalysis.com/stocks/amd/financials/">financials</a>, <a href="https://stockanalysis.com/stocks/amd/financials/ratios/">ratios</a>, <a href="https://stockanalysis.com/stocks/amd/financials/cash-flow-statement/">cash flow</a> and <a href="https://stockanalysis.com/stocks/amd/financials/balance-sheet/">balance sheet</a></li>
+    <li id="s7"><a href="https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results">AMD Q4 and full-year 2025 results, February 3, 2026</a></li>
+    <li id="s8"><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248824000012/amd-20231230.htm">AMD Form 10-K for fiscal 2023</a></li>
+    <li id="s9"><a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/amd-amd-q3-2026-earnings-call-transcript/">AMD Q3 2026 earnings call transcript, Motley Fool</a> (background; Q&amp;A only partly read)</li>
+    <li id="s10">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/nvda/statistics/">Nvidia</a>, <a href="https://stockanalysis.com/stocks/avgo/statistics/">Broadcom</a>, <a href="https://stockanalysis.com/stocks/intc/statistics/">Intel</a>, <a href="https://stockanalysis.com/stocks/arm/statistics/">Arm</a>, <a href="https://stockanalysis.com/stocks/qcom/statistics/">Qualcomm</a>, <a href="https://stockanalysis.com/stocks/mrvl/statistics/">Marvell</a></li>
+    <li id="s11"><a href="https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm">AMD 2026 proxy statement</a> (partly read; board independence and CEO tenure from an automated summary)</li>
+    <li id="s12"><a href="https://www.investing.com/news/stock-market-news/amd-registers-up-to-337-million-shares-for-resale-tied-to-openai-meta-warrants-5046636">Investing.com: AMD resale registration and warrant terms, November 23, 2026</a></li>
+    <li id="s13"><a href="https://www.crnasia.com/news/2026/components-and-peripherals/amd-bought-into-anthropic-instead-of-giving-shares-away">CRN Asia: AMD and Anthropic agreement, July 2026</a></li>
+    <li id="s14"><a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html">CNBC: export-control bill to become law without signature, December 27, 2026</a></li>
+    <li id="s15"><a href="https://trendandticker.com/news/markets/semiconductors/2026-12-22/amd-amd-china-22-percent-sales-export-bill-falls">Trend &amp; Ticker: AMD's China sales and the export bill, December 22, 2026</a></li>
+    <li id="s16"><a href="https://finance.yahoo.com/markets/stocks/articles/amd-sinks-8-chip-export-174914620.html">Yahoo Finance: AMD and the export bill, December 2026</a></li>
+    <li id="s17"><a href="https://financefeeds.com/amd-stock-481-sunday-lowest-analyst-target-above-price-bull-513-bear-463">FinanceFeeds: AMD price action and analyst targets, December 27, 2026</a></li>
+    <li id="s18"><a href="https://finance.yahoo.com/technology/ai/articles/another-100x-ai-compute-over-091025111.html">TIKR via Yahoo Finance: 2028 consensus, December 27, 2026</a></li>
+    <li id="s19"><a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/amd-wins-fresh-price-target-upgrades-but-morningstar-flags-a-narrower-growth-base/70457297">Ad-hoc-news on Morningstar's fair value</a> (search summary; Morningstar's page not opened)</li>
+    <li id="s20"><a href="https://hardware.co/graphics/amd-vs-intel-cpu-market-share">Hardware.co, citing Mercury Research for Q3 2026</a> (search summary). Jon Peddie Research counts differently and puts AMD's share at 34.1%.</li>
+    <li id="s21"><a href="https://www.techi.com/amd-taalas-world-labs-acquisitions-shares-issued/">TECHi: Taalas and World Labs deals close, November 17, 2026</a></li>
+    <li id="s22"><a href="https://www.billionaires.africa/2026/12/24/american-billionaire-lisa-su-has-sold-264-million-of-amd-stock-this-year/">Billionaires.Africa</a> and <a href="https://kalkine.com/news/announcements/lisa-su-sells-40000-amd-shares-on-december-15-2026">Kalkine</a> on Lisa Su's share sales (search summaries)</li>
+    <li id="s23"><a href="https://ir.amd.com/news-events/press-releases/detail/1266/amd-unveils-strategy-to-lead-the-1-trillion-compute-market-and-accelerate-next-phase-of-growth">AMD Financial Analyst Day targets, November 11, 2025</a> (background; search summary)</li>
+    <li id="s24"><a href="https://fpsgen.com/news/ces-2027-schedule-nvidia-amd-intel-keynote-times">FPSGen: CES 2027 keynote schedule</a> (search summary)</li>
+    <li id="s25"><a href="https://247wallst.com/investing/2026/12/23/amd-could-win-big-even-if-it-never-becomes-the-next-nvidia/">24/7 Wall St., December 23, 2026</a></li>
+    <li id="s26"><a href="https://smart-goblin.com/AMD/10-Q/2026-09-26-0000002488-26-000191">Smart Goblin summary of the Q3 10-Q</a> (cross-check of commitments and warrants)</li>
+    <li id="s27"><a href="https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm">AMD Form 10-K for fiscal 2025</a> (partly read)</li>
+    <li id="s28"><a href="https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000123/amd-20260627.htm">AMD Form 10-Q for the quarter ended June 27, 2026</a> (search summary)</li>
+  </ol>
+  <p><b>Limits of this report.</b> Customer concentration, related-party transactions and the full earnings-call Q&amp;A could not be read. Commitments, guarantees and warrant balances come from an automated summary of the 10-Q and were cross-checked only against another secondary summary. AMD does not disclose AI accelerator revenue or margin.</p>
+  <p><b>Author's conflict.</b> This report was written by Claude, made by Anthropic, which is an AMD customer and is due to receive AMD investment. It uses only public sources.</p>
+  <p>Report type: stock. Generated: 2026-12-28 (UTC). Prompt version: 153cc90. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.an');
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
