@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=crowdstrike; name=CrowdStrike; generated=2026-12-31; prompt=3dd524a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrowdStrike Stock Analysis · CRWD</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap');
+:root{
+  --bg:#151417;--bg2:#1b1a1e;--panel:#242327;--panel2:#2e2d32;--line:#413f46;
+  --ink:#f6f4f3;--ink2:#d0ccca;--mute:#a29d9f;
+  --red:#d01734;--green:#7fd6a4;--amber:#f0b660;--steel:#8b93a8;
+  --f:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}p{max-width:74ch}b,strong{font-weight:700;color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(21,20,23,.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:13px;padding-bottom:13px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{background:var(--red);padding:50px 0 46px;color:#fff}
+.hero b{color:#fff}
+.tick{font-size:15px;font-weight:500}
+h1{font-size:clamp(50px,11.6vw,134px);font-weight:850;line-height:.94;letter-spacing:-.055em;margin:12px 0 22px -4px}
+.log{font-size:clamp(18px,2.2vw,22px);line-height:1.42;max-width:42em}
+.asof{font-size:14.5px;margin-top:14px}
+.hero sup a{color:#fff}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;border-top:1px solid rgba(255,255,255,.45)}
+.strip div{padding:16px 16px 16px 0;border-bottom:1px solid rgba(255,255,255,.45)}
+.strip dt{font-size:14px}
+.strip dd{font-size:27px;font-weight:780;line-height:1.15;letter-spacing:-.035em;margin-top:3px}
+.strip small{display:block;font-size:13.5px;line-height:1.45;margin-top:4px}
+.k{font-size:14px;color:var(--mute)}
+.adv{margin-top:16px;font-size:14px;color:var(--mute);max-width:90ch}
+.about{padding:20px 0 34px;border-bottom:1px solid var(--line)}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(30px,4.4vw,45px);font-weight:800;line-height:1.06;letter-spacing:-.04em;margin-bottom:14px}
+h3{font-size:18.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17.5px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:88ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}.mt{margin-top:22px}
+.card{background:var(--panel);border-radius:6px;padding:21px}
+.card h3{margin:0 0 6px}.card p,.card li{font-size:15px;color:var(--ink2)}
+.card p.note{font-size:13.5px;color:var(--mute)}.card p.k{font-size:14px;color:var(--mute)}
+.big{font-size:33px;font-weight:780;line-height:1.1;letter-spacing:-.04em;margin:7px 0 5px}
+.est,.op,.conf{font:700 11px/1 var(--f);letter-spacing:.02em;padding:3px 5px;border-radius:3px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#473619;color:var(--amber)}.op{background:#353a4c;color:#ccd4ea}.conf{border:1px solid #77727a;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:6px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px}.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+.tw{overflow-x:auto;border-radius:6px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#571a27;color:var(--ink);font-weight:700}tr.med td{background:var(--panel2);font-weight:700}
+table.txt td{white-space:normal;text-align:left;min-width:135px;vertical-align:top}table.txt th{text-align:left}
+.up{color:var(--green)}.dn{color:var(--amber)}
+.bars{display:flex;align-items:flex-end;gap:9px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:12.5px;color:var(--mute);min-width:0}
+.bars b{display:block;font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.5px);background:var(--c,#e8455d);border-radius:3px 3px 0 0;margin-bottom:8px;transform-origin:bottom}
+.bars i.e{background:none;border:2px dashed #e8455d;border-bottom:0}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 13px var(--f);fill:var(--ink)}svg text.l{font-weight:400;fill:var(--mute)}
+.card svg{margin-top:16px}
+.scroll{overflow-x:auto}.scroll svg{min-width:680px}
+/* signature: valuation drawn as a detection process tree */
+.tree{margin-top:26px;background:var(--panel);border-radius:6px;padding:26px}
+.tree h3{margin:0 0 4px;font-size:22px}
+.nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin:24px 0 26px}
+.node{position:relative;background:var(--panel2);border-radius:6px;padding:16px;border:2px solid #5b5861}
+.node+.node:before{content:"";position:absolute;right:calc(100% + 2px);top:50%;width:34px;border-top:2px solid #77727a}
+.node span{display:block;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.node b{display:block;font-size:27px;font-weight:780;letter-spacing:-.035em;line-height:1.25;font-variant-numeric:tabular-nums}
+.node.end.bad{background:var(--red);border-color:var(--red)}.node.end.bad span{color:#fff}
+.node.end.ok{background:#1d5a3b;border-color:#1d5a3b}.node.end.ok span{color:#fff}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ctl label{font-size:14.5px;color:var(--ink2);display:block}.ctl output{float:right;font-weight:750;color:var(--ink)}
+.ctl input{width:100%;height:28px;accent-color:#e8455d;cursor:grab;margin-top:4px}
+.pre{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pre button{font:650 14px var(--f);color:var(--ink);background:none;border:1px solid #77727a;border-radius:5px;padding:9px 14px;cursor:pointer}
+.pre button:hover{background:var(--panel2)}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.meter .r span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter p{font-size:14.5px;color:var(--mute);margin:2px 0 9px}
+.track{height:8px;background:#3b3940;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:#e8455d;border-radius:4px;transform-origin:left}
+.track i.a{background:var(--amber)}.track i.g{background:#5cc48a}
+.ff{margin-top:46px;position:relative}
+.ff .row{display:grid;grid-template-columns:250px 1fr;align-items:center;min-height:54px;font-size:14.5px}
+.ff .row small{display:block;color:var(--mute);font-size:13px}
+.ff .lane{position:relative;height:18px;background:#2c2b30;border-radius:4px;overflow:hidden}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:var(--steel);border-radius:4px}
+.ff .lane i.me{background:#e8455d}
+.ff .px{position:absolute;top:-10px;bottom:22px;left:250px;right:0;pointer-events:none;z-index:2}
+.ff .px u{position:absolute;left:74%;top:0;bottom:0;border-left:2px solid var(--ink);text-decoration:none}
+.ff .px span{position:absolute;top:-23px;left:-28px;font-size:14px;font-weight:700;white-space:nowrap}
+.ff .ax{margin-left:250px;display:flex;justify-content:space-between;font-size:13px;line-height:22px;color:var(--mute)}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:var(--green)}.bear h3{color:var(--amber)}
+.verdict{background:var(--red);border-radius:8px;padding:44px 40px;margin-top:8px;color:#fff}
+.verdict b,.verdict h3{color:#fff}
+.verdict .op{background:#fff;color:#7d0c1f}.verdict .conf{border-color:#fff;color:#fff}
+.verdict .rate{font-size:clamp(84px,18vw,190px);font-weight:850;line-height:.9;letter-spacing:-.06em;margin:16px 0 22px}
+.verdict .line{font-size:22px;line-height:1.38;font-weight:700;letter-spacing:-.01em;max-width:34em;margin-bottom:18px}
+.verdict h3{margin:0 0 6px}
+.verdict .g2{margin-top:28px}.verdict .g2>div{background:#4a0914;color:#f3dfe2;padding:20px;border-radius:6px}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font-size:88px;font-weight:850;line-height:1;letter-spacing:-.055em}.score small{font-size:28px;color:var(--mute);letter-spacing:0;font-weight:500}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}.cols .track{margin-top:8px}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}footer p{margin-top:14px}
+footer .end{font-size:16px;color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.hero :focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  .bars i,.track i{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+  .draw{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease-out}
+  .js .an:not(.in) .draw{stroke-dashoffset:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.g3,.g4,.strip{grid-template-columns:1fr 1fr}.cols{columns:1}
+  .nodes{grid-template-columns:1fr;gap:22px}.node+.node:before{right:auto;left:28px;top:-24px;width:0;height:22px;border-top:0;border-left:2px solid #77727a}
+  .ctl{grid-template-columns:1fr;gap:14px}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:30px 20px}.tree{padding:20px 16px}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}.ff .lane{margin-top:6px}
+  .bars{gap:6px}.bars b{font-size:12.5px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip dd{font-size:22px}}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#zscaler">Zscaler deal</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tick">CrowdStrike Holdings, Inc. Nasdaq: CRWD. Cybersecurity software</div>
+  <h1>CrowdStrike</h1>
+  <p class="log">CrowdStrike's software watches company computers, cloud systems and logins for signs of a break-in. Orders are speeding up, and it has agreed to buy Zscaler for $43.9 billion in stock. The shares have risen 132% in 2026 and now cost 48 times sales.<sup><a href="#s4">4</a>,<a href="#s10">10</a></sup></p>
+  <p class="asof">Price as of the December 30, 2026 close. Report generated 2026-12-31 (UTC). The live price will have moved: the shares were quoted at $275.50 before the market opened on December 31.<sup><a href="#s4">4</a></sup></p>
+  <dl class="strip">
+    <div><dt>Share price</dt><dd>$272.10</dd><small>Up 129% over 52 weeks<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Market cap</dt><dd>$280.4B</dd><small>1.03 billion shares<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Enterprise value</dt><dd>$275.9B</dd><small>48.0× trailing revenue<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>52-week range</dt><dd>$86–$287</dd><small>Adjusted for the 4-for-1 split in July<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Annual recurring revenue</dt><dd>$6.26B</dd><small>+27% year over year<sup><a href="#s1">1</a></sup></small></div>
+    <div><dt>Free cash flow, 12 months</dt><dd>$1.70B</dd><small>29.5% of revenue, before stock pay</small></div>
+    <div><dt>GAAP net income, 12 months</dt><dd>$97M</dd><small>$0.09 a share<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Dividend yield</dt><dd>None</dd><small>CrowdStrike pays no dividend</small></div>
+  </dl>
+</div></header>
+<div class="about"><div class="wrap">
+  <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate and <span class="op">OPINION</span> marks a judgment. Fiscal years end on January 31, so FY2027 ends in January 2027. "Last 12 months" runs to October 31, 2026. Annual recurring revenue (ARR) is the yearly value of active subscriptions. All per-share figures are split-adjusted.</p>
+  <p class="adv"><b>Conflict to note:</b> this report was written by Claude, an AI model made by Anthropic. CrowdStrike is a founding member of Anthropic's Project Glasswing security program,<sup><a href="#s15">15</a></sup> and news of foiled break-in attempts at Anthropic was part of the late-December rally in security stocks.<sup><a href="#s14">14</a></sup></p>
+</div></div>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">CrowdStrike sells subscriptions to Falcon, a platform that runs a small program on each device and spots attacks from the cloud. Customers start with a few modules and add more. Subscriptions bring in 95% of revenue.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>AI is multiplying attacks, and companies want fewer security vendors. New orders grew 58% last quarter, and Zscaler would add network security to the platform.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>The price already assumes years of growth well above what analysts expect. The company also faces its largest merger with no room for disappointment.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <div class="card an"><div class="scroll" tabindex="0" role="region" aria-label="Share price chart">
+    <svg viewBox="0 0 900 290" role="img" aria-label="Daily closing share price from November 2 to December 30, 2026. It fell to 209 dollars on November 23, jumped to 272 on December 3, fell to 227 on December 14 and closed at 272.10 on December 30." style="margin-top:0">
+      <g stroke="#413f46"><line x1="50" x2="880" y1="240" y2="240"/><line x1="50" x2="880" y1="177.5" y2="177.5"/><line x1="50" x2="880" y1="115" y2="115"/><line x1="50" x2="880" y1="52.5" y2="52.5"/></g>
+      <g text-anchor="end"><text class="l" x="42" y="244">$200</text><text class="l" x="42" y="182">$225</text><text class="l" x="42" y="119">$250</text><text class="l" x="42" y="57">$275</text></g>
+      <polyline class="draw" pathLength="1" fill="none" stroke="#e8455d" stroke-width="3" stroke-linejoin="round" points="50,135.5 70.5,128.3 91,137.5 111.5,197 132,197.8 152.5,168.6 173,175.6 193.5,167.4 214,165.3 234.5,173.5 255,182 275.5,191.1 296,147.4 316.5,131.4 337,166.4 357.5,217.6 378,212.9 398.5,216.8 419,197 439.5,151.9 460,157.6 480.5,141.9 501,61 521.5,71.7 542,126.3 562.5,96.9 583,124.1 603.5,153.6 624,161.5 644.5,171.7 665,160.6 685.5,152.2 706,137.3 726.5,102.2 747,99.7 767.5,106.4 788,97.3 808.5,90.9 829,91.8 849.5,82.2 870,59.8"/>
+      <g fill="#f6f4f3"><circle cx="357.5" cy="217.6" r="5"/><circle cx="501" cy="61" r="5"/><circle cx="870" cy="59.8" r="5"/></g>
+      <text x="345" y="234" text-anchor="end">Nov 23: results and Zscaler, −8.9%</text>
+      <text x="490" y="42" text-anchor="end">Dec 3: encryption warning, +13.5%</text>
+      <text x="872" y="42" text-anchor="end">Dec 30: $272.10</text>
+      <text class="l" x="50" y="266">Nov 2</text><text class="l" x="460" y="266" text-anchor="middle">Dec 1</text><text class="l" x="870" y="266" text-anchor="end">Dec 30</text>
+    </svg></div><p class="note">Daily closes from StockAnalysis.<sup><a href="#s4">4</a></sup> The axis starts at $200.</p></div>
+  <ul class="pts sub">
+    <li><b>November 23: a record quarter and a huge deal.</b> Revenue of $1.58B beat the $1.53B estimate.<sup><a href="#s9">9</a></sup> The Zscaler deal was announced the same morning, and the shares fell 8.9%.</li>
+    <li><b>December 3: a sector rally.</b> US agencies urged a faster move to encryption that can withstand quantum computers. The shares gained 13.5%, though no new CrowdStrike contract was involved.<sup><a href="#s13">13</a></sup></li>
+    <li><b>December 28–30: attacks in the news.</b> Wyoming declared a cyber emergency, and Google disclosed that code from two Gemini models had been stolen. The shares rose 3.4% on December 30.<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <div class="call"><h3>Orders justify part of the rise, not all of it</h3>
+    <p>Growth has truly improved. But analysts' FY2028 revenue forecast had risen only about 3% in 2026 by early October, while the shares had more than doubled.<sup><a href="#s10">10</a></sup> Most of the gain is a higher price for each dollar of sales: 48 times now, against 22 times in January.</p></div>
+  <h3>Analysis Complexity Score: 7/10 <span class="op">OPINION</span></h3>
+  <p class="sub">The core business is easy to follow. A pending merger worth a sixth of the company, heavy stock pay and a large gap between GAAP and adjusted profit make the valuation harder.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Customers pay in advance for subscriptions. Many now sign up through Falcon Flex, which commits them to a total spend that they can use on any module.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Revenue by line and region"><table>
+    <thead><tr><th>Q3 FY2027</th><th>Revenue</th><th>% of total</th><th>Growth, year over year</th><th>GAAP gross margin</th></tr></thead>
+    <tbody>
+      <tr><td>Subscription</td><td>$1,502.9M</td><td>95%</td><td class="up">+29%</td><td>79%</td></tr>
+      <tr><td>Professional services</td><td>$80.5M</td><td>5%</td><td class="up">+23%</td><td>16%</td></tr>
+      <tr class="hl"><td>Total</td><td>$1,583.4M</td><td>100%</td><td>+28%</td><td>76%</td></tr>
+      <tr><td>United States</td><td>About $1,020M</td><td>65%</td><td>Not found</td><td>Not disclosed</td></tr>
+      <tr><td>Europe, Middle East and Africa</td><td>About $290M</td><td>18%</td><td>Not found</td><td>Not disclosed</td></tr>
+      <tr><td>Asia-Pacific</td><td>About $170M</td><td>11%</td><td>Not found</td><td>Not disclosed</td></tr>
+      <tr><td>Other regions</td><td>About $100M</td><td>6%</td><td>Not found</td><td>Not disclosed</td></tr>
+    </tbody></table></div>
+  <p class="note">Lines of business from the results release;<sup><a href="#s1">1</a></sup> regions from a third-party report of the call.<sup><a href="#s6">6</a></sup></p>
+  <div class="grid g4 mt">
+    <div class="card"><h3>Cloud security</h3><div class="big">$1B+</div><p>ARR, with growth accelerating<sup><a href="#s6">6</a></sup></p></div>
+    <div class="card"><h3>Security data (SIEM)</h3><div class="big">$695M+</div><p>ARR in July. Collects and searches security logs<sup><a href="#s7">7</a></sup></p></div>
+    <div class="card"><h3>Identity</h3><div class="big">$585M+</div><p>ARR in July, up 34%<sup><a href="#s7">7</a></sup></p></div>
+    <div class="card"><h3>AI agent security</h3><div class="big">$100M+</div><p>Falcon Guardian ARR, passed after quarter-end<sup><a href="#s1">1</a></sup></p></div>
+  </div>
+  <p class="note">The rest is mainly the original device-protection business. No ARR figure for it was found.</p>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>ARR at period end, $B</h3><div class="bars"><div><b>2.56</b><i style="--h:38"></i>FY23</div><div><b>3.44</b><i style="--h:51"></i>FY24</div><div><b>4.24</b><i style="--h:63"></i>FY25</div><div><b>5.25</b><i style="--h:78"></i>FY26</div><div><b>6.26</b><i style="--h:93"></i>Oct 26</div><div><b>6.71</b><i class="e" style="--h:100"></i>FY27 guide</div></div><p class="note">Company releases;<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup> FY25 is derived from FY26. <span class="est">EST</span></p></div>
+    <div class="card"><h3>New ARR added each quarter, $M</h3><div class="bars"><div><b>265</b><i style="--h:58"></i>Q3 26</div><div><b>331</b><i style="--h:73"></i>Q4 26</div><div><b>255</b><i style="--h:56"></i>Q1 27</div><div><b>333</b><i style="--h:73"></i>Q2 27</div><div><b>419</b><i style="--h:92"></i>Q3 27</div><div><b>454</b><i class="e" style="--h:100"></i>Q4 guide</div></div><p class="note">Company releases;<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s5">5</a></sup> Q3 26 and Q1 27 are calculated. The Q4 guide includes $8–10M from acquisitions.<sup><a href="#s8">8</a></sup> <span class="est">EST</span></p></div>
+  </div>
+  <h3>Unit economics</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Gross retention</td><td>97% in January<sup><a href="#s16">16</a></sup></td><td>Customers rarely leave. It improved in each of the last two quarters, but no new figure was given.<sup><a href="#s8">8</a></sup></td></tr>
+      <tr><td>Net retention</td><td>115% in January<sup><a href="#s16">16</a></sup></td><td>Existing customers spend 15% more after a year. Also improving.</td></tr>
+      <tr><td>Customers with 6, 7 and 8 or more modules</td><td>52%, 36% and 26%<sup><a href="#s1">1</a></sup></td><td>Up from 50%, 34% and 24% in January. Each added module raises switching costs.</td></tr>
+      <tr><td>ARR from Falcon Flex customers</td><td>$2.79B, up 100%<sup><a href="#s6">6</a></sup></td><td>About 45% of all ARR. Nearly 900 of more than 4,000 accounts have already bought more.</td></tr>
+      <tr><td>Sales and marketing per $1 of new ARR</td><td>$1.55 over nine months</td><td>Efficient for a company this size. Calculated; includes stock pay and any acquired ARR.</td></tr>
+      <tr><td>Revenue per employee</td><td>$475,000<sup><a href="#s4">4</a></sup></td><td>Headcount is 12,092, up 16% against revenue growth of 26%.</td></tr>
+      <tr><td>Contracted future revenue</td><td>$11.7B, about 46% due within 12 months<sup><a href="#s17">17</a></sup></td><td>Good visibility. This comes from a third-party summary of the 10-Q.</td></tr>
+      <tr><td>Customer count, acquisition payback</td><td>Information not publicly available</td><td>Neither was found in the filings read.</td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> Yes. Adjusted operating margin rose from 21% to 26% in a year, and adjusted subscription gross margin reached a record 82.2%.<sup><a href="#s6">6</a></sup> <span class="conf">Confidence: High</span></p>
+  <h3>Competition</h3>
+  <p class="sub">Gartner's May 2026 ranking of device protection placed CrowdStrike highest for execution and furthest for vision.<sup><a href="#s18">18</a></sup> Its broadest rival is Palo Alto Networks, whose comparable ARR reached $9.73B, up 66%.<sup><a href="#s19">19</a></sup> That figure was not split here into organic growth and acquisitions. Microsoft, which sells security alongside Windows and Office, is the main price threat.</p>
+</div></section>
+
+<section id="zscaler"><div class="wrap">
+  <h2>The Zscaler deal</h2>
+  <p class="lede">Zscaler checks and routes company internet traffic. Adding it would put CrowdStrike on both the device and the network, and take combined ARR above $10B.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Zscaler deal terms"><table class="txt">
+    <thead><tr><th>Term</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td>1.135 CrowdStrike shares for each Zscaler share. That was $260.41, a 34% premium, when agreed.<sup><a href="#s11">11</a></sup> It is worth $308.83 now.</td></tr>
+      <tr><td>Ownership afterwards</td><td>CrowdStrike holders 84.1%, Zscaler holders 15.9%.<sup><a href="#s11">11</a></sup> That implies about 195M new shares <span class="est">EST</span>.</td></tr>
+      <tr><td>Promised benefits</td><td>$500M a year of cost savings within 18–24 months, and $1B a year of extra revenue within 30 months.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Expected close</td><td>Second half of FY2028, meaning August 2027 to January 2028.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Still needed</td><td>A Zscaler shareholder vote and antitrust approvals. The filing lists no CrowdStrike shareholder vote as a condition.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Deadline</td><td>November 23, 2027, extending to February 23, 2028 if only regulatory approvals remain.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Break fee</td><td>Zscaler would pay $1.4B in cases such as accepting a better offer. The filing describes no fee payable by CrowdStrike.<sup><a href="#s12">12</a></sup></td></tr>
+      <tr><td>Founder's support</td><td>Jay Chaudhry and related trusts, with about 34% of Zscaler, have agreed to vote in favour. Chaudhry would join CrowdStrike's board.<sup><a href="#s12">12</a></sup></td></tr>
+    </tbody></table></div>
+  <h3>Would it help existing shareholders? <span class="est">EST</span></h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Deal effect on valuation"><table>
+    <thead><tr><th>Last 12 months, before any savings</th><th>CrowdStrike today</th><th>With Zscaler</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>$5.75B</td><td>$9.26B</td></tr>
+      <tr><td>Free cash flow</td><td>$1.70B</td><td>$2.55B</td></tr>
+      <tr><td>Shares</td><td>1.03B</td><td>1.23B</td></tr>
+      <tr><td>Free cash flow per share</td><td>$1.65</td><td>$2.08</td></tr>
+      <tr class="hl"><td>EV / revenue at $272.10</td><td>48.0×</td><td>35.3×</td></tr>
+    </tbody></table></div>
+  <p class="note">Calculated from company data and StockAnalysis figures for Zscaler,<sup><a href="#s4">4</a>,<a href="#s20">20</a></sup> which define free cash flow slightly more generously. Excludes deal costs and Zscaler's unconverted stock awards.</p>
+  <p class="sub">CrowdStrike is paying with highly valued shares for a business the market priced far lower, so free cash flow per share would rise about 26% before savings. That supports management's claim. The trade-off is growth: Zscaler's revenue grew 20% last quarter<sup><a href="#s6">6</a></sup> against CrowdStrike's 28%. An analyst raised this concern on the call.</p>
+  <p class="sub">Zscaler shares trade about 1.5% below the offer's value, so the market expects the deal to close. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue has nearly quadrupled since FY2022, and free cash flow has kept pace. GAAP profit has hovered around zero because stock pay is so large.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $B</h3><div class="bars" style="gap:6px"><div><b>1.45</b><i style="--h:25"></i>FY22</div><div><b>2.24</b><i style="--h:39"></i>FY23</div><div><b>3.06</b><i style="--h:53"></i>FY24</div><div><b>3.95</b><i style="--h:69"></i>FY25</div><div><b>4.81</b><i style="--h:84"></i>FY26</div><div><b>5.75</b><i style="--h:100"></i>12 mo</div></div></div>
+    <div class="card"><h3>GAAP earnings per share, $</h3>
+      <svg viewBox="0 0 300 214" role="img" aria-label="Earnings per share: FY22 minus 0.26, FY23 minus 0.20, FY24 0.07, FY25 minus 0.02, FY26 minus 0.16, last 12 months 0.09">
+        <line x1="0" x2="300" y1="80" y2="80" stroke="#77727a"/>
+        <g fill="#f0b660"><rect x="4" y="80" width="40" height="86"/><rect x="54" y="80" width="40" height="66"/><rect x="154" y="80" width="40" height="7"/><rect x="204" y="80" width="40" height="53"/></g>
+        <g fill="#5cc48a"><rect x="104" y="57" width="40" height="23"/><rect x="254" y="50" width="40" height="30"/></g>
+        <g text-anchor="middle"><text x="24" y="72">−0.26</text><text x="74" y="72">−0.20</text><text x="124" y="49">0.07</text><text x="174" y="72">−0.02</text><text x="224" y="72">−0.16</text><text x="274" y="42">0.09</text>
+        <text class="l" x="24" y="206">FY22</text><text class="l" x="74" y="206">FY23</text><text class="l" x="124" y="206">FY24</text><text class="l" x="174" y="206">FY25</text><text class="l" x="224" y="206">FY26</text><text class="l" x="274" y="206">12 mo</text></g>
+      </svg></div>
+    <div class="card"><h3>Free cash flow, $M</h3><div class="bars" style="gap:6px"><div><b>442</b><i style="--h:26"></i>FY22</div><div><b>677</b><i style="--h:40"></i>FY23</div><div><b>938</b><i style="--h:55"></i>FY24</div><div><b>1,065</b><i style="--h:63"></i>FY25</div><div><b>1,235</b><i style="--h:73"></i>FY26</div><div><b>1,697</b><i style="--h:100"></i>12 mo</div></div></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Five-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>Last 12 months</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>1,452</td><td>2,241</td><td>3,056</td><td>3,954</td><td>4,812</td><td>5,745</td></tr>
+      <tr><td>Revenue growth</td><td>66.0%</td><td>54.4%</td><td>36.3%</td><td>29.4%</td><td>21.7%</td><td>25.9%</td></tr>
+      <tr><td>Gross profit</td><td>1,068</td><td>1,640</td><td>2,297</td><td>2,963</td><td>3,593</td><td>4,332</td></tr>
+      <tr><td>Operating loss</td><td>−143</td><td>−190</td><td>−19</td><td>−116</td><td>−293</td><td>−72</td></tr>
+      <tr><td>Net income</td><td>−235</td><td>−183</td><td>72</td><td>−15</td><td>−163</td><td>97</td></tr>
+      <tr><td>GAAP EPS</td><td>−$0.26</td><td>−$0.20</td><td>$0.07</td><td>−$0.02</td><td>−$0.16</td><td>$0.09</td></tr>
+      <tr><td>Free cash flow</td><td>442</td><td>677</td><td>938</td><td>1,065</td><td>1,235</td><td>1,697</td></tr>
+      <tr><td>Stock-based pay</td><td>310</td><td>527</td><td>649</td><td>861</td><td>1,097</td><td>1,319</td></tr>
+      <tr><td>Gross margin</td><td>73.6%</td><td>73.2%</td><td>75.2%</td><td>75.0%</td><td>74.7%</td><td>75.4%</td></tr>
+      <tr><td>Operating margin</td><td>−9.8%</td><td>−8.5%</td><td>−0.6%</td><td>−2.9%</td><td>−6.1%</td><td>−1.2%</td></tr>
+      <tr><td>Net margin</td><td>−16.2%</td><td>−8.2%</td><td>2.4%</td><td>−0.4%</td><td>−3.4%</td><td>1.7%</td></tr>
+      <tr><td>Free cash flow margin</td><td>30.4%</td><td>30.2%</td><td>30.7%</td><td>26.9%</td><td>25.7%</td><td>29.5%</td></tr>
+    </tbody></table></div>
+  <p class="note">Company releases<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup> and StockAnalysis.<sup><a href="#s21">21</a></sup> Free cash flow uses CrowdStrike's definition, after capitalised software. StockAnalysis uses a looser one and shows $1,797M for the last 12 months. FY2024 profit uses later revised figures; the original release showed an operating loss of $2M and net income of $89M. FY2026 operating loss follows the company; StockAnalysis shows −$249M, apparently because it leaves out restructuring charges.</p>
+  <div class="grid g4 mt">
+    <div class="card"><p class="k">Revenue CAGR, FY22–26</p><div class="big">34.9%</div></div>
+    <div class="card"><p class="k">Free cash flow CAGR, FY22–26</p><div class="big">29.3%</div></div>
+    <div class="card"><p class="k">EPS CAGR</p><div class="big">n/m</div><p>Starts and ends with losses</p></div>
+    <div class="card"><p class="k">ROIC and ROE, 12 months</p><div class="big">−1.8%, 2.3%</div><p>StockAnalysis<sup><a href="#s4">4</a></sup></p></div>
+  </div>
+  <h3>Latest reported quarter: Q3 FY2027, to October 31, 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Third quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q3 FY27</th><th>Q2 FY27</th><th>Quarter change</th><th>Q3 FY26</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>1,583.4</td><td>1,470.9</td><td class="up">+7.6%</td><td>1,234.2</td><td class="up">+28.3%</td></tr>
+      <tr><td>Subscription revenue</td><td>1,502.9</td><td>1,400.3</td><td class="up">+7.3%</td><td>1,168.7</td><td class="up">+28.6%</td></tr>
+      <tr><td>New ARR</td><td>419.2</td><td>332.8</td><td class="up">+26%</td><td>About 265</td><td class="up">+58%</td></tr>
+      <tr><td>Gross margin, GAAP</td><td>75.9%</td><td>74.6%</td><td class="up">+1.3 pts</td><td>75.2%</td><td class="up">+0.7 pts</td></tr>
+      <tr><td>Operating loss, GAAP</td><td>−0.8</td><td>−33.2</td><td class="up">Near break-even</td><td>−62.2</td><td class="up">Near break-even</td></tr>
+      <tr><td>Operating income, adjusted</td><td>405.5</td><td>371.6</td><td class="up">+9.1%</td><td>264.6</td><td class="up">+53.3%</td></tr>
+      <tr><td>EPS, GAAP</td><td>$0.02</td><td>$0.01</td><td class="up">+$0.01</td><td>−$0.03</td><td class="up">+$0.05</td></tr>
+      <tr><td>EPS, adjusted</td><td>$0.34</td><td>$0.31</td><td class="up">+$0.03</td><td>$0.24</td><td class="up">+$0.10</td></tr>
+      <tr><td>Free cash flow</td><td>474.4</td><td>377.4</td><td class="up">+25.7%</td><td>295.9</td><td class="up">+60.3%</td></tr>
+    </tbody></table></div>
+  <p class="note">From the Q3 and Q2 results releases;<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup> changes are calculated.</p>
+  <div class="grid g3 mt">
+    <div class="card bull"><h3>What beat</h3><p>New ARR topped the high end of guidance by more than $70M.<sup><a href="#s6">6</a></sup> Adjusted EPS of $0.34 beat a $0.31 estimate.<sup><a href="#s9">9</a></sup></p></div>
+    <div class="card bear"><h3>What missed</h3><p>No headline measure missed. The weak spots were services margin, down to 16% from 24%, and stock pay, up 30%.</p></div>
+    <div class="card"><h3>What guidance says</h3><p>FY2027 revenue of $6.078–6.084B, up from $5.991–6.011B. New ARR should grow about 45%, up from 34%.<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup></p></div>
+  </div>
+  <div class="call"><h3>What the FY2028 outlook implies</h3>
+    <p>Management expects new ARR to grow at least 20% in FY2028, without Zscaler.<sup><a href="#s8">8</a></sup> That would add about $1.75B and take ARR to roughly $8.5B, up 26% <span class="est">EST</span>. Growth would hold steady rather than keep accelerating.</p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">CrowdStrike holds far more cash than debt and has started buying back shares. Buybacks are still small next to the stock it issues to staff.</p>
+  <div class="grid g4">
+    <div class="card"><p class="k">Cash</p><div class="big">$5.37B</div><p>October 31, 2026</p></div>
+    <div class="card"><p class="k">Total debt</p><div class="big">$0.82B</div><p>Mostly 3.00% notes due 2029, plus leases</p></div>
+    <div class="card"><p class="k">Net cash</p><div class="big">$4.54B</div><p>$4.41 a share<sup><a href="#s4">4</a></sup></p></div>
+    <div class="card"><p class="k">Interest coverage</p><div class="big">n/m</div><p>GAAP operating loss, but interest income is eight times interest expense</p></div>
+  </div>
+  <p class="note">From the results release and StockAnalysis;<sup><a href="#s1">1</a>,<a href="#s4">4</a></sup> note terms from a third-party summary.<sup><a href="#s17">17</a></sup> The current ratio is 1.59. A summary of the 10-K says the bank credit line expired in January 2026.<sup><a href="#s22">22</a></sup></p>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Shares outstanding, millions</h3><div class="bars" style="--c:var(--steel)"><div><b>991</b><i style="--h:81"></i>Jan 25</div><div><b>1,013</b><i style="--h:83"></i>Jan 26</div><div><b>1,031</b><i style="--h:84"></i>Oct 26</div><div><b>1,225</b><i class="e" style="--h:100;border-color:var(--steel)"></i>With Zscaler</div></div><p class="note">StockAnalysis and the 10-Q;<sup><a href="#s21">21</a>,<a href="#s23">23</a></sup> the last bar is calculated. <span class="est">EST</span></p></div>
+    <div class="card"><h3>Stock pay against free cash flow, last 12 months, $M</h3><div class="bars"><div><b>1,319</b><i style="--h:78;background:var(--amber)"></i>Stock-based pay</div><div><b>1,697</b><i style="--h:100"></i>Free cash flow</div></div><p class="note">If staff were paid that amount in cash, free cash flow would be about $377M, or 7% of revenue. Calculated.</p></div>
+  </div>
+  <p class="sub"><b>Buybacks:</b> $175.6M in nine months, at an average of about $91 a share.<sup><a href="#s23">23</a></sup> That was good timing. About $824M of the $1B program remains <span class="est">EST</span>. <b>Dividend:</b> none, so there is no payout ratio.</p>
+  <p class="sub"><b>Acquisitions:</b> $881M of cash went on businesses in nine months, plus $445M of stock for XM Cyber's assets.<sup><a href="#s23">23</a></sup></p>
+  <h3>Financial Strength Score: 9/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Net cash, strong cash generation and an all-stock merger keep funding risk very low. Near-zero GAAP profit costs it a point. <span class="conf">Confidence: High</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">CrowdStrike trades at three and a half times the median peer's sales multiple, and about twice its own usual level.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>Forward P/S</th><th>EV / EBITDA</th><th>Forward P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>CrowdStrike</td><td>$280B</td><td>25.9%</td><td>75.4%</td><td>48.0×</td><td>39.3×</td><td>1,438×</td><td>176.3×</td><td>0.6%</td></tr>
+      <tr><td>Palo Alto Networks</td><td>$429B</td><td>30.3%</td><td>69.0%</td><td>34.5×</td><td>28.5×</td><td>264×</td><td>119.2×</td><td>1.0%</td></tr>
+      <tr><td>Fortinet</td><td>$158B</td><td>20.2%</td><td>79.8%</td><td>19.5×</td><td>17.8×</td><td>55.8×</td><td>57.1×</td><td>2.2%</td></tr>
+      <tr><td>Cloudflare</td><td>$149B</td><td>35.7%</td><td>71.9%</td><td>54.5×</td><td>39.2×</td><td>Loss</td><td>228.3×</td><td>0.2%</td></tr>
+      <tr><td>Zscaler (being acquired)</td><td>$50B</td><td>24.0%</td><td>77.0%</td><td>13.6×</td><td>12.2×</td><td>779×</td><td>59.6×</td><td>1.7%</td></tr>
+      <tr><td>Okta</td><td>$44B</td><td>11.4%</td><td>78.9%</td><td>13.4×</td><td>12.7×</td><td>108×</td><td>59.8×</td><td>2.2%</td></tr>
+      <tr><td>SentinelOne</td><td>$14B</td><td>20.8%</td><td>72.3%</td><td>11.6×</td><td>10.0×</td><td>Loss</td><td>87.9×</td><td>0.5%</td></tr>
+      <tr><td>Microsoft</td><td>$3.43T</td><td>17.9%</td><td>67.7%</td><td>10.1×</td><td>8.3×</td><td>17.0×</td><td>22.3×</td><td>1.8%</td></tr>
+      <tr class="med"><td>Peer median</td><td></td><td>20.8%</td><td>72.3%</td><td>13.6×</td><td>12.7×</td><td>108×</td><td>59.8×</td><td>1.7%</td></tr>
+      <tr><td>CrowdStrike vs median</td><td></td><td>+5 pts</td><td>+3 pts</td><td>+252%</td><td>+210%</td><td>n/m</td><td>+195%</td><td>−1.1 pts</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, December 30, 2026 closes;<sup><a href="#s4">4</a>,<a href="#s20">20</a></sup> medians and differences are calculated. The EV / EBITDA median covers the five peers with positive EBITDA. CrowdStrike's trailing P/E is about 2,866×, which is too close to break-even to be useful.</p>
+  <p class="sub"><b>Which peers matter?</b> Palo Alto is the closest in size and scope. It is growing revenue faster and costs 28% less on trailing sales. SentinelOne sells the most similar product and trades at a quarter of the multiple. Only Cloudflare is more expensive. The whole sector has rallied, so even the median may be generous.</p>
+  <h3>Against its own history</h3>
+  <div class="card an"><h3>EV / trailing revenue</h3><div class="bars" style="--c:var(--steel);max-width:640px"><div><b>25.8×</b><i style="--h:54"></i>Jan 2022</div><div><b>9.8×</b><i style="--h:20"></i>Jan 2023</div><div><b>21.3×</b><i style="--h:44"></i>Jan 2024</div><div><b>23.9×</b><i style="--h:50"></i>Jan 2025</div><div><b>22.3×</b><i style="--h:46"></i>Jan 2026</div><div><b>48.0×</b><i style="--h:100;background:#e8455d"></i>Dec 30</div></div><p class="note">StockAnalysis.<sup><a href="#s24">24</a></sup> The five year-ends average 20.6×. Revenue was growing 66% in January 2022, when the multiple was about half today's.</p></div>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$272.10</span></u></div>
+    <div class="row"><div>52-week range<small>$86–$287</small></div><div class="lane"><i style="--l:11.9;--w:67.1"></i></div></div>
+    <div class="row"><div>This report: FY2028 sales<small>$100–$242, midpoint $161</small></div><div class="lane"><i class="me" style="--l:16.6;--w:47.5"></i></div></div>
+    <div class="row"><div>This report: long-term cash flow<small>$68–$181, midpoint $114</small></div><div class="lane"><i class="me" style="--l:6;--w:37.7"></i></div></div>
+    <div class="row"><div>Outside models<small>About $100–$184</small></div><div class="lane"><i style="--l:16.7;--w:28"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$174–$320, average $258</small></div><div class="lane"><i style="--l:41.3;--w:48.7"></i></div></div>
+    <div class="ax"><span>$50</span><span>$125</span><span>$200</span><span>$275</span><span>$350</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>FY2028 revenue (middle is consensus)</td><td>$7.20B</td><td>$7.54B</td><td>$7.85B</td></tr>
+      <tr><td>EV / revenue applied</td><td>14×</td><td>22×</td><td>32×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$100</td><td>$161</td><td>$242</td></tr>
+      <tr><td>Average yearly growth, FY2028–32</td><td>17%</td><td>21%</td><td>26%</td></tr>
+      <tr><td>FY2032 revenue</td><td>$13.5B</td><td>$16.2B</td><td>$19.8B</td></tr>
+      <tr><td>Free cash flow margin</td><td>32%</td><td>36%</td><td>40%</td></tr>
+      <tr><td>EV / free cash flow, then discounted 5 years at 10%</td><td>25×</td><td>32×</td><td>38×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$68</td><td>$114</td><td>$181</td></tr>
+    </tbody></table></div>
+  <p class="note">FY2028 revenue uses the StockAnalysis consensus and Yahoo's low and high.<sup><a href="#s25">25</a>,<a href="#s26">26</a></sup> Multiples, later growth, margins and the discount rate are the author's assumptions. Both methods add $4.54B of net cash, divide by 1.056B diluted shares and leave out Zscaler. The second assumes cash earned before FY2032 is used up offsetting new share awards. <span class="conf">Confidence: Low to Medium</span></p>
+
+  <div class="tree" id="tree">
+    <h3>Trace what the price needs <span class="est">EST</span></h3>
+    <p class="note" style="margin:0">Laid out like the process tree a security analyst uses to trace an alert. Move a slider and follow the result to the last box. It turns green when the value reaches today's price.</p>
+    <div class="nodes" aria-live="polite">
+      <div class="node"><span>Revenue in FY2032</span><b id="n1">$16.2B</b><span>from $7.54B in FY2028</span></div>
+      <div class="node"><span>Free cash flow in FY2032</span><b id="n2">$5.8B</b><span id="n2b">3.4× the last 12 months</span></div>
+      <div class="node"><span>Company value, discounted to today</span><b id="n3">$116B</b><span>10% a year for five years</span></div>
+      <div class="node end bad" id="n4b"><span>Value per share</span><b id="n4">$114</b><span id="n4c">58% below $272.10</span></div>
+    </div>
+    <div class="ctl">
+      <label>Yearly revenue growth, FY2028–32 <output id="o1">21%</output><input id="i1" type="range" min="10" max="55" value="21"></label>
+      <label>Free cash flow margin <output id="o2">36%</output><input id="i2" type="range" min="20" max="45" value="36"></label>
+      <label>EV / free cash flow at the end <output id="o3">32×</output><input id="i3" type="range" min="15" max="50" value="32"></label>
+    </div>
+    <div class="pre"><button type="button" data-v="21,36,32">Middle case</button><button type="button" data-v="48,40,32">What today's price needs</button></div>
+  </div>
+  <div class="call"><h3>What has to be true at $272?</h3><p>Suppose a buyer wants 10% a year for five years, and CrowdStrike then trades at 32 times free cash flow. It would need about $14.2B of free cash flow in FY2032, more than eight times today's level. At a 40% margin that takes $35.6B of revenue, or 47% growth in each of the four years after FY2028 <span class="est">EST</span>. Analysts expect 24% growth in FY2028. Zscaler helps, but does not close a gap that wide.</p></div>
+  <h3>Outside estimates</h3>
+  <p class="sub">Analysts are more positive. Of 51, 41 rate the shares buy or strong buy, with an average target of $258 that sits 5% below the price.<sup><a href="#s25">25</a></sup> Benzinga's count differs, with an average of $268 and a high of $350.<sup><a href="#s27">27</a></sup> Published models are lower: Alpha Spread about $100, GuruFocus about $150 and Fair Price Index $184.<sup><a href="#s28">28</a></sup> TIKR is the outlier, with a $487 value several years out.<sup><a href="#s10">10</a></sup></p>
+  <p class="sub">FY2028 revenue consensus also varies, from $7.36B at TIKR in October to $7.54B at StockAnalysis. This report uses the higher figure, which is kinder to the shares.</p>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">The founder still runs the company under an independent chair. Investors have equal votes, but several rules protect the board, and the CEO's latest pay award was very large.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Chief executive</td><td>George Kurtz, co-founder.</td></tr>
+      <tr><td>Chief financial officer</td><td>Burt Podbere.</td></tr>
+      <tr><td>Board</td><td>Nine directors, eight independent. Gerhard Watzinger is independent chair. Terms are staggered over three years.</td></tr>
+      <tr><td>Voting structure</td><td>One share, one vote. The old two-class structure ended in fiscal 2025. Some changes still need a supermajority vote.</td></tr>
+      <tr><td>Ownership, April 2026</td><td>Vanguard 7.27% and BlackRock 6.70%.<sup><a href="#s29">29</a></sup> Kurtz held about 0.9%, counting options and trusts <span class="est">EST</span>.</td></tr>
+      <tr><td>CEO pay</td><td>$247.6M in FY2026, up from $35.2M. A special award tied to shareholder returns made up $188.3M. The total was 1,391 times the median employee's pay.</td></tr>
+      <tr><td>Perks and related interests</td><td>$2.5M of personal aircraft use. CrowdStrike also sponsors a racing car that Kurtz sometimes drives, without paying Kurtz for it. The proxy's related-party section could not be read.</td></tr>
+      <tr><td>Recent insider sales</td><td>Kurtz sold at about $225–262 between September and November under a plan set in January.<sup><a href="#s30">30</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="note">From the 2026 proxy statement unless noted.<sup><a href="#s31">31</a></sup> Kurtz's ownership is calculated from a search summary of its share table.</p>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">CrowdStrike has built sizeable product lines in cloud, identity and security data beyond its original business. The 2026 buybacks were made at about a third of today's price. Using highly valued stock to buy Zscaler is sensible finance, but the deal is far larger than its recent acquisitions.</p>
+  <p class="sub">Management also recovered well from the July 2024 outage. A faulty update crashed Windows computers worldwide, yet gross retention stood at 97% in January 2026.</p>
+  <h3>Governance Score: 6/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Equal voting, an independent chair and a mostly independent board are strengths. Staggered terms, supermajority rules and the size of the CEO award count against it. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Valuation</span><span>10/10</span></div><p>A return to January's sales multiple would put the shares near $129, down 53%, with no change in the business.</p><div class="track"><i style="--w:100"></i></div></div>
+    <div class="meter"><div class="r"><span>Zscaler execution (company-specific)</span><span>8/10</span></div><p>Two large platforms and sales teams must be joined. Customers may delay purchases during a review lasting up to 15 months.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Sentiment and macro</span><span>8/10</span></div><p>Recent gains follow headlines about attacks. The shares moved more than 8% on both November 23 and December 3.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competition</span><span>7/10</span></div><p>Palo Alto is larger and also making acquisitions. Microsoft can bundle security at low cost.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Another faulty update or breach</span><span>7/10</span></div><p>The 2024 outage showed how much damage one error can do. A second would test customer loyalty far more.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Dilution and stock pay</span><span>6/10</span></div><p>Stock pay equals 23% of revenue. Zscaler would add about 19% more shares.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>5/10</span></div><p>AI could let new rivals build detection tools quickly, or shift security into cloud platforms and AI models.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Regulatory and legal</span><span>5/10</span></div><p>Delta's lawsuit over the outage continues, with claimed losses of about $500M.<sup><a href="#s32">32</a></sup> A US Justice Department probe into a reseller deal reportedly closed without charges, but the status of a parallel SEC inquiry is unclear.<sup><a href="#s33">33</a></sup> The merger needs antitrust approval.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Key person</span><span>5/10</span></div><p>Kurtz is the founder and public face. Chaudhry's continued role matters to the merger.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Margin and costs</span><span>4/10</span></div><p>Margins are rising, but capital spending nearly doubled to $385M in nine months.</p><div class="track"><i class="a" style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Customer concentration</span><span>2/10</span></div><p>No customer or sales partner reached 10% of revenue.<sup><a href="#s23">23</a></sup></p><div class="track"><i class="g" style="--w:20"></i></div></div>
+    <div class="meter"><div class="r"><span>Balance sheet</span><span>1/10</span></div><p>Cash is more than six times debt.</p><div class="track"><i class="g" style="--w:10"></i></div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Early 2027 <span class="est">EST</span></td><td>Merger filing (Form S-4) and Zscaler vote</td><td>Should show how the deal was negotiated and what each side assumed. No dates were found.</td></tr>
+      <tr><td>Early March 2027 <span class="est">EST</span></td><td>Q4 results and FY2028 guidance</td><td>The main test. Last year's report was on March 3. Look for new ARR above $456M and an FY2028 outlook above 20% growth.</td></tr>
+      <tr><td>During 2027</td><td>Antitrust decisions</td><td>A long review or required concessions would weaken the case for the deal.</td></tr>
+      <tr><td>August 2027 to January 2028</td><td>Expected close</td><td>About 195M new shares are issued and integration begins.</td></tr>
+      <tr><td>Any time</td><td>Major cyberattacks</td><td>They lift the shares quickly. Orders, if they come, take longer.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>Q4 new ARR above $490M</li><li>FY2028 new ARR guided to grow 30% or more</li><li>Net retention at 118% or higher</li><li>Free cash flow margin holds above 30%</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>New ARR growth falls below 15%</li><li>Gross retention drops below 96%</li><li>Zscaler's growth slows below 15% before closing</li><li>Regulators demand significant changes to the deal</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values about 12 months out, based on FY2029 revenue without Zscaler. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 30% probability</h3><div class="big">$113</div><p class="dn">−58% from $272.10</p><ul class="pts"><li>Revenue of $8.8B at 13 times</li><li>Growth fades to the high teens</li><li>Security stocks lose their AI premium, or the merger stumbles</li></ul></div>
+    <div class="card"><h3>Base: 45% probability</h3><div class="big">$215</div><p class="dn">−21% from $272.10</p><ul class="pts"><li>Revenue of $9.35B at 24 times</li><li>Growth holds near 24%, in line with analysts</li><li>The multiple eases but stays above its past average</li></ul></div>
+    <div class="card bull"><h3>Bull: 25% probability</h3><div class="big">$320</div><p class="up">+17% from $272.10</p><ul class="pts"><li>Revenue of $9.9B at 34 times</li><li>AI threats lift growth towards 30%</li><li>The Zscaler deal wins approval smoothly</li></ul></div>
+  </div>
+  <p class="note">Each case adds $7.0B of net cash and divides by 1.075B diluted shares. Base revenue is implied by StockAnalysis's three-year growth consensus of 24.8%.<sup><a href="#s25">25</a></sup></p>
+  <p class="sub">The probability-weighted value is about $211, or 23% below the current price. The bear case loses more than three times what the bull case gains.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>New ARR grew 58% to a record $419M.</b> Growth is speeding up at a scale where it usually slows.</li>
+      <li><b>FY2027 new-ARR guidance rose from 34% growth to 45%.</b> Demand is running ahead of management's own plan.</li>
+      <li><b>Falcon Flex ARR doubled to $2.79B.</b> Flexible contracts make it easier for customers to add modules.</li>
+      <li><b>Free cash flow reached $1.70B over 12 months.</b> The company funds its own growth and has $4.5B of net cash.</li>
+      <li><b>AI agent security passed $100M of ARR in its first year.</b> CrowdStrike has an early place in a new market.</li>
+      <li><b>Zscaler would lift free cash flow per share by about 26%.</b> Expensive stock is being swapped for cheaper cash flow.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>EV is 48 times sales, against a 20.6 times average.</b> A normal multiple would more than halve the price.</li>
+      <li><b>The average analyst target is $258.</b> Even a mostly bullish group sees no upside on average.</li>
+      <li><b>Today's price needs about 47% yearly growth after FY2028.</b> Analysts expect roughly half that.</li>
+      <li><b>Stock pay was $1.32B, or 78% of free cash flow.</b> Much of the cash flow is offset by dilution.</li>
+      <li><b>The merger adds a business growing 20%.</b> It could slow the combined company and distract its leaders.</li>
+      <li><b>Palo Alto grows faster at 34 times sales.</b> Investors can buy a larger rival for less.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>6/10</span></div><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>2/10</span></div><div class="track"><i style="--w:20"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+  </div>
+  <div class="score"><strong>65<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. Business quality, growth and financial strength lift it. Valuation, capital returns and risk pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Sell</div>
+    <p class="line">CrowdStrike is one of the best businesses in security, at a price that leaves no room for error.</p>
+    <p>This rating is about price, not quality: new orders are accelerating, cash flow is strong and the Zscaler terms look favourable. But the shares sit above the top of both fair-value ranges here and above the average analyst target, and the scenarios' weighted value is 23% lower. The sales multiple has doubled in a year, while revenue forecasts have moved far less. A price near $160, or evidence that ARR can grow 35% or more, would move this to Neutral or better. Most analysts disagree and rate the shares a buy. <span class="conf">Confidence: Medium on valuation, Low on timing</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>AI-driven attacks may start a long spending cycle, and CrowdStrike is winning orders now. New ARR beat guidance by over $70M last quarter. Forecasts could still prove far too low.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>The price needs about 47% annual growth for years, roughly double what analysts expect. A return to January's multiple alone would cut the shares by about half.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm">CrowdStrike Q3 FY2027 results, Form 8-K Exhibit 99.1, November 23, 2026</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552726000007/crwd-20260303xex991.htm">CrowdStrike Q4 and FY2026 results, March 3, 2026</a></li>
+    <li id="s3">CrowdStrike <a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552724000004/crwd-20240305xex991.htm">FY2024 results</a> and <a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552723000006/crwd-20230307xex991.htm">FY2023 results</a></li>
+    <li id="s4">StockAnalysis: CrowdStrike <a href="https://stockanalysis.com/stocks/crwd/">overview</a>, <a href="https://stockanalysis.com/stocks/crwd/statistics/">statistics</a> and <a href="https://stockanalysis.com/stocks/crwd/history/">price history</a>, December 30–31, 2026</li>
+    <li id="s5"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552726000029/crwd-20260826xex991.htm">CrowdStrike Q2 FY2027 results, August 26, 2026</a></li>
+    <li id="s6"><a href="https://finance.biggo.com/news/US_CRWD_2026-11-23">BigGo Finance: Q3 FY2027 earnings call report</a></li>
+    <li id="s7"><a href="https://earnings.opennash.com/companies/crwd/2027-q2/">OpenNash: Q2 FY2027 earnings call transcript</a></li>
+    <li id="s8"><a href="https://stockanalysis.com/stocks/crwd/transcripts/739395-q3-2027-acquisition/">StockAnalysis: Q3 FY2027 and acquisition call transcript</a> (partly read through an automated summary)</li>
+    <li id="s9"><a href="https://www.gurufocus.com/news/9214586/crowdstrike-holdings-inc-reports-q3-fiscal-2027-earnings-revenue-of-158-billion-beats-estimates-gaap-eps-of-002-surpasses-expectations">GuruFocus</a> and <a href="https://longbridge.com/en/news/306526325">Longbridge</a>: Q3 results against estimates (search summaries)</li>
+    <li id="s10"><a href="https://finance.yahoo.com/markets/stocks/articles/crowdstrike-more-doubled-2026-wall-141555932.html">TIKR via Yahoo Finance: revenue estimates against the share price, October 6, 2026</a>, and <a href="https://247wallst.com/investing/2026/12/29/crowdstrike-stock-has-soared-128-in-2026-heres-where-it-could-be-by-the-end-of-2027/">24/7 Wall St., December 29, 2026</a>, for the $117.19 start-of-year price</li>
+    <li id="s11"><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-zscaler-bringing-network-security-and-zero-trust-to-the-falcon-platform/">CrowdStrike: Zscaler acquisition announcement, November 23, 2026</a></li>
+    <li id="s12"><a href="https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_8k.htm">CrowdStrike Form 8-K on the merger agreement, November 23, 2026</a></li>
+    <li id="s13"><a href="https://financefeeds.com/crowdstrike-stock-surges-13-as-nsa-encryption-warning-lifts-cloudflare-palo-alto/">FinanceFeeds: shares rise on an encryption warning, December 3, 2026</a> (search summary)</li>
+    <li id="s14"><a href="https://finance.yahoo.com/markets/stocks/articles/why-crowdstrike-stock-climbing-today-164330501.html">Motley Fool via Yahoo Finance, December 30, 2026</a>, and <a href="https://streetinsider.com/Investing/Cybersecurity+stocks+extend+rally+as+Google,+Anthropic+incidents+spark+alarm/27529038.html">StreetInsider on the Google and Anthropic incidents</a> (search summary)</li>
+    <li id="s15"><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-founding-member-anthropic-mythos-frontier-model-to-secure-ai/">CrowdStrike blog on Project Glasswing</a> (search summary)</li>
+    <li id="s16"><a href="https://www.fool.com/earnings/call-transcripts/2026/03/03/crowdstrike-crwd-q4-2026-earnings-transcript/">Q4 FY2026 earnings call transcript, Motley Fool</a></li>
+    <li id="s17"><a href="https://www.stocktitan.net/sec-filings/CRWD/10-q.html">StockTitan: automated summaries of CrowdStrike 10-Q filings</a>. Another summary gave $7.2B of contracted future revenue; the higher figure fits better with $5.1B of deferred revenue, but neither was checked in the filing.</li>
+    <li id="s18"><a href="https://www.businesswire.com/news/home/20260529975572/en/CrowdStrike-Named-a-Leader-in-the-2026-Gartner-Magic-Quadrant-for-Endpoint-Protection-for-Seventh-Consecutive-Time">CrowdStrike on the 2026 Gartner Magic Quadrant for Endpoint Protection</a> (company release, search summary)</li>
+    <li id="s19"><a href="https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results">Palo Alto Networks Q1 FY2027 results, November 18, 2026</a> (search summary)</li>
+    <li id="s20">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/panw/statistics/">Palo Alto Networks</a>, <a href="https://stockanalysis.com/stocks/ftnt/statistics/">Fortinet</a>, <a href="https://stockanalysis.com/stocks/net/statistics/">Cloudflare</a>, <a href="https://stockanalysis.com/stocks/zs/statistics/">Zscaler</a>, <a href="https://stockanalysis.com/stocks/okta/statistics/">Okta</a>, <a href="https://stockanalysis.com/stocks/s/statistics/">SentinelOne</a>, <a href="https://stockanalysis.com/stocks/msft/statistics/">Microsoft</a></li>
+    <li id="s21">StockAnalysis: CrowdStrike <a href="https://stockanalysis.com/stocks/crwd/financials/">income statement</a>, <a href="https://stockanalysis.com/stocks/crwd/financials/cash-flow-statement/">cash flow</a> and <a href="https://stockanalysis.com/stocks/crwd/financials/balance-sheet/">balance sheet</a></li>
+    <li id="s22"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm">CrowdStrike Form 10-K for fiscal 2026</a> (partly read, partly through an automated summary)</li>
+    <li id="s23"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm">CrowdStrike Form 10-Q for the quarter ended October 31, 2026</a> (financial statements and Notes 1–5 only)</li>
+    <li id="s24"><a href="https://stockanalysis.com/stocks/crwd/financials/ratios/">StockAnalysis: CrowdStrike valuation ratios</a></li>
+    <li id="s25"><a href="https://stockanalysis.com/stocks/crwd/forecast/">StockAnalysis: CrowdStrike forecast, updated December 24, 2026</a>. The $7.54B figure is labelled "next year", read here as FY2028.</li>
+    <li id="s26"><a href="https://uk.finance.yahoo.com/quote/CRWD/analysis/">Yahoo Finance: CrowdStrike estimates</a> (search summary)</li>
+    <li id="s27"><a href="https://www.benzinga.com/trading-ideas/movers/26/12/64510092/crowdstrike-stock-nears-52-week-high-whats-going-on">Benzinga, December 30, 2026</a> (search summary)</li>
+    <li id="s28"><a href="https://www.alphaspread.com/security/nasdaq/crwd/summary">Alpha Spread</a>, <a href="https://www.gurufocus.com/news/9274868/crowdstrike-holdings-crwd-jumps-15-gf-score-72100">GuruFocus</a> and <a href="https://www.fairpriceindex.com/stock/CRWD">Fair Price Index</a> (search summaries). Other automated models gave values from $28 to $172 and were left out as unreliable or dated.</li>
+    <li id="s29"><a href="https://www.stocktitan.net/sec-filings/CRWD/def-14a-crowd-strike-holdings-inc-definitive-proxy-statement-181f4e120782.html">StockTitan: CrowdStrike 2026 proxy, ownership table</a> (search summary)</li>
+    <li id="s30">Form 4 filings: <a href="https://www.sec.gov/Archives/edgar/data/0001535527/000177856426000199/form4-11022026_081105.xml">November 2</a> and <a href="https://www.sec.gov/Archives/edgar/data/0001535527/000177856426000209/form4-11132026_081104.xml">November 13, 2026</a> (search summaries)</li>
+    <li id="s31"><a href="https://www.sec.gov/Archives/edgar/data/1535527/000110465926055599/">CrowdStrike 2026 proxy statement, May 5, 2026</a> (partly read)</li>
+    <li id="s32"><a href="https://settlementinsight.com/crowdstrike-lawsuit">Settlement Insight: CrowdStrike lawsuit status, December 2026</a>. CrowdStrike's lawyers dispute the claim and its size.</li>
+    <li id="s33"><a href="https://startupfortune.com/doj-closes-criminal-probe-into-crowdstrikes-32-million-irs-deal/">Startup Fortune on the closed Justice Department probe</a> (search summary, citing Bloomberg)</li>
+  </ol>
+  <p><b>Limits of this report.</b> The 10-Q's legal, debt and merger notes, parts of the 10-K and proxy, and the investor slides could not be read. Items marked "search summary" were not checked against the original page. No published FY2029 revenue consensus was found, so the base scenario uses an implied figure. The release and one report of the call describe the size of the new-ARR guidance increase differently (10.6 and 7.9 points); both give 45% growth.</p>
+  <p><b>Author's conflict.</b> This report was written by Claude, made by Anthropic. CrowdStrike and Anthropic work together on Project Glasswing. The report relies only on public sources.</p>
+  <p>Report type: stock. Generated: 2026-12-31 (UTC). Prompt version: 3dd524a. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},P=272.10;
+  function calc(){
+    var g=+$('i1').value,m=+$('i2').value,x=+$('i3').value;
+    var r=7.54*Math.pow(1+g/100,4),f=r*m/100,v=f*x/Math.pow(1.1,5),s=(v+4.54)/1.056,d=Math.round((s/P-1)*100);
+    $('o1').textContent=g+'%';$('o2').textContent=m+'%';$('o3').textContent=x+'×';
+    $('n1').textContent='$'+r.toFixed(1)+'B';$('n2').textContent='$'+f.toFixed(1)+'B';
+    $('n2b').textContent=(f/1.697).toFixed(1)+'× the last 12 months';
+    $('n3').textContent='$'+Math.round(v)+'B';$('n4').textContent='$'+Math.round(s);
+    $('n4c').textContent=Math.abs(d)+'% '+(s<P?'below':'above')+' $272.10';
+    $('n4b').className='node end '+(s<P?'bad':'ok');
+  }
+  ['i1','i2','i3'].forEach(function(i){$(i).addEventListener('input',calc);});
+  document.querySelectorAll('.pre button').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-v').split(',');$('i1').value=v[0];$('i2').value=v[1];$('i3').value=v[2];calc();});});
+  calc();
+  var els=document.querySelectorAll('.an');
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
