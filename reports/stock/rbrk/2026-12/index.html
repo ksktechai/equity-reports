@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=rbrk; name=RBRK; generated=2026-12-31; prompt=818bc71 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubrik Stock Analysis · RBRK</title>
+<script>document.documentElement.className='js'</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap');
+:root{
+  --bg:#0d191d;--bg2:#112025;--panel:#182a30;--panel2:#20353c;--line:#30484f;
+  --ink:#f1f5f2;--ink2:#c6d2d1;--mute:#94a7a8;
+  --teal:#2bb8a3;--teal2:#7fdccd;--coral:#ff8a73;--gold:#e9c46a;--steel:#7d9bb0;
+  --f:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}p{max-width:74ch}b,strong{font-weight:700;color:var(--ink)}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,25,29,.97);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding-top:13px;padding-bottom:13px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{font-size:13.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--teal2)}
+.hero{padding:52px 0;border-bottom:1px solid var(--line)}
+.tick{font-size:14.5px;font-weight:500;color:var(--ink2)}
+h1{font-size:clamp(68px,13.5vw,148px);font-stretch:118%;font-weight:800;line-height:.92;letter-spacing:-.05em;margin:12px 0 20px -4px}
+.log{font-size:clamp(18px,2.2vw,22px);line-height:1.42;color:var(--ink2);max-width:42em}
+.asof{font-size:14px;color:var(--mute);margin-top:14px}
+/* signature: rewind through the last twelve closes */
+.rew{margin-top:38px;background:var(--panel);border-radius:10px;padding:26px 26px 22px}
+.rew h2{font-size:20px;letter-spacing:-.01em;line-height:1.3;margin:0 0 4px}
+.snap{display:flex;align-items:flex-end;gap:5px;height:210px;margin-top:20px}
+.snap button{flex:1;min-width:0;height:100%;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;font:600 12px/1 var(--f);color:var(--mute)}
+.snap button i{display:block;height:calc(var(--h)*1.6px);border-radius:4px 4px 0 0;background:#3a5a60;margin-bottom:9px}
+.snap button.on i{background:var(--teal)}
+.snap button.on{color:var(--ink)}
+.snap button:hover i{background:#54797f}.snap button.on:hover i{background:var(--teal)}
+.rew input{width:100%;margin:16px 0 4px;accent-color:var(--teal);height:24px;cursor:grab}
+.read{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:12px}
+.read span{display:block;font-size:13.5px;color:var(--mute)}
+.read b{display:block;font-size:27px;font-weight:750;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.strip div{padding:17px 16px 17px 0;border-bottom:1px solid var(--line)}
+.strip dt,.k{font-size:14px;color:var(--mute)}
+.strip dd{font-size:26px;font-weight:750;line-height:1.15;letter-spacing:-.03em;margin-top:4px}
+.strip small{display:block;font-size:13px;line-height:1.45;font-weight:400;color:var(--mute);margin-top:4px}
+.adv{margin-top:20px;font-size:14px;color:var(--mute);max-width:88ch}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font-size:clamp(30px,4.4vw,44px);font-stretch:112%;font-weight:750;line-height:1.06;letter-spacing:-.035em;margin-bottom:14px}
+h3{font-size:18.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:38px 0 12px}
+.lede{color:var(--ink2);font-size:17.5px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:14px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px;max-width:86ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}.mt{margin-top:22px}
+.card{background:var(--panel);border-radius:8px;padding:21px}
+.card h3{margin:0 0 6px}.card p,.card li{font-size:15px;color:var(--ink2)}
+.card p.note{font-size:13.5px;color:var(--mute)}
+.big{font-size:33px;font-weight:750;line-height:1.1;letter-spacing:-.035em;margin:7px 0 5px}
+.est,.op,.conf{font:700 11px/1 var(--f);letter-spacing:.02em;padding:3px 5px;border-radius:3px;white-space:nowrap;display:inline-block;vertical-align:1px}
+.est{background:#40371a;color:var(--gold)}.op{background:#2b3c58;color:#c5d7f7}.conf{border:1px solid #56717a;color:var(--ink2)}
+sup{line-height:0;font-size:11px}sup a{color:var(--mute);text-decoration:none;padding:0 1px}sup a:hover{color:var(--ink);text-decoration:underline}
+.call{background:var(--panel2);border-radius:8px;padding:22px 24px;margin-top:26px}
+.call h3{margin:0 0 8px;color:var(--teal2)}.call p{color:var(--ink2)}.call p+p{margin-top:10px}
+.tw{overflow-x:auto;border-radius:8px;margin-top:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{background:#17443f;color:var(--ink);font-weight:700}tr.med td{background:var(--panel2);font-weight:700}
+table.txt td{white-space:normal;text-align:left;min-width:135px;vertical-align:top}table.txt th{text-align:left}
+.up{color:#7fdca0}.dn{color:var(--coral)}
+.bars{display:flex;align-items:flex-end;gap:10px;margin-top:22px}
+.bars>div{flex:1;text-align:center;font-size:12.5px;color:var(--mute);min-width:0}
+.bars b{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.bars i{display:block;height:calc(var(--h)*1.5px);background:var(--c,var(--teal));border-radius:4px 4px 0 0;margin-bottom:8px;transform-origin:bottom}
+.bars i.e{background:none;border:2px dashed var(--teal);border-bottom:0}
+.card svg{display:block;width:100%;height:auto;margin-top:16px}
+.card svg text{font:600 13px var(--f);fill:var(--ink);text-anchor:middle}.card svg text.l{font-weight:400;font-size:12.5px;fill:var(--mute)}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter:last-child{border-bottom:0}
+.meter .r{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.meter .r span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter p{font-size:14.5px;color:var(--mute);margin:2px 0 9px}
+.track{height:8px;background:#2a4148;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*1%);background:var(--coral);border-radius:4px;transform-origin:left}
+.track i.a{background:var(--gold)}.track i.g{background:#5fcf8c}
+.ff{margin-top:46px;position:relative}
+.ff .row{display:grid;grid-template-columns:235px 1fr;align-items:center;min-height:54px;font-size:14.5px}
+.ff .row small{display:block;color:var(--mute);font-size:13px}
+.ff .lane{position:relative;height:18px;background:#1b2f35;border-radius:4px;overflow:hidden}
+.ff .lane i{position:absolute;top:0;bottom:0;left:calc(var(--l)*1%);width:calc(var(--w)*1%);background:var(--steel);border-radius:4px}
+.ff .lane i.me{background:var(--teal)}
+.ff .px{position:absolute;top:-10px;bottom:22px;left:235px;right:0;pointer-events:none;z-index:2}
+.ff .px u{position:absolute;left:69.8%;top:0;bottom:0;border-left:2px solid var(--ink);text-decoration:none}
+.ff .px span{position:absolute;top:-23px;left:-28px;font-size:14px;font-weight:700;white-space:nowrap}
+.ff .ax{margin-left:235px;display:flex;justify-content:space-between;font-size:13px;line-height:22px;color:var(--mute)}
+ul.pts{list-style:none}ul.pts li{padding:13px 0;border-top:1px solid var(--line)}ul.pts li:first-child{border-top:0}
+.bull h3{color:#7fdca0}.bear h3{color:var(--coral)}
+.verdict{background:var(--teal);border-radius:10px;padding:44px 40px;margin-top:8px;color:#04201c}
+.verdict b,.verdict h3{color:#04201c}
+.verdict .op{background:#04201c;color:#c9f3ea}.verdict .conf{border-color:#04201c;color:#04201c}
+.verdict .rate{font-size:clamp(80px,17vw,180px);font-stretch:118%;font-weight:800;line-height:.9;letter-spacing:-.055em;margin:16px 0 22px}
+.verdict .line{font-size:22px;line-height:1.38;font-weight:700;letter-spacing:-.01em;max-width:34em;margin-bottom:18px}
+.verdict h3{margin:0 0 6px}
+.verdict .g2{margin-top:28px}.verdict .g2>div{background:#04201c;color:#cfe5e0;padding:20px;border-radius:8px}.verdict .g2 h3{color:var(--teal2)}
+.score{display:flex;gap:28px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.score strong{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.05em}.score small{font-size:28px;color:var(--mute);letter-spacing:0;font-weight:500}
+.score p{flex:1;min-width:250px;color:var(--ink2)}
+.cols{columns:2;column-gap:46px}.cols .meter{break-inside:avoid}.cols .track{margin-top:8px}
+footer{padding:46px 0 70px;font-size:14px;color:var(--mute)}
+footer ol{padding-left:26px;margin:14px 0 26px}footer li{padding:3px 0;overflow-wrap:anywhere}footer p{margin-top:14px}
+footer .end{font-size:16px;color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .bars i,.track i{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .snap button i{transition:background .15s}
+  .js .an:not(.in) .bars i,.js .bars.an:not(.in) i{transform:scaleY(0)}
+  .js .an:not(.in) .track i{transform:scaleX(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:820px){.g3,.g4,.strip,.read{grid-template-columns:1fr 1fr}.cols{columns:1}}
+@media(max-width:640px){
+  section{padding:48px 0}.g2,.g3{grid-template-columns:1fr}.wrap{padding:0 18px}.verdict{padding:30px 20px}
+  .rew{padding:20px 16px}.snap{gap:3px}.snap button{font-size:11px}.snap button span{display:none}
+  .ff .row{grid-template-columns:1fr;padding:8px 0}.ff .px{left:0}.ff .ax{margin-left:0}.ff .lane{margin-top:6px}
+  .bars{gap:6px}.bars b{font-size:12.5px}
+}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.strip dd,.read b{font-size:22px}}
+</style>
+</head>
+<body>
+<nav aria-label="Report sections"><div class="wrap"><a href="#summary">Summary</a><a href="#business">Business</a><a href="#financials">Financials</a><a href="#balance">Balance sheet</a><a href="#valuation">Valuation</a><a href="#governance">Governance</a><a href="#risks">Risks</a><a href="#catalysts">Catalysts</a><a href="#scenarios">Scenarios</a><a href="#cases">Bull and bear</a><a href="#scorecard">Scorecard</a><a href="#verdict">Verdict</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tick">Rubrik, Inc. NYSE: RBRK. Data security and recovery software</div>
+  <h1>Rubrik</h1>
+  <p class="log">Rubrik sells companies a way to turn back the clock after a cyberattack. The business is growing about 32% a year. The share price rose 65% in the 11 trading days to December 30.</p>
+  <p class="asof">Price as of the December 30, 2026 close. Report generated 2026-12-31 (UTC). The live price will have moved: the shares were quoted above $170 before the market opened on December 31.<sup><a href="#s4">4</a></sup></p>
+
+  <div class="rew">
+    <h2>Rewind the share price</h2>
+    <p class="note" style="margin:0">Pick a day or drag the slider. Rubrik published no new results in this period, so the change is in what investors will pay.</p>
+    <div class="snap" id="snap" role="group" aria-label="Daily closing prices, December 14 to 30, 2026">
+      <button type="button" style="--h:58.6" aria-label="December 14, $99.55"><i></i><span>Dec </span>14</button>
+      <button type="button" style="--h:62.8" aria-label="December 15, $106.78"><i></i>15</button>
+      <button type="button" style="--h:66.8" aria-label="December 16, $113.48"><i></i>16</button>
+      <button type="button" style="--h:70.4" aria-label="December 17, $119.68"><i></i>17</button>
+      <button type="button" style="--h:77.2" aria-label="December 18, $131.25"><i></i>18</button>
+      <button type="button" style="--h:82" aria-label="December 21, $139.40"><i></i>21</button>
+      <button type="button" style="--h:82.6" aria-label="December 22, $140.37"><i></i>22</button>
+      <button type="button" style="--h:83.1" aria-label="December 23, $141.25"><i></i>23</button>
+      <button type="button" style="--h:84" aria-label="December 24, $142.82"><i></i>24</button>
+      <button type="button" style="--h:84.5" aria-label="December 28, $143.73"><i></i>28</button>
+      <button type="button" style="--h:87.9" aria-label="December 29, $149.42"><i></i>29</button>
+      <button type="button" class="on" style="--h:96.8" aria-label="December 30, $164.62"><i></i>30</button>
+    </div>
+    <input id="rw" type="range" min="0" max="11" value="11" step="1" aria-label="Rewind to an earlier closing price">
+    <div class="read" aria-live="polite">
+      <div><span id="rd">Close, December 30</span><b id="rp">$164.62</b></div>
+      <div><span>Market cap</span><b id="rm">$34.4B</b></div>
+      <div><span>EV / subscription ARR</span><b id="re">19.0×</b></div>
+      <div><span>Against this report's $109 midpoint <span class="est" style="display:inline-block">EST</span></span><b id="rf">+51%</b></div>
+    </div>
+    <p class="note">Closes from StockAnalysis.<sup><a href="#s4">4</a></sup> Market cap uses 209.17M shares, and enterprise value (EV) subtracts $0.62B of net cash. ARR means annual recurring revenue: the yearly value of active subscriptions, $1.78B at October 31.</p>
+  </div>
+
+  <dl class="strip">
+    <div><dt>Share price</dt><dd>$164.62</dd><small>Up 111% over 52 weeks<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Market cap</dt><dd>$34.4B</dd><small>About $38.9B with options and stock awards <span class="est">EST</span></small></div>
+    <div><dt>Enterprise value</dt><dd>$33.8B</dd><small>20.4× trailing revenue<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>52-week range</dt><dd>$42–$167</dd><small>High set on December 30<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Subscription ARR</dt><dd>$1.78B</dd><small class="up">+32% year over year<sup><a href="#s1">1</a></sup></small></div>
+    <div><dt>Free cash flow, 12 months</dt><dd>$306M</dd><small>18.5% of revenue, before stock pay</small></div>
+    <div><dt>GAAP net loss, 12 months</dt><dd>$239M</dd><small>$1.17 a share<sup><a href="#s4">4</a></sup></small></div>
+    <div><dt>Dividend yield</dt><dd>None</dd><small>Rubrik pays no dividend</small></div>
+  </dl>
+  <p class="adv">This is educational analysis, not personalised financial advice, and the author is not a licensed advisor. <span class="est">EST</span> marks an estimate and <span class="op">OPINION</span> marks a judgment. Fiscal years end on January 31, so FY2027 ends in January 2027. "Last 12 months" runs to October 31, 2026.</p>
+  <p class="adv"><b>Conflict to note:</b> this report was written by Claude, an AI model made by Anthropic. Rubrik builds a product on Claude,<sup><a href="#s1">1</a></sup> and news about attempted intrusions at Anthropic helped drive the December 30 rally.<sup><a href="#s7">7</a></sup></p>
+</div></header>
+
+<main>
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">Rubrik keeps tamper-proof copies of a customer's data, checks them for signs of attack, and restores clean versions when something goes wrong. Customers pay by subscription, which brings in 95% of revenue. Newer products apply the same idea to user identities and AI agents.</p>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull thesis</h3><p>AI makes attacks cheaper and more frequent, so recovery becomes essential spending. Rubrik is outgrowing its listed rival Commvault while margins improve.</p></div>
+    <div class="card bear"><h3>Bear thesis</h3><p>The shares cost 20 times sales, more than double the multiple in January. Growth is slowing, and stock pay is larger than free cash flow.</p></div>
+  </div>
+  <h3>What changed most recently</h3>
+  <ul class="pts sub">
+    <li><b>November 30: strong quarter, cautious guide.</b> Q3 revenue of $461.5M beat the $430.4M analysts expected.<sup><a href="#s8">8</a></sup> Q4 revenue was guided to $456–458M, below Q3.<sup><a href="#s1">1</a></sup></li>
+    <li><b>December 1: shares fell about 13%.</b><sup><a href="#s9">9</a></sup> CIBC cut its rating to Neutral, citing slower growth, and kept a $120 target.<sup><a href="#s10">10</a></sup></li>
+    <li><b>December 15–30: shares rose 65%.</b> Cybersecurity stocks rallied broadly. On December 30, Rubrik gained 10% after an intrusion at Alphabet and reports of attempts at Anthropic.<sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <div class="call"><h3>The price has overtaken the analysts</h3>
+    <p>Of 30 analysts, 29 rate Rubrik a buy or strong buy. Yet their average target is $125, and the highest is $150.<sup><a href="#s5">5</a></sup> Every target is below the current price. Targets often lag a fast rally and may be raised, but no published target yet supports $165.</p></div>
+  <h3>Analysis Complexity Score: 7/10 <span class="op">OPINION</span></h3>
+  <p class="sub">The product is easy to understand. The accounts are harder: a shift to cloud subscriptions distorts revenue growth, and results look very different before and after stock pay.</p>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Most customers sign three-year subscriptions and pay upfront.<sup><a href="#s3">3</a></sup> Cash therefore arrives well before revenue is recognised.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Revenue by line and region"><table>
+    <thead><tr><th>Q3 FY2027</th><th>Revenue</th><th>% of total</th><th>Growth, year over year</th><th>GAAP gross margin</th></tr></thead>
+    <tbody>
+      <tr><td>Subscription</td><td>$439.4M</td><td>95%</td><td class="up">+31%</td><td>81.7%</td></tr>
+      <tr><td>Other, mainly hardware and services</td><td>$22.1M</td><td>5%</td><td class="up">+61%</td><td>23.5%</td></tr>
+      <tr class="hl"><td>Total</td><td>$461.5M</td><td>100%</td><td>+32%</td><td>78.9%</td></tr>
+      <tr><td>Americas</td><td>$319.0M</td><td>69%</td><td class="up">+25%</td><td>Not disclosed</td></tr>
+      <tr><td>Europe, Middle East and Africa</td><td>$112.5M</td><td>24%</td><td rowspan="2" class="up">+50% combined</td><td>Not disclosed</td></tr>
+      <tr><td>Asia-Pacific</td><td>$30.1M</td><td>7%</td><td>Not disclosed</td></tr>
+    </tbody></table></div>
+  <p class="note">From the results release, 10-Q and earnings call;<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s6">6</a></sup> margins by line and shares of total are calculated.</p>
+  <div class="grid g3 mt">
+    <div class="card"><h3>Data protection</h3><p>The core business covers company data centers, cloud systems and apps such as Microsoft 365. Cloud ARR is $1.59B, up 36%, or 89% of subscription ARR.<sup><a href="#s1">1</a></sup></p></div>
+    <div class="card"><h3>Identity recovery</h3><p>Restores login systems such as Active Directory and Okta after an attack. Management calls it one of the fastest-growing lines but gives no ARR figure.<sup><a href="#s6">6</a></sup></p></div>
+    <div class="card"><h3>Rubrik Agent Cloud</h3><p>Monitors AI agents and reverses their mistakes. The CFO described its likely FY2028 contribution as "pretty minimal".<sup><a href="#s11">11</a></sup></p></div>
+  </div>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Subscription ARR at period end, $M</h3><div class="bars"><div><b>784</b><i style="--h:41"></i>FY24</div><div><b>1,093</b><i style="--h:57"></i>FY25</div><div><b>1,462</b><i style="--h:77"></i>FY26</div><div><b>1,779</b><i style="--h:94"></i>Oct 26</div><div><b>1,902</b><i class="e" style="--h:100"></i>FY27 guide</div></div><p class="note">Company filings and guidance midpoint.<sup><a href="#s1">1</a>,<a href="#s3">3</a></sup> <span class="est">EST</span></p></div>
+    <div class="card"><h3>New subscription ARR added each quarter, $M</h3><div class="bars"><div><b>115</b><i style="--h:93"></i>Q4 26</div><div><b>103</b><i style="--h:84"></i>Q1 27</div><div><b>96</b><i style="--h:78"></i>Q2 27</div><div><b>118</b><i style="--h:96"></i>Q3 27</div><div><b>123</b><i class="e" style="--h:100"></i>Q4 implied</div></div><p class="note">Company figures;<sup><a href="#s6">6</a>,<a href="#s12">12</a>,<a href="#s13">13</a>,<a href="#s14">14</a></sup> Q4 is guidance minus the October balance. <span class="est">EST</span></p></div>
+  </div>
+  <p class="sub"><b>Growth is guided to slow.</b> Q3 additions were 25% higher than a year earlier. The Q4 guide implies only 5–9% growth over last year's $115M. Rubrik usually guides cautiously, so a beat is likely, but the direction matters at this price.</p>
+  <h3>Unit economics</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Unit economics table"><table class="txt">
+    <thead><tr><th>Measure</th><th>Latest</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Net revenue retention</td><td>About 119%<sup><a href="#s6">6</a></sup></td><td>Existing customers spend 19% more after a year. It was above 120% in January,<sup><a href="#s3">3</a></sup> and the CFO expects further moderation.<sup><a href="#s11">11</a></sup></td></tr>
+      <tr><td>Customers above $100,000 of ARR</td><td>3,206, up 22%<sup><a href="#s1">1</a></sup></td><td>They provide 89% of ARR,<sup><a href="#s6">6</a></sup> or about $494,000 each <span class="est">EST</span>.</td></tr>
+      <tr><td>ARR contribution margin</td><td>16.4%, up from 10.3%<sup><a href="#s1">1</a></sup></td><td>Rubrik's preferred profit measure. It excludes stock pay.</td></tr>
+      <tr><td>Sales and marketing per $1 of new ARR</td><td>$2.02 over nine months</td><td>Growth is still expensive to win. Includes stock pay. Calculated.</td></tr>
+      <tr><td>Contracted future revenue</td><td>$2.70B, 54% due within 12 months<sup><a href="#s2">2</a></sup></td><td>Good visibility into next year.</td></tr>
+      <tr><td>Revenue per employee</td><td>$435,000<sup><a href="#s4">4</a></sup></td><td>Based on January headcount of 3,797, so somewhat overstated.</td></tr>
+      <tr><td>Customer acquisition payback, churn</td><td>Information not publicly available</td><td>Neither was found in the filings read.</td></tr>
+    </tbody></table></div>
+  <p class="sub"><b>Do economics improve with scale?</b> Yes for operating costs: GAAP operating loss narrowed from 22% of revenue to 13% in a year. Not yet for gross margin, which slipped as cloud hosting and hardware costs grew. <span class="conf">Confidence: High</span></p>
+  <h3>Competition</h3>
+  <p class="sub">Gartner's June 2026 ranking put Cohesity, Commvault, Rubrik and Veeam close together as leaders.<sup><a href="#s15">15</a></sup> Commvault's subscription ARR is $1.10B, up 20%.<sup><a href="#s16">16</a></sup> Veeam, which is private, claims more than $2.1B of ARR.<sup><a href="#s17">17</a></sup> Definitions differ, so these figures are only roughly comparable.</p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Revenue has more than tripled since FY2022 and free cash flow has turned positive. GAAP losses have narrowed but not disappeared.</p>
+  <div class="grid g3 an">
+    <div class="card"><h3>Revenue, $M</h3><div class="bars" style="gap:6px"><div><b>506</b><i style="--h:31"></i>FY22</div><div><b>600</b><i style="--h:36"></i>FY23</div><div><b>628</b><i style="--h:38"></i>FY24</div><div><b>887</b><i style="--h:54"></i>FY25</div><div><b>1,316</b><i style="--h:80"></i>FY26</div><div><b>1,654</b><i style="--h:100"></i>12 mo</div></div></div>
+    <div class="card"><h3>GAAP loss per share, $</h3><div class="bars" style="gap:6px;--c:var(--coral)"><div><b>4.85</b><i style="--h:65"></i>FY22</div><div><b>4.66</b><i style="--h:62"></i>FY23</div><div><b>5.84</b><i style="--h:78"></i>FY24</div><div><b>7.48</b><i style="--h:100"></i>FY25</div><div><b>1.78</b><i style="--h:24"></i>FY26</div><div><b>1.17</b><i style="--h:16"></i>12 mo</div></div></div>
+    <div class="card"><h3>Free cash flow, $M</h3>
+      <svg viewBox="0 0 300 214" role="img" aria-label="Free cash flow in millions: FY22 minus 98, FY23 minus 6, FY24 minus 25, FY25 22, FY26 238, last 12 months 306">
+        <line x1="0" x2="300" y1="140" y2="140" stroke="#56717a"/>
+        <g fill="#ff8a73"><path d="M4 140h40v29a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/><rect x="54" y="140" width="40" height="2"/><path d="M104 140h40v4a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/></g>
+        <g fill="#2bb8a3"><path d="M154 140v-4a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4z"/><path d="M204 140v-85a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v85z"/><path d="M254 140v-110a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v110z"/></g>
+        <text x="24" y="132">−98</text><text x="74" y="132">−6</text><text x="124" y="132">−25</text><text x="174" y="124">22</text><text x="224" y="43">238</text><text x="274" y="18">306</text>
+        <text class="l" x="24" y="206">FY22</text><text class="l" x="74" y="206">FY23</text><text class="l" x="124" y="206">FY24</text><text class="l" x="174" y="206">FY25</text><text class="l" x="224" y="206">FY26</text><text class="l" x="274" y="206">12 mo</text>
+      </svg></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Five-year financial table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026</th><th>Last 12 months</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>506.2</td><td>599.8</td><td>627.9</td><td>886.5</td><td>1,316.2</td><td>1,653.5</td></tr>
+      <tr><td>Revenue growth</td><td>30.5%</td><td>18.5%</td><td>4.7%</td><td>41.2%</td><td>48.5%</td><td>38.2%</td></tr>
+      <tr><td>Gross profit</td><td>353.2</td><td>417.8</td><td>482.9</td><td>620.8</td><td>1,054.3</td><td>1,319.0</td></tr>
+      <tr><td>Operating loss</td><td>−249.8</td><td>−261.6</td><td>−306.5</td><td>−1,134.0</td><td>−345.4</td><td>−265.3</td></tr>
+      <tr><td>Net loss</td><td>−254.4</td><td>−277.8</td><td>−354.2</td><td>−1,154.8</td><td>−348.8</td><td>−239.3</td></tr>
+      <tr><td>GAAP EPS</td><td>−$4.85</td><td>−$4.66</td><td>−$5.84</td><td>−$7.48</td><td>−$1.78</td><td>−$1.17</td></tr>
+      <tr><td>Free cash flow</td><td>−97.8*</td><td>−5.7*</td><td>−24.5</td><td>21.6</td><td>237.8</td><td>305.6</td></tr>
+      <tr><td>Stock-based pay</td><td>45.1</td><td>7.0</td><td>5.7</td><td>913.9</td><td>329.4</td><td>366.0</td></tr>
+      <tr><td>Gross margin</td><td>69.8%</td><td>69.7%</td><td>76.9%</td><td>70.0%</td><td>80.1%</td><td>79.8%</td></tr>
+      <tr><td>Operating margin</td><td>−49.4%</td><td>−43.6%</td><td>−48.8%</td><td>−127.9%</td><td>−26.2%</td><td>−16.0%</td></tr>
+      <tr><td>Net margin</td><td>−50.3%</td><td>−46.3%</td><td>−56.4%</td><td>−130.3%</td><td>−26.5%</td><td>−14.5%</td></tr>
+      <tr><td>Free cash flow margin</td><td>−19.3%</td><td>−1.0%</td><td>−3.9%</td><td>2.4%</td><td>18.1%</td><td>18.5%</td></tr>
+    </tbody></table></div>
+  <p class="note">FY2024–26 from the 10-K,<sup><a href="#s3">3</a></sup> earlier years from StockAnalysis.<sup><a href="#s18">18</a></sup> Last 12 months is calculated from the 10-K and Q3 release. Free cash flow follows Rubrik's definition, after capitalised software. *FY2022–23 are before that cost, so slightly flattering. StockAnalysis uses that looser basis throughout and shows $324.7M for the last 12 months. FY2025 losses include stock awards that vested at the April 2024 IPO.</p>
+  <div class="grid g4 mt">
+    <div class="card"><p class="k">Revenue CAGR, FY22–26</p><div class="big">27.0%</div></div>
+    <div class="card"><p class="k">Subscription ARR CAGR, FY24–26</p><div class="big">36.6%</div></div>
+    <div class="card"><p class="k">Return on invested capital</p><div class="big">−25.8%</div><p>12 months<sup><a href="#s4">4</a></sup></p></div>
+    <div class="card"><p class="k">EPS and cash flow CAGR, ROE</p><div class="big">n/m</div><p>Losses and negative equity make these meaningless</p></div>
+  </div>
+  <h3>Latest reported quarter: Q3 FY2027, to October 31, 2026</h3>
+  <div class="tw" tabindex="0" role="region" aria-label="Third quarter results table"><table>
+    <thead><tr><th>$ millions, except EPS</th><th>Q3 FY27</th><th>Q2 FY27</th><th>Quarter change</th><th>Q3 FY26</th><th>Year change</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>461.5</td><td>427.3</td><td class="up">+8.0%</td><td>350.2</td><td class="up">+31.8%</td></tr>
+      <tr><td>Subscription revenue</td><td>439.4</td><td>407.2</td><td class="up">+7.9%</td><td>336.4</td><td class="up">+30.6%</td></tr>
+      <tr><td>Gross margin, GAAP</td><td>78.9%</td><td>78.4%</td><td class="up">+0.5 pts</td><td>80.5%</td><td class="dn">−1.6 pts</td></tr>
+      <tr><td>Operating loss, GAAP</td><td>−58.4</td><td>Not found</td><td></td><td>−75.5</td><td class="up">Narrowed 23%</td></tr>
+      <tr><td>Operating income, adjusted</td><td>52.7</td><td>Not found</td><td></td><td>10.1</td><td class="up">5.2×</td></tr>
+      <tr><td>EPS, GAAP</td><td>−$0.23</td><td>−$0.30</td><td class="up">+$0.07</td><td>−$0.32</td><td class="up">+$0.09</td></tr>
+      <tr><td>Diluted EPS, adjusted</td><td>$0.27</td><td>$0.20</td><td class="up">+35%</td><td>$0.10</td><td class="up">+170%</td></tr>
+      <tr><td>Free cash flow</td><td>96.3</td><td>65.7</td><td class="up">+46.5%</td><td>76.9</td><td class="up">+25.2%</td></tr>
+    </tbody></table></div>
+  <p class="note">From the Q3 and Q2 results releases;<sup><a href="#s1">1</a>,<a href="#s14">14</a></sup> changes are calculated.</p>
+  <div class="grid g3 mt">
+    <div class="card bull"><h3>What beat</h3><p>Revenue topped consensus by 7%, and adjusted EPS of $0.27 beat an $0.08 estimate.<sup><a href="#s8">8</a></sup> Full-year guidance rose on every measure.</p></div>
+    <div class="card bear"><h3>What disappointed</h3><p>Net retention slipped below 120%, gross margin fell from a year ago, and Q4 revenue is guided lower than Q3.</p></div>
+    <div class="card"><h3>What guidance says</h3><p>FY2027 revenue of $1.732–1.734B, ARR of $1.900–1.904B, adjusted EPS of $0.70–0.72 and free cash flow of $332–342M.<sup><a href="#s1">1</a></sup></p></div>
+  </div>
+  <div class="call"><h3>Why revenue is a noisy guide here</h3>
+    <p>When older customers moved to the cloud, Rubrik owed them credits. Using those credits added $24.5M to revenue a year ago but only $5.1M in Q3. Without them, revenue grew 40%.<sup><a href="#s1">1</a></sup></p>
+    <p>The Q4 dip has three stated causes: ending direct hardware sales in Asia-Pacific, lower revenue from the privately hosted product, and fewer credits.<sup><a href="#s11">11</a></sup> Reported revenue should also grow a few points slower than ARR in FY2028.<sup><a href="#s6">6</a></sup> This report treats ARR as the more reliable growth measure.</p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <p class="lede">Liquidity is strong and the debt carries no interest. The real cost to shareholders is the steady issue of new shares.</p>
+  <div class="grid g4">
+    <div class="card"><p class="k">Cash and short-term investments</p><div class="big">$1.78B</div><p>October 31, 2026</p></div>
+    <div class="card"><p class="k">Total debt</p><div class="big">$1.15B</div><p>0% convertible notes due 2030</p></div>
+    <div class="card"><p class="k">Net cash</p><div class="big">$0.62B</div><p>$2.99 a share<sup><a href="#s4">4</a></sup></p></div>
+    <div class="card"><p class="k">Interest coverage</p><div class="big">n/m</div><p>GAAP operating loss, but interest income of $17M a quarter exceeds the $1M expense</p></div>
+  </div>
+  <p class="note">From the results release and 10-Q.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup> Shareholders' equity is −$507M, partly because $1.99B of customer prepayments counts as a liability. The current ratio is 1.59.<sup><a href="#s4">4</a></sup></p>
+  <div class="grid g2 an mt">
+    <div class="card"><h3>Shares outstanding, millions</h3><div class="bars" style="--c:var(--steel)"><div><b>189.8</b><i style="--h:91"></i>Jan 25</div><div><b>202.2</b><i style="--h:97"></i>Jan 26</div><div><b>209.2</b><i style="--h:100"></i>Oct 26</div></div><p class="note">StockAnalysis.<sup><a href="#s18">18</a></sup> The count is up 5.9% in a year. Pre-IPO counts are not comparable.</p></div>
+    <div class="card"><h3>Stock pay against free cash flow, last 12 months, $M</h3><div class="bars"><div><b>366</b><i style="--h:100;--c:var(--coral);background:var(--coral)"></i>Stock-based pay</div><div><b>306</b><i style="--h:84"></i>Free cash flow</div></div><p class="note">If staff were paid that amount in cash, free cash flow would be about −$60M. Calculated.</p></div>
+  </div>
+  <div class="call"><h3>How much dilution is still to come</h3>
+    <p>Another 19.9M stock awards and 8.4M options are outstanding.<sup><a href="#s2">2</a></sup> Counting them, the company is worth about $38.9B at this price, 13% more than the headline market cap <span class="est">EST</span>.</p>
+    <p>The notes convert into 9.2M shares at about $124.76, so they are now worth more as stock than as debt. Rubrik bought protection that offsets this dilution up to a share price of $175.10.<sup><a href="#s19">19</a></sup> The shares are now close to that limit.</p></div>
+  <p class="sub"><b>Buybacks:</b> none, and no authorisation was found. Rubrik did spend $136.7M in nine months on employee taxes when awards vested, which limits share issuance.<sup><a href="#s1">1</a></sup> <b>Dividend:</b> none, so there is no payout ratio.</p>
+  <h3>Financial Strength Score: 7/10 <span class="op">OPINION</span></h3>
+  <p class="sub">Net cash, interest-free debt and growing cash flow make funding risk low. Continued GAAP losses and negative equity cost it three points. <span class="conf">Confidence: High</span></p>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">Rubrik trades 50% above the median security and data peer on trailing sales, and at about three times the multiple of Commvault, its closest listed rival.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Peer valuation table"><table>
+    <thead><tr><th>Company</th><th>Market cap</th><th>Revenue growth</th><th>Gross margin</th><th>EV / Revenue</th><th>Forward P/S</th><th>EV / EBITDA</th><th>Forward P/E</th><th>FCF yield</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>Rubrik</td><td>$34.4B</td><td>38.2%</td><td>79.8%</td><td>20.4×</td><td>17.3×</td><td>Loss</td><td>219.7×</td><td>0.9%</td></tr>
+      <tr><td>Commvault</td><td>$8.1B</td><td>14.3%</td><td>81.3%</td><td>6.5×</td><td>5.9×</td><td>58.5×</td><td>34.7×</td><td>3.2%</td></tr>
+      <tr><td>NetApp</td><td>$40.3B</td><td>20.3%</td><td>69.0%</td><td>4.9×</td><td>4.2×</td><td>17.6×</td><td>17.6×</td><td>4.8%</td></tr>
+      <tr><td>SentinelOne</td><td>$13.7B</td><td>20.8%</td><td>72.3%</td><td>11.6×</td><td>10.0×</td><td>Loss</td><td>87.9×</td><td>0.5%</td></tr>
+      <tr><td>Zscaler</td><td>$50.0B</td><td>24.0%</td><td>77.0%</td><td>13.6×</td><td>12.2×</td><td>779×</td><td>59.6×</td><td>1.7%</td></tr>
+      <tr><td>Palo Alto Networks</td><td>$429B</td><td>30.3%</td><td>69.0%</td><td>34.5×</td><td>28.5×</td><td>264×</td><td>119.2×</td><td>1.0%</td></tr>
+      <tr><td>CrowdStrike</td><td>$280B</td><td>25.9%</td><td>75.4%</td><td>48.0×</td><td>39.3×</td><td>1,438×</td><td>176.3×</td><td>0.6%</td></tr>
+      <tr><td>Cloudflare</td><td>$149B</td><td>35.7%</td><td>71.9%</td><td>54.5×</td><td>39.2×</td><td>Loss</td><td>228.3×</td><td>0.2%</td></tr>
+      <tr class="med"><td>Peer median</td><td></td><td>24.0%</td><td>72.3%</td><td>13.6×</td><td>12.2×</td><td>264×</td><td>87.9×</td><td>1.0%</td></tr>
+      <tr><td>Rubrik vs median</td><td></td><td>+14 pts</td><td>+7 pts</td><td>+50%</td><td>+42%</td><td>n/m</td><td>+150%</td><td>−0.1 pts</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis, December 30, 2026 closes;<sup><a href="#s4">4</a>,<a href="#s20">20</a></sup> medians and differences are calculated. Trailing P/E is omitted because Rubrik and three peers report losses.</p>
+  <p class="sub"><b>Which peers matter?</b> Bulls compare Rubrik with CrowdStrike and Palo Alto, which cost far more. Those companies are much larger and have wider product ranges. Commvault sells the same thing as Rubrik and earns similar gross margins, though it grows at half the pace. The whole group is also expensive after the December rally, so a peer comparison cannot show whether the sector is priced sensibly.</p>
+  <h3>Against its own history</h3>
+  <div class="card an"><h3>EV / trailing revenue</h3><div class="bars" style="--c:var(--steel);max-width:560px"><div><b>15.0×</b><i style="--h:73"></i>Jan 2025</div><div><b>8.2×</b><i style="--h:40"></i>Jan 2026</div><div><b>12.2×</b><i style="--h:60"></i>Dec 14</div><div><b>20.4×</b><i style="--h:100;background:var(--teal)"></i>Dec 30</div></div><p class="note">StockAnalysis;<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup> December 14 is calculated. The listed history covers under three years. GuruFocus puts the median price-to-sales ratio at about 12.1×.<sup><a href="#s21">21</a></sup></p></div>
+
+  <h3>Price against fair-value ranges <span class="est">EST</span></h3>
+  <div class="ff">
+    <div class="px" aria-hidden="true"><u><span>$164.62</span></u></div>
+    <div class="row"><div>52-week range<small>$42–$167</small></div><div class="lane"><i style="--l:8.6;--w:62.5"></i></div></div>
+    <div class="row"><div>This report: FY2028 sales<small>$72–$158, midpoint $109</small></div><div class="lane"><i class="me" style="--l:23.5;--w:43"></i></div></div>
+    <div class="row"><div>This report: long-term cash flow<small>$53–$142, midpoint $91</small></div><div class="lane"><i class="me" style="--l:14;--w:44.5"></i></div></div>
+    <div class="row"><div>Analyst targets<small>$110–$150, average $125</small></div><div class="lane"><i style="--l:42.5;--w:20"></i></div></div>
+    <div class="ax"><span>$25</span><span>$75</span><span>$125</span><span>$175</span><span>$225</span></div>
+  </div>
+  <div class="tw" tabindex="0" role="region" aria-label="Fair value assumptions table"><table>
+    <thead><tr><th>Method</th><th>Low</th><th>Middle</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>FY2028 revenue (middle is consensus)</td><td>$2.05B</td><td>$2.10B</td><td>$2.16B</td></tr>
+      <tr><td>EV / revenue applied</td><td>8×</td><td>12×</td><td>17×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$72</td><td>$109</td><td>$158</td></tr>
+      <tr><td>FY2032 revenue</td><td>$3.5B</td><td>$4.2B</td><td>$5.3B</td></tr>
+      <tr><td>Average yearly growth, FY2028–32</td><td>14%</td><td>19%</td><td>25%</td></tr>
+      <tr><td>Free cash flow margin</td><td>26%</td><td>30%</td><td>33%</td></tr>
+      <tr><td>EV / free cash flow, then discounted 5 years at 11%</td><td>22×</td><td>28×</td><td>32×</td></tr>
+      <tr class="hl"><td>Value per share</td><td>$53</td><td>$91</td><td>$142</td></tr>
+    </tbody></table></div>
+  <p class="note">The FY2028 revenue range is from published consensus data.<sup><a href="#s5">5</a>,<a href="#s22">22</a></sup> Multiples, later growth, margins and the discount rate are the author's assumptions. Both methods add $0.6B of net cash and divide by 236M diluted shares. The second assumes cash earned before FY2032 is used up offsetting new share awards. <span class="conf">Confidence: Low to Medium</span></p>
+  <h3>Outside estimates</h3>
+  <p class="sub">Simply Wall St's cash flow model gave $136.69 on December 21, while the most-followed reader estimate on the same site was $105.75.<sup><a href="#s23">23</a></sup> Both are below today's price. FY2028 consensus also varies by source: adjusted EPS is $0.87 at StockAnalysis<sup><a href="#s5">5</a></sup> and $0.77 at Yahoo, and revenue is $2.10B against $2.05B.<sup><a href="#s22">22</a></sup> This report uses the higher StockAnalysis set, which is kinder to the shares.</p>
+  <div class="call"><h3>What has to be true at $165?</h3><p>Suppose a buyer wants 11% a year for five years, and Rubrik then trades at 28 times free cash flow. It would need about $2.3B of free cash flow in FY2032, more than seven times today's level. Even at a 33% margin that takes $7.0B of revenue, or 35% growth in each of the four years after FY2028 <span class="est">EST</span>. Analysts expect 21% growth in FY2028.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <p class="lede">The founders still run Rubrik and have built it well. Outside shareholders have little say.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Governance table"><table class="txt">
+    <thead><tr><th>Area</th><th>Facts</th></tr></thead>
+    <tbody>
+      <tr><td>Chief executive</td><td>Bipul Sinha, co-founder, who is also chairman.</td></tr>
+      <tr><td>Other leaders</td><td>Arvind Nithrakashyap, co-founder and director. Kiran Choudary, chief financial officer.</td></tr>
+      <tr><td>Board</td><td>Eight directors, six marked independent. John Thompson is lead independent director. Terms are staggered over three years.</td></tr>
+      <tr><td>Voting structure</td><td>Class A shares carry one vote and Class B shares carry 20.</td></tr>
+      <tr><td>Voting power, March 2026</td><td>Sinha 25.2%, co-founder Arvind Jain 21.1%, Nithrakashyap 19.7%, Lightspeed 18.0%. Directors and officers together hold 46.2%.</td></tr>
+      <tr><td>CEO pay</td><td>$1.8M in FY2026. The year before was $140.0M, almost all from an option award tied to share-price goals.</td></tr>
+      <tr><td>Remaining CEO incentive</td><td>4.7M options were still unearned in January, with an exercise price of $32. The highest price hurdle is reportedly about $243.</td></tr>
+      <tr><td>Related-party deal</td><td>Rubrik bought Predibase in 2025 for a reported $109.1M. Holders linked to Greylock, where director Asheem Chandna is a partner, reportedly received $33.8M of shares.</td></tr>
+      <tr><td>Recent insider sales</td><td>Entities linked to Lightspeed sold at about $120 on December 4 and $110 on December 9. Director Yvonne Wassenaar sells under a pre-arranged plan.<sup><a href="#s24">24</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="note">From the 2026 proxy statement unless noted.<sup><a href="#s25">25</a></sup> The price hurdle and Predibase figures come from an automated summary of the filing. Lightspeed has since distributed shares, so its voting power is probably lower now.</p>
+  <h3>Capital-allocation record</h3>
+  <p class="sub">Rubrik has favoured internal investment and small acquisitions, including two in June 2026 for $27.2M combined.<sup><a href="#s2">2</a></sup> Raising $1.15B at 0% interest was well timed. Moving customers to the cloud also worked, even though it depressed reported growth for years. The weak point is stock pay, at 22% of revenue.</p>
+  <h3>Governance Score: 5/10 <span class="op">OPINION</span></h3>
+  <p class="sub">A majority-independent board and a lead director help. Twenty-vote shares, staggered terms, a combined chair and CEO, and a deal involving a director's firm all weigh against it. <span class="conf">Confidence: Medium</span></p>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity, where 10 is most severe. Scores are the author's judgment. <span class="op">OPINION</span></p>
+  <div class="an">
+    <div class="meter"><div class="r"><span>Valuation</span><span>10/10</span></div><p>A return to the December 14 multiple would cut the shares by about 40% with no change in the business.</p><div class="track"><i style="--w:100"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth slowdown and execution</span><span>8/10</span></div><p>ARR growth has eased from 39% in FY2025 to 32%, and FY2027 guidance implies about 30%.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Sentiment and macro</span><span>8/10</span></div><p>The rally rests on sector news. The shares fell about 13% in a day on a strong quarter just weeks earlier.</p><div class="track"><i style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competition</span><span>7/10</span></div><p>Veeam, Cohesity and Commvault are all rated leaders, and larger security vendors could add recovery tools.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Dilution</span><span>7/10</span></div><p>Shares outstanding rose 5.9% in a year, and stock pay exceeds free cash flow.</p><div class="track"><i style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Sales channel concentration</span><span>6/10</span></div><p>Three distributors handled 64% of Q3 revenue.<sup><a href="#s2">2</a></sup> They resell to many end customers, which softens the risk.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Security failure at Rubrik (company-specific)</span><span>6/10</span></div><p>The product is trust. A breach of its own systems or a failed recovery would do outsized damage.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance and founder control</span><span>6/10</span></div><p>A few holders control most votes, so outside shareholders cannot force change.</p><div class="track"><i class="a" style="--w:60"></i></div></div>
+    <div class="meter"><div class="r"><span>Technology disruption</span><span>5/10</span></div><p>Cloud providers could build in stronger recovery, or AI could make backup software easier to copy.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Gross margin and costs</span><span>5/10</span></div><p>Adjusted gross margin fell to 81.2% from 82.8%. Management's long-term range of 77–82% allows for further decline.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Key person</span><span>5/10</span></div><p>Sinha is chairman, CEO and the largest voter.</p><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Hardware supply</span><span>4/10</span></div><p>Appliances use Super Micro servers. The supply agreement ran to November 2026 and renews yearly.<sup><a href="#s3">3</a></sup> Its renewal was not confirmed.</p><div class="track"><i class="a" style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Regulatory and legal</span><span>4/10</span></div><p>The 10-K reportedly says a 2023 US Justice Department subpoena remains open.<sup><a href="#s3">3</a></sup> Rubrik expects no material loss from current claims.<sup><a href="#s2">2</a></sup></p><div class="track"><i class="a" style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Balance sheet</span><span>2/10</span></div><p>Cash exceeds debt, and no notes mature until 2030.</p><div class="track"><i class="g" style="--w:20"></i></div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Catalyst table"><table class="txt">
+    <thead><tr><th>When</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>January 2027</td><td>Analyst target changes</td><td>Analysts must raise targets or lower ratings, because the price has passed all of them.</td></tr>
+      <tr><td>March 2027, date not announced</td><td>Q4 results and FY2028 guidance</td><td>The main test. Look for ARR above $1.904B and the first formal growth outlook for FY2028.</td></tr>
+      <tr><td>Around June 2027 <span class="est">EST</span></td><td>Q1 results and annual meeting</td><td>Shows whether new-ARR growth recovered. The 2026 meeting was on June 3.</td></tr>
+      <tr><td>Any time</td><td>Major cyberattacks</td><td>High-profile incidents lift interest and the share price, though orders take longer to follow.</td></tr>
+      <tr><td>Any time</td><td>Cohesity share listing</td><td>Its CEO has discussed going public.<sup><a href="#s26">26</a></sup> No current filing was found. It would give investors a direct alternative.</td></tr>
+    </tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card bull"><h3>Would confirm the thesis</h3><ul class="pts"><li>Q4 new ARR above $135M</li><li>FY2028 ARR growth guided to 27% or more</li><li>Net retention holds at about 119%</li><li>Agent Cloud or identity ARR is disclosed and material</li></ul></div>
+    <div class="card bear"><h3>Would break the thesis</h3><ul class="pts"><li>New ARR falls year over year</li><li>FY2028 ARR growth guided below 23%</li><li>Net retention drops below 115%</li><li>Stock pay keeps growing faster than free cash flow</li></ul></div>
+  </div>
+  <p class="note">Thresholds are the author's. <span class="op">OPINION</span></p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values about 12 months out, based on FY2029 revenue. They are estimates, not forecasts. <span class="est">EST</span> <span class="conf">Confidence: Low</span></p>
+  <div class="grid g3">
+    <div class="card bear"><h3>Bear: 35% probability</h3><div class="big">$74</div><p class="dn">−55% from $164.62</p><ul class="pts"><li>Revenue of $2.40B at 7 times</li><li>Growth fades to the high teens</li><li>Security stocks lose their AI premium</li></ul></div>
+    <div class="card"><h3>Base: 45% probability</h3><div class="big">$141</div><p class="dn">−14% from $164.62</p><ul class="pts"><li>Revenue of $2.55B at 13 times</li><li>Growth holds just above 20%</li><li>Margins keep improving</li></ul></div>
+    <div class="card bull"><h3>Bull: 20% probability</h3><div class="big">$205</div><p class="up">+25% from $164.62</p><ul class="pts"><li>Revenue of $2.70B at 18 times</li><li>AI threats lift growth to 25%</li><li>Identity and Agent Cloud become sizeable</li></ul></div>
+  </div>
+  <p class="note">Each case adds $1.0B of net cash and divides by 242M diluted shares.</p>
+  <p class="sub">The probability-weighted value is about $130, or 21% below the current price. The bear case loses more than twice what the bull case gains.</p>
+</div></section>
+
+<section id="cases"><div class="wrap">
+  <h2>Bull and bear cases</h2>
+  <div class="grid g2">
+    <div class="card bull"><h3>Bull case</h3><ul class="pts">
+      <li><b>Subscription ARR grew 32% to $1.78B.</b> Commvault grew 20% from a smaller base, which suggests Rubrik is gaining share.</li>
+      <li><b>ARR contribution margin rose from 10.3% to 16.4%.</b> Growth is becoming more profitable.</li>
+      <li><b>Customers spending over $100,000 rose 22% to 3,206.</b> Large companies are standardising on the platform.</li>
+      <li><b>Contracted future revenue is $2.70B.</b> That is more than a full year of sales already signed.</li>
+      <li><b>FY2027 revenue guidance rose from about $1.60B in March to $1.73B.</b> Management has tended to promise less than it delivers.</li>
+      <li><b>Free cash flow reached $306M over 12 months.</b> Rubrik can fund its own growth.</li>
+    </ul></div>
+    <div class="card bear"><h3>Bear case</h3><ul class="pts">
+      <li><b>EV is 20.4 times sales, up from 8.2 in January.</b> Most of the year's gain came from a higher multiple.</li>
+      <li><b>All 30 analysts' targets are at or below $150.</b> Even supporters have not justified this price.</li>
+      <li><b>Q4 guidance implies new-ARR growth of only 5–9%.</b> Slower additions now mean slower revenue later.</li>
+      <li><b>Stock pay was $366M, against $306M of free cash flow.</b> Shareholders are funding the cash flow through dilution.</li>
+      <li><b>Net retention has slipped from above 120% to about 119%.</b> Growth will lean more on costly new customers.</li>
+      <li><b>Agent Cloud's near-term ARR is described as minimal.</b> The AI story is moving the price before it moves sales.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Scores out of 10, where higher is better. For Risk Profile, higher means lower risk. <span class="op">OPINION</span></p>
+  <div class="cols an">
+    <div class="meter"><div class="r"><span>Business Quality</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Competitive Moat</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Management</span><span>8/10</span></div><div class="track"><i class="g" style="--w:80"></i></div></div>
+    <div class="meter"><div class="r"><span>Governance</span><span>5/10</span></div><div class="track"><i class="a" style="--w:50"></i></div></div>
+    <div class="meter"><div class="r"><span>Financial Strength</span><span>7/10</span></div><div class="track"><i class="a" style="--w:70"></i></div></div>
+    <div class="meter"><div class="r"><span>Growth</span><span>9/10</span></div><div class="track"><i class="g" style="--w:90"></i></div></div>
+    <div class="meter"><div class="r"><span>Profitability</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+    <div class="meter"><div class="r"><span>Valuation</span><span>2/10</span></div><div class="track"><i style="--w:20"></i></div></div>
+    <div class="meter"><div class="r"><span>Capital Returns</span><span>3/10</span></div><div class="track"><i style="--w:30"></i></div></div>
+    <div class="meter"><div class="r"><span>Risk Profile</span><span>4/10</span></div><div class="track"><i style="--w:40"></i></div></div>
+  </div>
+  <div class="score"><strong>57<small>/100</small></strong><p>The overall score is the sum of the ten ratings, each weighted equally. Growth, business quality and management lift it. Valuation, capital returns and profitability pull it down.</p></div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <span class="op">OPINION, not advice</span>
+    <div class="rate">Sell</div>
+    <p class="line">Rubrik is a very good business whose share price has run well ahead of its results.</p>
+    <p>This rating is about price, not quality. ARR is growing 32%, margins are improving and the balance sheet is sound. But the current price sits above the top of both fair-value ranges in this report, above all 30 analyst targets, and 21% above what the scenarios support after weighting. The 65% rise since December 14 came with no new results. A price near $110, or proof that ARR can keep growing at close to 30% in FY2028, would move this to Neutral or better. Most analysts still rate the shares a buy. <span class="conf">Confidence: Medium on valuation, Low on timing</span></p>
+    <div class="grid g2">
+      <div><h3>Biggest reason bulls may be right</h3><p>AI-driven attacks could make recovery a board-level priority and speed up growth. CrowdStrike and Palo Alto already trade at much higher multiples, and momentum like this can last.</p></div>
+      <div><h3>Biggest reason bears may be right</h3><p>The price needs about 35% annual growth for years after FY2028, while growth is already slowing. If sentiment simply returns to mid-December levels, holders lose about 40%.</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h3 style="margin-top:0;color:var(--ink)">Sources</h3>
+  <ol>
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/rubrikinc-991pressrelease1.htm">Rubrik Q3 FY2027 results, Form 8-K Exhibit 99.1, November 30, 2026</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/0001943896/000194389626000068/rbrk-20261031.htm">Rubrik Form 10-Q for the quarter ended October 31, 2026</a> (financial statements and Notes 1–12 only)</li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/rbrk-20260131.htm">Rubrik Form 10-K for fiscal 2026</a> (partly read; the Justice Department subpoena is from an automated summary)</li>
+    <li id="s4">StockAnalysis: Rubrik <a href="https://stockanalysis.com/stocks/rbrk/">overview</a>, <a href="https://stockanalysis.com/stocks/rbrk/statistics/">statistics</a> and <a href="https://stockanalysis.com/stocks/rbrk/history/">price history</a>, December 30–31, 2026</li>
+    <li id="s5">StockAnalysis: Rubrik <a href="https://stockanalysis.com/stocks/rbrk/forecast/">forecast</a>, updated December 17, 2026, and <a href="https://stockanalysis.com/stocks/rbrk/financials/ratios/">ratios</a></li>
+    <li id="s6"><a href="https://www.fool.com/earnings/call-transcripts/2026/12/01/rubrik-rbrk-q3-2027-earnings-call-transcript/">Rubrik Q3 FY2027 earnings call transcript, Motley Fool</a> (prepared remarks read; most of the Q&amp;A from an automated summary)</li>
+    <li id="s7"><a href="https://www.fool.com/investing/2026/12/30/why-rubrik-stock-crushed-the-market-on-wednesday/">Motley Fool, December 30, 2026</a> and <a href="https://www.investing.com/news/stock-market-news/why-is-rubrik-stock-surging-today-93CH-5108546">Investing.com, December 31, 2026</a>, on the rally</li>
+    <li id="s8"><a href="https://www.benzinga.com/markets/earnings/26/11/63729656/rubrik-stock-drops-despite-q3-double-beat-driven-by-ai-momentum">Benzinga: Q3 results against estimates, November 30, 2026</a> (search summary)</li>
+    <li id="s9"><a href="https://finance.yahoo.com/markets/stocks/articles/rubrik-stocks-fall-13-01-181217219.html">Yahoo Finance: shares fall on the Q4 outlook, December 1, 2026</a> (search summary). Other reports give falls of up to 15.5% during the day.</li>
+    <li id="s10"><a href="https://www.marketbeat.com/instant-alerts/analyst-rubrik-nyse-rbrk-stock-rating-cut-to-neutral-at-canadian-imperial-bank-of-commerce-2026-12-01/">MarketBeat: CIBC downgrade, December 1, 2026</a> (search summary)</li>
+    <li id="s11"><a href="https://finance.biggo.com/news/US_RBRK_2026-11-30">BigGo Finance: Q3 earnings call report</a></li>
+    <li id="s12"><a href="https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-fourth-quarter-fiscal-year-2026-financial-results">Rubrik Q4 FY2026 results, March 12, 2026</a> (search summary)</li>
+    <li id="s13"><a href="https://ir.rubrik.com/news-events/press-releases/news-details/2026/Rubrik-Reports-First-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx">Rubrik Q1 FY2027 results, June 4, 2026</a> (search summary)</li>
+    <li id="s14"><a href="https://www.storagenewsletter.com/2026/08/28/rubrik-fiscal-2q27-financial-results/">StorageNewsletter: Rubrik Q2 FY2027 results, August 28, 2026</a>. The $96M of new ARR is from a <a href="https://www.benzinga.com/node/61481897">search summary</a>.</li>
+    <li id="s15"><a href="https://www.blocksandfiles.com/data-protection/2026/07/03/veeam-leads-2026-gartner-backup-mq-by-a-whisker/5266085">Blocks and Files on the 2026 Gartner Magic Quadrant</a> (search summary)</li>
+    <li id="s16"><a href="https://www.morningstar.com/news/pr-newswire/20261027ny80900/commvault-announces-second-quarter-fiscal-2027-financial-results">Commvault Q2 FY2027 results, October 27, 2026</a> (search summary)</li>
+    <li id="s17"><a href="https://tech-insider.org/rubrik-vs-veeam-vs-cohesity-2026/">Tech Insider: Rubrik, Veeam and Cohesity compared</a> (search summary; Veeam's figure is unaudited)</li>
+    <li id="s18">StockAnalysis: Rubrik <a href="https://stockanalysis.com/stocks/rbrk/financials/">income statement</a>, <a href="https://stockanalysis.com/stocks/rbrk/financials/cash-flow-statement/">cash flow</a> and <a href="https://stockanalysis.com/stocks/rbrk/financials/balance-sheet/">balance sheet</a></li>
+    <li id="s19"><a href="https://www.sec.gov/Archives/edgar/data/1943896/000119312525140729/d920850dex992.htm">Rubrik convertible note pricing, Form 8-K, June 2025</a> (search summary)</li>
+    <li id="s20">StockAnalysis peer pages: <a href="https://stockanalysis.com/stocks/cvlt/statistics/">Commvault</a>, <a href="https://stockanalysis.com/stocks/ntap/statistics/">NetApp</a>, <a href="https://stockanalysis.com/stocks/s/statistics/">SentinelOne</a>, <a href="https://stockanalysis.com/stocks/zs/statistics/">Zscaler</a>, <a href="https://stockanalysis.com/stocks/panw/statistics/">Palo Alto Networks</a>, <a href="https://stockanalysis.com/stocks/crwd/statistics/">CrowdStrike</a>, <a href="https://stockanalysis.com/stocks/net/statistics/">Cloudflare</a></li>
+    <li id="s21"><a href="https://www.gurufocus.com/news/9274609/rubrik-rbrk-up-40-gf-value-says-overvalued">GuruFocus, December 29, 2026</a> (search summary; page blocked)</li>
+    <li id="s22"><a href="https://finance.yahoo.com/quote/RBRK/analysis/">Yahoo Finance estimates</a> and <a href="https://tickerspark.ai/ticker/rbrk">TickerSpark estimates</a> (search summaries)</li>
+    <li id="s23"><a href="https://simplywall.st/stocks/us/software/nyse-rbrk/rubrik/news/rubrik-rbrk-launched-virtual-vault-is-the-upside-already-pri">Simply Wall St, December 21, 2026</a></li>
+    <li id="s24">Form 4 filings: <a href="https://www.sec.gov/Archives/edgar/data/0001943896/000136605026000014/form4-12072026_101232.xml">December 7</a>, <a href="https://www.sec.gov/Archives/edgar/data/0001943896/000136605026000017/form4-12102026_111252.xml">December 10</a> and <a href="https://www.sec.gov/Archives/edgar/data/0001943896/000170774426000023/form4-10062026_091053.xml">October 6, 2026</a> (search summaries)</li>
+    <li id="s25"><a href="https://www.sec.gov/Archives/edgar/data/1943896/000194389626000034/rbrk-20260415.htm">Rubrik 2026 proxy statement</a> (ownership and pay tables read directly; other sections through an automated summary)</li>
+    <li id="s26"><a href="https://www.cnbc.com/2025/09/04/nvidia-backed-cohesity-eyes-2026-ipo-with-valuation-rivaling-17-billion-rubrik.html">CNBC on Cohesity's IPO plans, September 4, 2025</a> (search summary; may be out of date)</li>
+  </ol>
+  <p><b>Limits of this report.</b> The 10-Q's management discussion and legal section, parts of the 10-K, and the full earnings-call Q&amp;A could not be read. Items marked "search summary" were not checked against the original page. No FY2029 consensus was found, so the scenarios use the author's own revenue assumptions.</p>
+  <p><b>Author's conflict.</b> This report was written by Claude, made by Anthropic. Rubrik uses Claude in a product. The report relies only on public sources.</p>
+  <p>Report type: stock. Generated: 2026-12-31 (UTC). Prompt version: 818bc71. The author is not a licensed financial advisor.</p>
+  <p class="end">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var D=[['14',99.55],['15',106.78],['16',113.48],['17',119.68],['18',131.25],['21',139.40],['22',140.37],['23',141.25],['24',142.82],['28',143.73],['29',149.42],['30',164.62]];
+  var $=function(i){return document.getElementById(i);},b=$('snap').querySelectorAll('button'),r=$('rw');
+  function set(i){
+    var p=D[i][1],m=p*209.17/1000,f=Math.round((p/109.3-1)*100);
+    b.forEach(function(e,n){e.classList.toggle('on',n===i);e.setAttribute('aria-pressed',n===i);});
+    r.value=i;r.setAttribute('aria-valuetext','December '+D[i][0]+', $'+p.toFixed(2));
+    $('rd').textContent='Close, December '+D[i][0];$('rp').textContent='$'+p.toFixed(2);
+    $('rm').textContent='$'+m.toFixed(1)+'B';$('re').textContent=((m-0.625)/1.7789).toFixed(1)+'×';
+    $('rf').textContent=(f<0?'−':'+')+Math.abs(f)+'%';
+  }
+  b.forEach(function(e,n){e.addEventListener('click',function(){set(n);});});
+  r.addEventListener('input',function(){set(+r.value);});
+  set(11);
+  var els=document.querySelectorAll('.an');
+  function show(e){e.classList.add('in');}
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.05});
+  els.forEach(function(e){io.observe(e);});
+  addEventListener('beforeprint',function(){els.forEach(show);});
+})();
+</script>
+</body>
+</html>
