@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=mrna; name=MRNA; generated=2026-12-31; prompt=b86cc5c -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderna Stock Analysis · MRNA · December 2026</title>
+<meta name="description">Education-only equity research report on Moderna (Nasdaq: MRNA), generated 2026-12-31.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+:root{
+  --void:#0b1318;--deep:#111c22;--panel:#18272f;--line:#294049;
+  --ink:#eaf2f3;--mute:#a9bdc3;--faint:#7f979f;
+  --red:#ff6b61;--strand:#74c7d4;
+  --pos:#62cf95;--neg:#ff8378;--warn:#e8b850;
+  --mono:'Spline Sans Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--void);color:var(--ink);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--strand)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:clamp(26px,3.7vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+section h3.sub{margin-top:40px}
+.lede{color:var(--mute);max-width:70ch;margin-top:14px}
+.lede strong{color:var(--ink)}
+.note{color:var(--faint);font-size:13.5px;max-width:78ch;margin-top:12px}
+.mono{font-family:var(--mono)}
+sup.c{font-family:var(--mono);font-size:10px;line-height:0;margin-left:2px}
+sup.c a{text-decoration:none;padding:0 1px}
+sup.c a:hover{text-decoration:underline}
+.est,.conf{font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:1px 5px;white-space:nowrap;font-weight:500}
+.est{color:var(--warn);border:1px solid rgba(232,184,80,.45)}
+.conf{color:var(--strand);border:1px solid rgba(116,199,212,.45)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+header.hero{padding:56px 0 52px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+h1{font-size:clamp(46px,9vw,96px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:24px}
+.sub1{color:var(--mute);font-size:19px;max-width:60ch;margin-top:18px}
+.strand{margin-top:36px}
+.strand svg{display:block;width:100%;height:auto}
+.strandkey{font-size:13px;color:var(--faint);margin-top:10px;max-width:78ch}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:30px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.cell{background:var(--deep);padding:17px 16px}
+.cell .v{font-family:var(--mono);font-weight:600;font-size:clamp(17px,2.1vw,22px);letter-spacing:-.02em}
+.cell .k{font-size:13px;color:var(--faint);margin-top:4px;line-height:1.35}
+.cell.hl .v{color:var(--red)}
+
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.big{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.row span:first-child{color:var(--faint)}
+.row span:last-child{font-family:var(--mono);text-align:right}
+.rows{margin-top:10px}
+.key{margin-top:28px;background:var(--panel);border-radius:10px;padding:22px 24px}
+.key h3{color:var(--red)}
+.key p{color:var(--mute);margin-top:8px;max-width:76ch}
+.key strong{color:var(--ink);font-weight:600}
+.score{display:flex;gap:20px;align-items:center;margin-top:28px;background:var(--panel);border-radius:10px;padding:18px 22px}
+.score .n{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--red);white-space:nowrap}
+.score .n small{font-size:15px;color:var(--faint)}
+.score p{color:var(--mute);font-size:15px}
+.score strong{color:var(--ink)}
+
+.tbl{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--deep)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;font-weight:600;color:var(--mute);background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.num{font-family:var(--mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+tr.self td{background:rgba(255,107,97,.10);font-weight:600}
+tr.med td{background:var(--panel);font-weight:600}
+
+.chart{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px 18px 16px}
+.chart h3{font-size:16px}
+.chart .cs{font-size:13px;color:var(--faint);margin-top:2px}
+.plot{display:flex;margin-top:14px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.zone{width:100%;display:flex;flex-direction:column;align-items:center;padding:0 11%}
+.zone.up{justify-content:flex-end;border-bottom:1px solid var(--faint)}
+.col .val{font-family:var(--mono);font-size:11.5px;font-weight:500;line-height:20px;height:20px;white-space:nowrap}
+.col .b{width:100%;max-width:54px;transition:height 1s cubic-bezier(.2,.8,.2,1);background:var(--strand)}
+.up .b{border-radius:4px 4px 0 0}
+.dn .b{border-radius:0 0 4px 4px;background:var(--neg)}
+.col .x{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:7px;white-space:nowrap}
+
+.ranges{margin-top:26px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:22px}
+.rg{display:grid;grid-template-columns:185px 1fr;gap:16px;align-items:center;padding:9px 0}
+.rg .l{font-size:14px;color:var(--mute);line-height:1.35}
+.rg .t{position:relative;height:30px;background:var(--panel);border-radius:4px}
+.rg .s{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#0b1318}
+.rg .p{position:absolute;top:-9px;bottom:-9px;left:64.97%;width:2px;background:#fff}
+.rgaxis{display:grid;grid-template-columns:185px 1fr;gap:16px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.rgaxis div:last-child{display:flex;justify-content:space-between}
+
+.risk{padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 190px;gap:4px 24px;align-items:center}
+.risk:first-child{border-top:none}
+.risk .nm{font-weight:600}
+.risk .why{grid-column:1/2;color:var(--mute);font-size:14.5px}
+.m{display:flex;align-items:center;gap:10px}
+.m .tr{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.m .f{height:100%;border-radius:4px;background:var(--strand);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.m .sc{font-family:var(--mono);font-size:13px;font-weight:600;width:42px;text-align:right}
+
+.col2 h3{padding-bottom:10px}
+.col2 ul{list-style:none}
+.col2 li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.col2 li strong{display:block;color:var(--ink);font-weight:600}
+.scn .prob{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.scn .tgt{font-family:var(--mono);font-size:36px;font-weight:600;letter-spacing:-.03em;margin-top:8px}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:22px}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sl .nm{font-weight:600;font-size:15px}
+.sl .w{grid-column:1/-1;font-size:13.5px;color:var(--faint)}
+.verdict{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:36px 32px}
+.verdict .word{font-size:clamp(56px,11vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--red)}
+.verdict .one{font-size:20px;font-weight:600;margin-top:14px;max-width:46ch;line-height:1.4}
+.verdict p.r{color:var(--mute);margin-top:14px;max-width:74ch}
+.tl{display:grid;grid-template-columns:180px 1fr;gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
+.tl:first-child{border-top:none}
+.tl .d{font-family:var(--mono);font-size:13px;color:var(--strand);padding-top:2px}
+.tl p{color:var(--mute);font-size:15px}
+.tl strong{color:var(--ink)}
+ol.src{margin:20px 0 0 26px;font-size:14px;color:var(--mute);columns:2;column-gap:40px}
+ol.src li{padding:4px 0;break-inside:avoid}
+footer{padding:44px 0 64px;color:var(--mute);font-size:14.5px}
+footer p{max-width:78ch;margin-top:10px}
+footer .final{color:var(--ink);font-weight:600;font-size:16px;margin-top:22px}
+
+@media(max-width:860px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:46px 0}
+  .g2,.g3,.g4,.scgrid{grid-template-columns:1fr}
+  .risk,.tl{grid-template-columns:1fr}
+  .rg,.rgaxis{grid-template-columns:1fr;gap:5px}
+  .rgaxis div:first-child{display:none}
+  .score{flex-direction:column;align-items:flex-start;gap:8px}
+  ol.src{columns:1}
+  .verdict{padding:26px 20px}
+  .col .val{font-size:10px}.col .x{font-size:9.5px}
+  .zone{padding:0 6%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="meta"><span>Nasdaq: MRNA</span><span>Healthcare / biotechnology</span><span>Cambridge, Massachusetts</span><span>Generated 2026-12-31</span></div>
+  <h1>Moderna</h1>
+  <p class="sub1">A vaccine company with $2.5B of sales is now valued at $105B. One melanoma trial made the difference, and most of the price rests on cancers where the drug has not yet been proven.</p>
+
+  <div class="strand">
+    <svg id="strand" viewBox="0 0 1000 96" role="img" aria-label="Illustration of an mRNA strand carrying 34 coding segments"></svg>
+    <p class="strandkey">Illustration: each dose of intismeran, the cancer therapy behind the rally, is one mRNA strand made for one patient. It can encode up to 34 markers found on that person's tumour, drawn here as 34 segments.<sup class="c"><a href="#s16">16</a></sup></p>
+  </div>
+
+  <div class="strip">
+    <div class="cell hl"><div class="v">$259.88</div><div class="k">Price, close of 30 Dec 2026<sup class="c"><a href="#s9">9</a></sup></div></div>
+    <div class="cell"><div class="v">$105.2B</div><div class="k">Market cap<sup class="c"><a href="#s9">9</a></sup></div></div>
+    <div class="cell"><div class="v">$101.4B</div><div class="k">Enterprise value<sup class="c"><a href="#s9">9</a></sup></div></div>
+    <div class="cell"><div class="v">$29.06–282.50</div><div class="k">52-week range<sup class="c"><a href="#s9">9</a></sup></div></div>
+    <div class="cell"><div class="v">None</div><div class="k">Dividend</div></div>
+    <div class="cell"><div class="v">+781%</div><div class="k">Price change in 2026, from $29.49<sup class="c"><a href="#s10">10</a></sup></div></div>
+    <div class="cell"><div class="v">$2.53B</div><div class="k">Revenue, 12 months to Sep 2026<sup class="c"><a href="#s10">10</a></sup></div></div>
+    <div class="cell"><div class="v">+29%</div><div class="k">Q3 2026 revenue growth<sup class="c"><a href="#s1">1</a></sup></div></div>
+    <div class="cell"><div class="v">−$2.79B</div><div class="k">Net loss, 12 months to Sep 2026<sup class="c"><a href="#s10">10</a></sup></div></div>
+    <div class="cell"><div class="v">$7.98B</div><div class="k">Cash and investments, 30 Sep 2026<sup class="c"><a href="#s1">1</a></sup></div></div>
+  </div>
+  <p class="note">The live price will have moved since this was generated. Tags: <span class="est">EST</span> marks this report's estimates or other people's forecasts; <span class="conf">High / Medium / Low</span> is our confidence in a conclusion. Small numbers link to sources. All figures are US dollars.</p>
+</div></header>
+
+<main>
+
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">Moderna designs medicines made of messenger RNA, which instructs the body's cells to make a chosen protein. Nearly all of its revenue today comes from COVID-19 vaccines, sold to US wholesalers and pharmacies and to governments abroad. Its most valuable asset has no sales yet: intismeran, a personalised cancer therapy developed with Merck.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Bull thesis in one line</h3><p>Intismeran cut melanoma recurrence or death by 42% in Phase 3, and could become a standard add-on across several large cancers from 2027.</p></div>
+    <div class="card"><h3 class="neg">Bear thesis in one line</h3><p>The price already assumes success well beyond melanoma, the one cancer with Phase 3 proof and arguably the easiest target for a vaccine.</p></div>
+  </div>
+
+  <h3 class="sub">What changed most recently</h3>
+  <div>
+    <div class="tl"><div class="d">29 December</div><p><strong>Patent appeal won.</strong> A US appeals court reversed a ruling that would have cost Moderna a further $1.3B payment to Arbutus and Genevant. The other side may still seek review.<sup class="c"><a href="#s13">13</a>,<a href="#s14">14</a></sup></p></div>
+    <div class="tl"><div class="d">24 December</div><p><strong>Rare-disease trial succeeded.</strong> mRNA-3927 cut metabolic crises by 54% in 24 patients with propionic acidemia, compared with their own earlier history.<sup class="c"><a href="#s20">20</a></sup></p></div>
+    <div class="tl"><div class="d">22 December</div><p><strong>FDA accepted the melanoma filing.</strong> Priority review sets a target decision date of 28 June 2027.<sup class="c"><a href="#s15">15</a></sup></p></div>
+    <div class="tl"><div class="d">6 November</div><p><strong>Q3 beat expectations.</strong> Revenue was $1.31B against roughly $0.89B expected, and Moderna posted a rare quarterly profit.<sup class="c"><a href="#s1">1</a>,<a href="#s23">23</a></sup></p></div>
+  </div>
+
+  <div class="grid"><div class="chart"><h3>One trial result repriced the company</h3><div class="cs">Closing share price on selected dates, $ (not evenly spaced)<sup class="c"><a href="#s9">9</a>,<a href="#s10">10</a>,<a href="#s17">17</a>,<a href="#s21">21</a>,<a href="#s22">22</a>,<a href="#s24">24</a></sup></div>
+    <div class="plot" data-max="280" data-dec="0" data-hi="2" data-v="29.49,62.96,174.38,142.77,269.00,228.64,259.88" data-x="31 Dec 25,18 Aug,19 Aug,27 Aug,9 Nov,27 Nov,30 Dec"></div>
+    <p class="note">On 19 August, the day of the melanoma result, the shares rose 177% and added almost $45B of market value.</p></div></div>
+
+  <div class="key"><h3>The finding that matters most: today's price needs a drug bigger than Keytruda is now</h3>
+    <p>On our assumptions, $259.88 is fair only if intismeran reaches about <strong>$39B of global sales by 2035</strong>, before any allowance for failure. Merck's Keytruda, one of the best-selling medicines ever, sold $31.7B in 2025.<sup class="c"><a href="#s25">25</a></sup> Changing our main assumptions moves the figure between $29B and $52B. <span class="est">EST</span> <span class="conf">Medium confidence</span></p>
+    <p>The working is in the <a href="#valuation">valuation section</a>.</p></div>
+
+  <div class="score"><div class="n">9<small>/10</small></div><p><strong>Analysis Complexity Score.</strong> Almost all the value depends on trials that have not read out, a price that has not been set, and a manufacturing process that has not run at commercial scale. Past financials say little about any of these.</p></div>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">Moderna has five approved products. COVID vaccines still make up 98% of product sales. Profit margins by product are <strong>not publicly available</strong>.</p>
+  <div class="grid g4">
+    <div class="card"><h3>COVID-19</h3><div class="big">$1,244M</div><p>Q3 product sales</p><div class="rows"><div class="row"><span>Q3 growth</span><span>+28%</span></div><div class="row"><span>Nine months</span><span>$1,680M</span></div></div><p>Spikevax and the newer mNEXSPIKE, now 94% of Moderna's US retail shots.<sup class="c"><a href="#s4">4</a></sup></p></div>
+    <div class="card"><h3>RSV</h3><div class="big">$29M</div><p>Q3 product sales</p><div class="rows"><div class="row"><span>Q3 2025</span><span>$2M</span></div><div class="row"><span>Nine months</span><span>$39M</span></div></div><p>mRESVIA has been approved for some time but has won little of the market.</p></div>
+    <div class="card"><h3>Flu and combination</h3><div class="big">Immaterial</div><p>Q3 product sales</p><div class="rows"><div class="row"><span>US approval</span><span>Aug 2026</span></div><div class="row"><span>Main launch</span><span>2027</span></div></div><p>mFLUSIVA arrived after 2026 contracts were set. A flu/COVID combination is cleared in the EU and Canada, not the US.</p></div>
+    <div class="card"><h3>Oncology</h3><div class="big">$0</div><p>Product sales to date</p><div class="rows"><div class="row"><span>US decision</span><span>28 Jun 2027</span></div><div class="row"><span>Partner</span><span>Merck, 50:50</span></div></div><p>Intismeran is in nine Phase 2 and 3 trials. This is what the market is paying for.</p></div>
+  </div>
+  <p class="note">Sources: 10-Q for product sales,<sup class="c"><a href="#s2">2</a></sup> Q3 release for approvals.<sup class="c"><a href="#s1">1</a></sup></p>
+
+  <h3 class="sub">Where the growth came from</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Product sales by region</th><th class="num">Q3 2026</th><th class="num">Q3 2025</th><th class="num">Growth</th><th class="num">9M 2026</th><th class="num">9M 2025</th><th class="num">Growth</th></tr></thead>
+    <tbody>
+    <tr><td>United States</td><td class="num">$771M</td><td class="num">$782M</td><td class="num neg">−1%</td><td class="num">$914M</td><td class="num">$901M</td><td class="num">+1%</td></tr>
+    <tr><td>Europe</td><td class="num">$314M</td><td class="num">$16M</td><td class="num pos">Up $298M</td><td class="num">$569M</td><td class="num">$16M</td><td class="num pos">Up $553M</td></tr>
+    <tr><td>Rest of world</td><td class="num">$188M</td><td class="num">$175M</td><td class="num">+7%</td><td class="num">$236M</td><td class="num">$255M</td><td class="num neg">−7%</td></tr>
+    <tr class="med"><td>Total product sales</td><td class="num">$1,273M</td><td class="num">$973M</td><td class="num">+31%</td><td class="num">$1,719M</td><td class="num">$1,172M</td><td class="num">+47%</td></tr>
+    </tbody></table></div>
+  <p class="note">10-Q revenue note; growth calculated.<sup class="c"><a href="#s2">2</a></sup></p>
+  <div class="key"><h3>Europe supplied all of this year's growth</h3>
+    <p>Nine-month product sales rose $547M. Europe rose <strong>$553M</strong>, from almost nothing. The US added $13M and the rest of the world fell $19M. The European gain is real and partly covered by multi-year deals, but a market can only be re-entered once. The finance chief told investors not to plan on repeating this year's growth rate.<sup class="c"><a href="#s4">4</a></sup> <span class="conf">High confidence</span></p></div>
+
+  <h3 class="sub">Unit economics</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="num">Figure</th><th>What it says</th></tr></thead>
+    <tbody>
+    <tr><td>Q3 cost of sales, share of revenue</td><td class="num">24%</td><td>Good at peak season; the off-season quarters are far weaker</td></tr>
+    <tr><td>Gross margin, 2026 outlook excluding settlement<sup class="c"><a href="#s4">4</a></sup></td><td class="num">≈65%</td><td>Up from 55% in 2025, and below large drug makers</td></tr>
+    <tr><td>US discounts and returns, Q3<sup class="c"><a href="#s2">2</a></sup></td><td class="num">51% of gross</td><td>Company-wide provisions take half of gross product sales</td></tr>
+    <tr><td>Intismeran share kept by Moderna<sup class="c"><a href="#s4">4</a></sup></td><td class="num">≈60% of price</td><td>Management's estimate of revenue booked: half the economics plus a manufacturing mark-up. Auditors are still reviewing it</td></tr>
+    <tr><td>Intismeran price, cost per patient</td><td class="num">—</td><td>Information not publicly available. BofA assumes $260,000 per patient <span class="est">EST</span><sup class="c"><a href="#s17">17</a></sup></td></tr>
+    <tr><td>Eligible US melanoma patients<sup class="c"><a href="#s4">4</a></sup></td><td class="num">≈22,000 a year</td><td>Useful, but too few to support the valuation alone</td></tr>
+    </tbody></table></div>
+  <p class="lede"><strong>Do economics improve with scale?</strong> For vaccines, yes: plants are largely fixed cost, so margin rises with volume. For intismeran, less so. Each patient needs a separate batch, so growth means adding production lines. Marlborough has one line built and room for six more, and management speaks of tens of thousands of patients a year.<sup class="c"><a href="#s4">4</a></sup> <span class="conf">Medium confidence</span></p>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">Pandemic revenue fell by 90% between 2022 and 2025. The recovery has begun from a low base, and costs still exceed sales by a wide margin.</p>
+  <div class="grid g2">
+    <div class="chart"><h3>Revenue</h3><div class="cs">$ billions; TTM = 12 months to Sep 2026</div><div class="plot" data-max="19.3" data-v="18.5,19.3,6.8,3.2,1.9,2.5" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Quarterly revenue</h3><div class="cs">$ millions; the autumn vaccine season dominates</div><div class="plot" data-max="1313" data-dec="0" data-v="108,142,1016,678,389,145,1313" data-x="1Q25,2Q25,3Q25,4Q25,1Q26,2Q26,3Q26"></div></div>
+    <div class="chart"><h3>Earnings per share</h3><div class="cs">$, diluted</div><div class="plot" data-max="28.3" data-min="-12.3" data-v="28.29,20.12,-12.34,-9.28,-7.26,-7.03" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Free cash flow</h3><div class="cs">$ billions, after capital spending</div><div class="plot" data-max="13.3" data-min="-4.1" data-v="13.3,4.6,-3.8,-4.1,-2.1,-2.0" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">TTM</th></tr></thead>
+    <tbody>
+    <tr><td>Revenue</td><td class="num">18,471</td><td class="num">19,263</td><td class="num">6,848</td><td class="num">3,236</td><td class="num">1,944</td><td class="num">2,525</td></tr>
+    <tr><td>Growth</td><td class="num">—</td><td class="num">4.3%</td><td class="num">−64.5%</td><td class="num">−52.7%</td><td class="num">−39.9%</td><td class="num">13.1%</td></tr>
+    <tr><td>Gross profit</td><td class="num">15,854</td><td class="num">13,847</td><td class="num">2,155</td><td class="num">1,772</td><td class="num">1,076</td><td class="num">707</td></tr>
+    <tr><td>Operating income</td><td class="num">13,296</td><td class="num">9,420</td><td class="num">−4,239</td><td class="num">−3,945</td><td class="num">−3,074</td><td class="num">−2,930</td></tr>
+    <tr><td>Net income</td><td class="num">12,202</td><td class="num">8,362</td><td class="num">−4,714</td><td class="num">−3,561</td><td class="num">−2,822</td><td class="num">−2,789</td></tr>
+    <tr><td>EPS, diluted</td><td class="num">$28.29</td><td class="num">$20.12</td><td class="num">−$12.34</td><td class="num">−$9.28</td><td class="num">−$7.26</td><td class="num">−$7.03</td></tr>
+    <tr><td>Free cash flow</td><td class="num">13,336</td><td class="num">4,581</td><td class="num">−3,825</td><td class="num">−4,055</td><td class="num">−2,065</td><td class="num">−1,970</td></tr>
+    <tr class="med"><td>Gross margin</td><td class="num">85.8%</td><td class="num">71.9%</td><td class="num">31.5%</td><td class="num">54.8%</td><td class="num">55.3%</td><td class="num">28.0%</td></tr>
+    <tr><td>Operating margin</td><td class="num">72.0%</td><td class="num">48.9%</td><td class="num">−61.9%</td><td class="num">−121.9%</td><td class="num">−158.1%</td><td class="num">−116.0%</td></tr>
+    <tr><td>Net margin</td><td class="num">66.1%</td><td class="num">43.4%</td><td class="num">−68.8%</td><td class="num">−110.0%</td><td class="num">−145.2%</td><td class="num">−110.5%</td></tr>
+    <tr><td>FCF margin</td><td class="num">72.2%</td><td class="num">23.8%</td><td class="num">−55.9%</td><td class="num">−125.3%</td><td class="num">−106.2%</td><td class="num">−78.0%</td></tr>
+    </tbody></table></div>
+  <p class="note">Sources: StockAnalysis history,<sup class="c"><a href="#s10">10</a></sup> company releases for 2024 onward.<sup class="c"><a href="#s1">1</a>,<a href="#s3">3</a></sup> Gross profit for 2021–23 is derived from vendor data and agrees with the rounded cost of sales in company filings. The TTM column includes an $878M legal settlement charge booked in Q1 2026.<sup class="c"><a href="#s5">5</a></sup> Without it, gross margin would be about 63% and the operating loss about $2.05B. StockAnalysis shows −$2.04B because it excludes the charge, and its published gross margin (−42%) also deducts research spending.</p>
+  <p class="note">Revenue shrank 43% a year from 2021 to 2025. EPS and FCF growth rates are not meaningful because both turned negative.</p>
+
+  <div class="grid g3">
+    <div class="card"><h3>Return on equity, 2025 <span class="est">EST</span></h3><div class="big">−29%</div><p>Net loss over average equity of $9.8B.</p></div>
+    <div class="card"><h3>Return on invested capital, TTM</h3><div class="big">−36%</div><p>As calculated by StockAnalysis.<sup class="c"><a href="#s9">9</a></sup></p></div>
+    <div class="card"><h3>Revenue per employee, 2025 <span class="est">EST</span></h3><div class="big">$414k</div><p>On about 4,700 staff, down from about 5,800 a year earlier.<sup class="c"><a href="#s8">8</a></sup></p></div>
+  </div>
+
+  <h3 class="sub">Latest quarter: Q3 2026</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">Q3 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2025</th><th class="num">Year on year</th></tr></thead>
+    <tbody>
+    <tr><td>Revenue</td><td class="num">1,313</td><td class="num">145</td><td class="num">1,016</td><td class="num pos">+29%</td></tr>
+    <tr><td>Cost of sales</td><td class="num">318</td><td class="num">93</td><td class="num">207</td><td class="num neg">+54%</td></tr>
+    <tr><td>Research and development</td><td class="num">583</td><td class="num">651</td><td class="num">801</td><td class="num pos">−27%</td></tr>
+    <tr><td>Selling and administration</td><td class="num">282</td><td class="num">216</td><td class="num">268</td><td class="num">+5%</td></tr>
+    <tr><td>Operating income</td><td class="num">130</td><td class="num">−815</td><td class="num">−260</td><td class="num pos">Turned positive</td></tr>
+    <tr><td>Net income</td><td class="num">162</td><td class="num">−782</td><td class="num">−200</td><td class="num pos">Turned positive</td></tr>
+    <tr><td>EPS, diluted</td><td class="num">$0.38</td><td class="num">−$1.97</td><td class="num">−$0.51</td><td class="num pos">+$0.89</td></tr>
+    </tbody></table></div>
+  <p class="note">Company releases.<sup class="c"><a href="#s1">1</a>,<a href="#s6">6</a></sup> Comparing Q3 with Q2 mostly shows the vaccine season, not a trend.</p>
+  <div class="grid g3">
+    <div class="card"><h3 class="pos">What beat</h3><p>Revenue came in about 48% above an $885M consensus. EPS of $0.38 compared with expected losses of $1.10 to $1.28, depending on the provider.<sup class="c"><a href="#s23">23</a></sup></p></div>
+    <div class="card"><h3 class="neg">What disappointed</h3><p>US product sales slipped 1%. A norovirus vaccine trial missed its early-success bar and will not enrol another group this season.<sup class="c"><a href="#s1">1</a></sup></p></div>
+    <div class="card"><h3>What guidance changed</h3><p>2026 revenue growth moved to 15–25% from "up to 10%". Research spending fell to $2.7B from $2.9B. Year-end cash rose to $8.1–8.3B, helped by $2.6B of new convertible notes.<sup class="c"><a href="#s1">1</a></sup></p></div>
+  </div>
+  <div class="key"><h3>The raised guidance still implies a weaker fourth quarter</h3>
+    <p>Growth of 15–25% on $1,944M means $2,236–2,430M for 2026. With $1,847M already booked, Q4 would be <strong>$389–583M</strong>, down 14–43% from $678M a year ago. Management said shipment timing between Q3 and Q4 helped the quarter.<sup class="c"><a href="#s7">7</a></sup> Taking the two quarters together, second-half growth is <strong>about 0–12%</strong>, not 29%. <span class="est">EST</span> <span class="conf">High confidence</span></p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Position at 30 September 2026</h3><div class="rows">
+      <div class="row"><span>Cash and investments</span><span>$7,976M</span></div>
+      <div class="row"><span>Convertible notes</span><span>$2,958M</span></div>
+      <div class="row"><span>Term loan</span><span>$591M</span></div>
+      <div class="row"><span>Total debt including leases</span><span>$4,229M</span></div>
+      <div class="row"><span>Net cash</span><span>$3,747M</span></div>
+      <div class="row"><span>Current ratio</span><span>3.6×</span></div>
+      <div class="row"><span>Equity</span><span>$6,837M</span></div>
+      <div class="row"><span>Interest coverage</span><span>Negative (TTM)</span></div></div>
+      <p>Q3 release and StockAnalysis.<sup class="c"><a href="#s1">1</a>,<a href="#s9">9</a></sup> The release gives no separate interest expense.</p></div>
+    <div class="card"><h3>What the company owes</h3><div class="rows">
+      <div class="row"><span>Convertible coupon</span><span>0%</span></div>
+      <div class="row"><span>Convertible maturity</span><span>1 Mar 2032</span></div>
+      <div class="row"><span>Conversion price</span><span>≈$210.58</span></div>
+      <div class="row"><span>Capped-call ceiling</span><span>$392.62</span></div>
+      <div class="row"><span>Ares credit facility</span><span>$1.5B, to 2031</span></div>
+      <div class="row"><span>Still undrawn</span><span>≈$0.9B</span></div></div>
+      <p>The shares trade above the conversion price, so the notes could become about 14.2M new shares, or 3.5%. <span class="est">EST</span> Capped calls, bought for $329M, are designed to offset that up to $392.62.<sup class="c"><a href="#s18">18</a>,<a href="#s4">4</a></sup></p></div>
+  </div>
+  <p class="lede"><strong>Runway.</strong> Moderna plans cash costs of about $4B in 2027 and $4–4.5B a year through 2030.<sup class="c"><a href="#s4">4</a></sup> Against consensus 2027 revenue of $2.72B,<sup class="c"><a href="#s11">11</a></sup> that is a gap of roughly $1.3–1.5B including capital spending. Year-end cash would cover more than five years at that rate. <span class="est">EST</span> Funding is not a near-term concern. <span class="conf">High confidence</span></p>
+  <p class="lede"><strong>Is the 2028 break-even target still alive?</strong> Sources conflict. Goldman's late-November note says it is.<sup class="c"><a href="#s21">21</a></sup> TIKR argues the higher spending plan effectively drops it.<sup class="c"><a href="#s19">19</a></sup> At the Analyst Day, the finance chief called 2028 the original target and restated no company-wide date in the part of the transcript we could read.<sup class="c"><a href="#s4">4</a></sup> With costs of $4B or more and consensus 2028 revenue near $3.8B,<sup class="c"><a href="#s15">15</a></sup> we would not rely on it. <span class="conf">Medium confidence</span></p>
+
+  <h3 class="sub">Buybacks at the top, rebuilt by new shares</h3>
+  <div class="grid g2">
+    <div class="chart"><h3>Shares outstanding</h3><div class="cs">Millions, year-end; final bar is 30 Oct 2026</div><div class="plot" data-max="404.6" data-dec="0" data-v="403,385,382,386,394,404.6" data-x="2021,2022,2023,2024,2025,Oct 26"></div></div>
+    <div class="card"><h3>$5.3B spent, no lasting reduction</h3><p>Moderna bought back $5.3B of stock from 2021 to 2023.<sup class="c"><a href="#s10">10</a></sup> The share count is now slightly above where it ended 2021, because staff awards replaced what was retired.</p><p>There has been no meaningful buyback since 2023, and we found no dividend. Share-based pay cost $464M over the last 12 months, or 18% of revenue.</p></div>
+  </div>
+  <div class="score"><div class="n">7<small>/10</small></div><p><strong>Financial Strength Score.</strong> Net cash, interest-free notes and an undrawn facility give years of funding. Continued losses and a planned rise in spending keep the score from going higher.</p></div>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">Moderna trades at 40× trailing sales. The median of eight listed peers is 4.9×, so the premium is about eightfold. The multiple is not measuring vaccines at all; it is a price for intismeran.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Company</th><th class="num">Market cap</th><th class="num">Revenue growth</th><th class="num">Gross margin</th><th class="num">EV/Revenue</th><th class="num">EV/EBITDA</th><th class="num">P/E</th><th class="num">FCF yield</th></tr></thead>
+    <tbody>
+    <tr class="self"><td>Moderna</td><td class="num">$105.2B</td><td class="num">13.1%</td><td class="num">28.0%*</td><td class="num">40.2×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−1.9%</td></tr>
+    <tr><td>Vertex</td><td class="num">$130.3B</td><td class="num">10.5%</td><td class="num">54.8%*</td><td class="num">9.8×</td><td class="num">24.9×</td><td class="num">33.1×</td><td class="num">2.5%</td></tr>
+    <tr><td>Gilead</td><td class="num">$204.2B</td><td class="num">6.5%</td><td class="num">80.0%</td><td class="num">7.2×</td><td class="num">15.2×</td><td class="num">n/m</td><td class="num">6.8%</td></tr>
+    <tr><td>Merck (partner)</td><td class="num">$338.2B</td><td class="num">4.9%</td><td class="num">75.2%</td><td class="num">5.7×</td><td class="num">13.0×</td><td class="num">138.8×</td><td class="num">4.4%</td></tr>
+    <tr><td>Regeneron</td><td class="num">$104.2B</td><td class="num">18.6%</td><td class="num">46.7%*</td><td class="num">5.2×</td><td class="num">15.6×</td><td class="num">23.0×</td><td class="num">3.7%</td></tr>
+    <tr><td>Alnylam</td><td class="num">$23.2B</td><td class="num">56.2%</td><td class="num">77.3%</td><td class="num">4.5×</td><td class="num">21.9×</td><td class="num">9.0×</td><td class="num">3.5%</td></tr>
+    <tr><td>Pfizer</td><td class="num">$151.3B</td><td class="num">1.3%</td><td class="num">74.9%</td><td class="num">3.2×</td><td class="num">8.0×</td><td class="num">37.8×</td><td class="num">7.8%</td></tr>
+    <tr><td>Novavax</td><td class="num">$1.3B</td><td class="num">−61.3%</td><td class="num">5.3%*</td><td class="num">2.2×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−19.5%</td></tr>
+    <tr><td>BioNTech</td><td class="num">$20.4B</td><td class="num">−23.2%</td><td class="num">76.7%</td><td class="num">1.9×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−2.3%</td></tr>
+    <tr class="med"><td>Peer median</td><td class="num">$117.2B</td><td class="num">5.7%</td><td class="num">75.1%</td><td class="num">4.9×</td><td class="num">15.4×</td><td class="num">33.1×</td><td class="num">3.6%</td></tr>
+    </tbody></table></div>
+  <p class="note">Prices at the 30 Dec 2026 close; trailing 12 months.<sup class="c"><a href="#s12">12</a></sup> n/m = negative or not shown. *Moderna's margin is our calculation including the settlement charge. The vendor appears to deduct research costs from some companies' gross profit, so the other starred margins are probably understated. One-off charges and gains distort several P/E ratios, notably Merck's and probably Alnylam's.</p>
+
+  <div class="grid g2">
+    <div class="chart"><h3>Against its own history</h3><div class="cs">Enterprise value to sales at year-end<sup class="c"><a href="#s10">10</a></sup></div><div class="plot" data-max="40.2" data-u="×" data-v="5.1,2.8,3.9,2.5,2.9,40.2" data-x="2021,2022,2023,2024,2025,Now"></div></div>
+    <div class="card"><h3>Nearly 12 times its past multiple</h3><p>The 2021–25 year-end average is 3.4×. At the end of 2021 the shares cost about the same as today, $254, but the company had just earned $12.2B.</p><p>On consensus forecasts it trades at about 37× 2027 revenue of $2.72B<sup class="c"><a href="#s11">11</a></sup> and 27× 2028 revenue of $3.77B.<sup class="c"><a href="#s15">15</a></sup> <span class="est">EST</span> Analysts expect a further loss of $4.07 a share in 2027.</p></div>
+  </div>
+
+  <h3 class="sub">How much intismeran is in the price?</h3>
+  <p class="lede">We value the drug on 2035 sales and work backwards from the share price. Each cell shows the global 2035 sales needed to justify $259.88. <span class="est">EST</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th>Annual return required</th><th class="num">30% of sales reaches Moderna as profit</th><th class="num">35% (our case)</th><th class="num">40%</th></tr></thead>
+    <tbody>
+    <tr><td>8%</td><td class="num">$39B</td><td class="num">$34B</td><td class="num">$29B</td></tr>
+    <tr class="self"><td>10% (our case)</td><td class="num">$45B</td><td class="num">$39B</td><td class="num">$34B</td></tr>
+    <tr><td>12%</td><td class="num">$52B</td><td class="num">$45B</td><td class="num">$39B</td></tr>
+    </tbody></table></div>
+  <p class="note">Method: 425M diluted shares; 15% tax; 18× 2035 earnings, discounted eight years. We add $13.5B for everything else: $5.5B for vaccines, $8B for the remaining pipeline, and nothing for net cash, which we assume is spent on the way. The 35% profit share is our estimate after Moderna's half of costs, starting from the roughly 60% of price management expects to book.</p>
+
+  <h3 class="sub">What others expect intismeran to sell <span class="est">EST</span></h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Forecaster</th><th class="num">Global sales</th><th>Basis</th></tr></thead>
+    <tbody>
+    <tr><td>BofA, August<sup class="c"><a href="#s17">17</a></sup></td><td class="num">$54B peak</td><td>Several cancers, <strong>not</strong> adjusted for the chance of failure</td></tr>
+    <tr><td>Morningstar, after the August data<sup class="c"><a href="#s26">26</a></sup></td><td class="num">$16.8B in 2035</td><td>Raised from $7.2B; forecasts have gone up again since</td></tr>
+    <tr><td>Bloomberg Intelligence<sup class="c"><a href="#s26">26</a></sup></td><td class="num">Up to $12B by 2040</td><td>Best case, all tumour types succeed; $1.6B peak in skin cancer</td></tr>
+    <tr><td>Wolfe Research<sup class="c"><a href="#s26">26</a></sup></td><td class="num">$9.2B peak</td><td>Four cancers</td></tr>
+    <tr><td>William Blair<sup class="c"><a href="#s16">16</a></sup></td><td class="num">$5.4B peak</td><td>Melanoma only</td></tr>
+    </tbody></table></div>
+  <p class="note">These estimates use different dates and definitions and cannot be averaged. Of the five, only BofA's all-goes-right figure exceeds the $39B in our central case.</p>
+
+  <h3 class="sub">Our fair-value range: $115 to $215 <span class="est">EST</span> <span class="conf">Low confidence</span></h3>
+  <div class="ranges" role="img" aria-label="Price ranges against the current price of 259.88 dollars. 52-week range 29.06 to 282.50. Our fair value 115 to 215. Our scenarios 80 to 340. Analyst targets 45 to 305.">
+    <div class="rg"><div class="l">52-week trading range</div><div class="t"><div class="s" style="left:7.3%;width:63.3%;background:var(--faint)"><span>29</span><span>283</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Our fair-value range</div><div class="t"><div class="s" style="left:28.75%;width:25%;background:var(--red)"><span>115</span><span>215</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Our bear to bull scenarios</div><div class="t"><div class="s" style="left:20%;width:65%;background:var(--strand)"><span>80</span><span>340</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Analyst targets (average 170)</div><div class="t"><div class="s" style="left:11.25%;width:65%;background:var(--warn)"><span>45</span><span>305</span></div><div class="p"></div></div></div>
+    <div class="rgaxis"><div></div><div><span>$0</span><span>$100</span><span>$200</span><span>$300</span><span>$400</span></div></div>
+    <p class="note">White line = $259.88, the 30 Dec close. Analyst figures from StockAnalysis, 23 analysts, consensus Hold.<sup class="c"><a href="#s11">11</a></sup></p>
+  </div>
+  <p class="lede"><strong>Assumptions.</strong> Risk-adjusted 2035 intismeran sales of $14B at the low end and $28B at the high end, using the method above. The high end also credits $15B to other pipeline drugs and $6.5B to vaccines.</p>
+  <p class="lede"><strong>Who disagrees.</strong> Morningstar's Karen Andersen puts fair value at $265, up from $212 in November and $79 before the melanoma data. She rates the company as having no moat and very high uncertainty.<sup class="c"><a href="#s27">27</a></sup> At the other end, Citi's target is $80. A gap that wide shows how much rests on judgement about trials still running.</p>
+  <div class="key"><h3>What has to be true for $259.88 to make sense?</h3>
+    <p>Intismeran must work in lung cancer or an equally large market, as well as melanoma. It must win broad use at a high price despite being made one patient at a time. And it must do so by about 2035, with sales <strong>above what Keytruda earns today</strong>. That is possible. We do not think it is the most likely outcome.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Leadership</h3><p><strong>Stéphane Bancel, CEO</strong>, has led Moderna since well before its 2018 listing. <strong>Stephen Hoge, President</strong>, also took charge of the commercial business in 2025. <strong>James Mock</strong> is finance chief.</p><p>Juan Andres became Chief Operating Officer on 5 October 2026.<sup class="c"><a href="#s1">1</a></sup> The team kept funding intismeran through three years of falling revenue, and that decision has paid off.</p></div>
+    <div class="card"><h3>Ownership, March 2026</h3><div class="rows">
+      <div class="row"><span>Vanguard</span><span>9.8%</span></div>
+      <div class="row"><span>Stéphane Bancel</span><span>7.6%</span></div>
+      <div class="row"><span>BlackRock</span><span>6.4%</span></div>
+      <div class="row"><span>All directors and officers (12)</span><span>10.8%</span></div></div>
+      <p>From the proxy.<sup class="c"><a href="#s28">28</a></sup> Officers' totals normally include options they could exercise. Bancel's December filing shows about 22.1M shares held directly and through entities, or 5.5%.<sup class="c"><a href="#s29">29</a></sup></p></div>
+    <div class="card"><h3>Board and voting</h3><p>The proxy listed nine directors, eight of them independent, with one due to leave at the May meeting. The chair, co-founder Noubar Afeyan, is separate from the CEO but has held the role since 2012.</p><p>Directors serve staggered three-year terms, which makes the board harder to replace. Support for executive pay was a modest 77% in 2025.<sup class="c"><a href="#s28">28</a></sup> We found no sign of a dual-class share structure.</p></div>
+    <div class="card"><h3>Capital allocation and insider signals</h3><p>Research produced the vaccine and intismeran, so the core record is strong. The $5.3B of buybacks did not leave a lower share count, and settling the Arbutus patent case cost $950M.</p><p>Hoge exercised 917,431 options on 3 December and sold every resulting share, at average prices of $235 to $247, for at least $216M. The trading plan dates from 15 June, before the melanoma data.<sup class="c"><a href="#s30">30</a></sup> His directly held stock was unchanged at 1.3M shares.</p></div>
+  </div>
+  <p class="lede"><strong>Timing worth knowing.</strong> Bancel sold about 499,000 shares at $56–59 on 5 August, two weeks before the result that lifted the stock to $174. The sales were under a plan adopted in May, covered tax and exercise costs on expiring options, and he kept another 252,000 shares.<sup class="c"><a href="#s31">31</a></sup> He evidently did not profit from advance knowledge.</p>
+  <p class="lede">An extract of the proxy reports no related-party transactions above the disclosure threshold, but we could not read that section directly.</p>
+  <div class="score"><div class="n">6<small>/10</small></div><p><strong>Governance Score.</strong> A largely independent board and real insider ownership help. The staggered board, a chair in place for 14 years and lukewarm support on pay count against it.</p></div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity. Scores are our opinion, where 10 is most severe.</p>
+  <div style="margin-top:22px">
+    <div class="risk" data-s="9"><div class="nm">Valuation</div><div class="why">At 40× sales with no profits, a modest cut in expected intismeran sales could take a third or more off the price. The average analyst target is already 35% lower.</div></div>
+    <div class="risk" data-s="9"><div class="nm">Intismeran fails beyond melanoma</div><div class="why">Melanoma carries many mutations, which suits a vaccine. Kidney cancer carries few, so its Phase 2 result is a hard test. Goldman calls it a binary event for the shares.<sup class="c"><a href="#s21">21</a></sup></div></div>
+    <div class="risk" data-s="8"><div class="nm">Manufacturing one batch per patient</div><div class="why">Phase 3 took a median 64 days to first dose, and the launch goal is about six weeks. One line is built. About 17–18% of screened patients had unsuitable tissue, by an analyst's figure.<sup class="c"><a href="#s4">4</a></sup></div></div>
+    <div class="risk" data-s="7"><div class="nm">Revenue concentration</div><div class="why">COVID vaccines are 98% of product sales, and most arrive in one season. US sales are flat.</div></div>
+    <div class="risk" data-s="7"><div class="nm">US vaccine policy</div><div class="why">US approval for people under 65 covers only those at higher risk, and no federal 2026–27 COVID recommendation had been issued by late September.<sup class="c"><a href="#s32">32</a></sup> Further limits would hit the largest market.</div></div>
+    <div class="risk" data-s="6"><div class="nm">FDA decision and label</div><div class="why">Priority review does not guarantee approval. Overall survival data are immature (hazard ratio 0.77, not yet significant), and an FDA plant inspection is likely.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Competition</div><div class="why">Pfizer and BioNTech lead in COVID vaccines, and Pfizer and GSK in RSV. In cancer, BioNTech and others are developing rival individualised therapies.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Margins and pricing</div><div class="why">No intismeran price or production cost is public. If payers resist, or costs fall slowly, the 50:50 split leaves less than the market assumes.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Execution</div><div class="why">In 2027 Moderna must launch intismeran, sell flu vaccine through its first full contract season and expand in Europe, all at once.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Patent litigation</div><div class="why">The $1.3B payment, about $3 a share, could return if the appeal ruling is overturned. BioNTech sued over mNEXSPIKE in February 2026. The GSK dispute has been settled.<sup class="c"><a href="#s13">13</a>,<a href="#s1">1</a>,<a href="#s33">33</a></sup></div></div>
+    <div class="risk" data-s="5"><div class="nm">Dependence on Merck</div><div class="why">Merck runs the trials, leads sales outside the US and owns Keytruda, which intismeran is given with. Its priorities may differ from Moderna's.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Key people</div><div class="why">Bancel and Hoge have shaped the company for over a decade. Losing either during the launch would hurt confidence.</div></div>
+    <div class="risk" data-s="4"><div class="nm">Macro and sentiment</div><div class="why">Vaccine demand is not very cyclical. The value of distant profits is, because it falls when interest rates rise.</div></div>
+    <div class="risk" data-s="3"><div class="nm">Leverage and funding</div><div class="why">Net cash and no coupon on the convertible notes make a cash squeeze unlikely before 2030.</div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div style="margin-top:20px">
+    <div class="tl"><div class="d">Any day to early 2027</div><p><strong>Kidney cancer Phase 2 data.</strong> 282 patients, timed by the number of recurrences.<sup class="c"><a href="#s7">7</a></sup> We found no result as of 31 December. This is probably the most important event for the shares.</p></div>
+    <div class="tl"><div class="d">11 January 2027</div><p><strong>J.P. Morgan Healthcare Conference.</strong> Often used to preview annual results and priorities.<sup class="c"><a href="#s22">22</a></sup></p></div>
+    <div class="tl"><div class="d">About 12 February 2027</div><p><strong>Q4 results and first 2027 guidance.</strong> The date is a data-provider estimate, not confirmed.<sup class="c"><a href="#s9">9</a></sup> <span class="est">EST</span></p></div>
+    <div class="tl"><div class="d">2027</div><p><strong>Bladder cancer final analysis.</strong> The trial passed an interim check on 17 December, but the companies gave no efficacy figures and ran no formal statistical test.<sup class="c"><a href="#s34">34</a></sup></p></div>
+    <div class="tl"><div class="d">28 June 2027</div><p><strong>FDA target date for intismeran in melanoma.</strong> Price, label and first-year supply will matter as much as approval.</p></div>
+    <div class="tl"><div class="d">Date not found</div><p><strong>Lung cancer Phase 3 data.</strong> The first of three trials has finished randomising patients.<sup class="c"><a href="#s4">4</a></sup> This is the largest commercial opportunity.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Would confirm the thesis</h3><p>A kidney cancer hazard ratio of 0.70 or better. Turnaround under six weeks at launch. 2027 revenue guidance above $2.7B. A price near or above $260,000 with broad insurance cover.</p></div>
+    <div class="card"><h3 class="neg">Would break the thesis</h3><p>A kidney cancer miss. FDA questions about manufacturing. US COVID sales falling by more than 10%. Yearly cash costs above $4.5B without new approvals.</p></div>
+  </div>
+  <p class="note">Thresholds are ours, except that $260,000 is BofA's price assumption and $4.5B is the top of management's range.</p>
+
+  <h3 class="sub">Reading the melanoma result carefully</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>INTerpath-001, 1,137 patients</th><th class="num">With intismeran</th><th class="num">Keytruda alone</th><th class="num">Hazard ratio</th></tr></thead>
+    <tbody>
+    <tr><td>Alive without recurrence at two years</td><td class="num">82.2%</td><td class="num">70.0%</td><td class="num">0.58 (0.45–0.75)</td></tr>
+    <tr><td>Alive without distant spread at two years</td><td class="num">88.5%</td><td class="num">80.2%</td><td class="num">0.62</td></tr>
+    <tr><td>Overall survival (early, 56 deaths)</td><td class="num">Immature</td><td class="num">Immature</td><td class="num">0.77, not significant</td></tr>
+    </tbody></table></div>
+  <p class="note">Median follow-up of 24.6 months.<sup class="c"><a href="#s35">35</a>,<a href="#s4">4</a></sup> A hazard ratio below 1 favours intismeran. There was no difference in the first six months (0.99), then a strong one (0.42),<sup class="c"><a href="#s1">1</a></sup> which fits the time a personalised dose takes to make and act.</p>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values the shares could reach over about 12 months as evidence arrives. These are not forecasts. All use the valuation method above. <span class="est">EST</span> <span class="conf">Low confidence</span></p>
+  <div class="grid g3 scn">
+    <div class="card"><h3 class="neg">Bear</h3><div class="tgt">$80</div><div class="prob">30% probability · −69%</div><p>Kidney data disappoint and intismeran looks like a melanoma drug with one or two extensions. Expected 2035 sales fall to $10B. Little credit remains for the rest of the pipeline.</p></div>
+    <div class="card"><h3>Base</h3><div class="tgt">$180</div><div class="prob">45% probability · −31%</div><p>Melanoma is approved on time and kidney or bladder data are encouraging. Lung cancer stays unproven. Expected 2035 sales settle at $25B, already above most published estimates.</p></div>
+    <div class="card"><h3 class="pos">Bull</h3><div class="tgt">$340</div><div class="prob">25% probability · +31%</div><p>Strong results across tumours make intismeran look like a standard partner to Keytruda. Expected 2035 sales reach $49B, and investors pay more for the wider platform.</p></div>
+  </div>
+  <p class="lede">The probability-weighted value is about <strong>$190</strong>, 27% below the last price. To reach today's price with these three values, the bull case would need a probability of roughly 55–60% with the rest mostly in the base case.</p>
+</div></section>
+
+<section id="bullbear"><div class="wrap">
+  <h2>Bull versus bear</h2>
+  <div class="grid g2 col2">
+    <div class="card"><h3 class="pos">Bull case</h3><ul>
+      <li><strong>Intismeran cut recurrence or death by 42% in 1,137 patients</strong>It is the first Phase 3 success of its kind, and it validates the approach rather than one drug target.</li>
+      <li><strong>The effect strengthened to 58% after six months</strong>Benefit that grows with time suggests lasting immune protection.</li>
+      <li><strong>Nine Phase 2 and 3 trials are running, three of them in lung cancer</strong>Each success would open a market larger than melanoma.</li>
+      <li><strong>About $8B of cash and interest-free convertible debt</strong>Moderna can fund the programme without selling shares under pressure.</li>
+      <li><strong>European sales went from $16M to $569M in nine months</strong>The vaccine business has stabilised and can carry part of the cost of the cancer work.</li>
+      <li><strong>Quarterly research spending is down 27% on a year ago</strong>Falling vaccine trial costs free up money for oncology.</li>
+    </ul></div>
+    <div class="card"><h3 class="neg">Bear case</h3><ul>
+      <li><strong>The price implies about $39B of intismeran sales by 2035</strong>That exceeds Keytruda's $31.7B in 2025, for a product not yet approved.</li>
+      <li><strong>Only melanoma has Phase 3 proof</strong>Tumours with fewer mutations give a vaccine less to aim at, so success may not carry over.</li>
+      <li><strong>Every dose is made for one person</strong>Supply grows line by line, which limits both speed of launch and profit margin.</li>
+      <li><strong>Merck takes half the economics</strong>Headline sales forecasts overstate what reaches Moderna's shareholders.</li>
+      <li><strong>US product sales are flat and COVID is 98% of the total</strong>The existing business offers little protection if cancer hopes fade.</li>
+      <li><strong>Cash costs are set to rise to $4–4.5B a year through 2030</strong>Losses are likely to continue, and the 2028 break-even goal looks doubtful.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Ten categories, equally weighted, each out of 10. The sum is the score out of 100. These are opinions.</p>
+  <div class="scgrid">
+    <div class="sl" data-s="5"><div class="nm">Business quality</div><div class="w">Proven science; one seasonal product line</div></div>
+    <div class="sl" data-s="5"><div class="nm">Competitive moat</div><div class="w">Lead in personalised cancer therapy, untested commercially</div></div>
+    <div class="sl" data-s="7"><div class="nm">Management</div><div class="w">Backed the right programme and cut costs</div></div>
+    <div class="sl" data-s="6"><div class="nm">Governance</div><div class="w">Independent majority, staggered terms</div></div>
+    <div class="sl" data-s="7"><div class="nm">Financial strength</div><div class="w">Net cash with years of runway</div></div>
+    <div class="sl" data-s="6"><div class="nm">Growth</div><div class="w">Recovering, almost entirely through Europe</div></div>
+    <div class="sl" data-s="2"><div class="nm">Profitability</div><div class="w">Loses more than a dollar per dollar of sales</div></div>
+    <div class="sl" data-s="2"><div class="nm">Valuation</div><div class="w">Above our whole fair-value range</div></div>
+    <div class="sl" data-s="2"><div class="nm">Capital returns</div><div class="w">No dividend; past buybacks undone</div></div>
+    <div class="sl" data-s="3"><div class="nm">Risk profile</div><div class="w">Higher is safer; outcomes are close to binary</div></div>
+  </div>
+  <div class="verdict">
+    <div class="word">Sell</div>
+    <div class="mono" style="margin-top:12px;color:var(--mute)">Overall 45 / 100 · opinion on price, not on the science · <span class="conf">Low to medium confidence</span></div>
+    <p class="one">The melanoma result is a genuine breakthrough, but the price already counts several more like it.</p>
+    <p class="r">Moderna has shown that a personalised mRNA therapy can work, and it has the cash to pursue the idea. At $259.88 the shares sit above our $115–215 range, and our weighted scenarios come out 27% lower. Reaching today's value requires sales larger than Keytruda's from a drug that has not been approved, priced or made at scale. Good kidney or lung cancer data would raise our range quickly, and we could be proved wrong within weeks. The rating reflects the balance of outcomes at this price, not a prediction that the drug will fail.</p>
+    <p class="r"><strong class="pos">Biggest reason bulls may be right:</strong> if training the immune system on a patient's own mutations works across tumour types, the market is far larger than any current forecast that adjusts for risk.</p>
+    <p class="r"><strong class="neg">Biggest reason bears may be right:</strong> melanoma is the friendliest setting for a cancer vaccine, and the price treats that one success as if it had already been repeated elsewhere.</p>
+  </div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <h2>Sources and gaps</h2>
+  <p class="lede">Company filings take priority over data vendors and news. Web pages were read on 31 December 2026. Entries marked † were read only as search extracts because the page could not be opened or was not opened in full.</p>
+  <ol class="src">
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1682852/000168285226000194/exhibit9912026q3pressrelea.htm">Q3 2026 results release, SEC 8-K exhibit</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm">Form 10-Q, quarter to 30 Sep 2026</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/1682852/000168285226000015/exhibit9912025q4pressrelea.htm">Full-year 2025 results release</a></li>
+    <li id="s4"><a href="https://stockanalysis.com/stocks/mrna/transcripts/673573-analyst-day-2026/">Analyst Day transcript, 12 Nov 2026</a>, with the <a href="https://www.biospace.com/press-releases/moderna-outlines-next-phase-of-growth-at-analyst-day">company release</a></li>
+    <li id="s5"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000057/exhibit9912026q1pressrelea.htm">Q1 2026 results release</a></li>
+    <li id="s6"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000147/exhibit9912026q2pressrelea.htm">Q2 2026 results release</a></li>
+    <li id="s7"><a href="https://www.fool.com/earnings/call-transcripts/2026/11/06/moderna-mrna-q3-2026-earnings-call-transcript/">Q3 2026 earnings call transcript</a></li>
+    <li id="s8"><a href="https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm">Form 10-K for 2025</a> †</li>
+    <li id="s9"><a href="https://stockanalysis.com/stocks/mrna/statistics/">StockAnalysis: price and statistics</a></li>
+    <li id="s10"><a href="https://stockanalysis.com/stocks/mrna/financials/">StockAnalysis: financials</a> and <a href="https://stockanalysis.com/stocks/mrna/financials/ratios/">historical ratios</a></li>
+    <li id="s11"><a href="https://stockanalysis.com/stocks/mrna/forecast/">StockAnalysis: analyst targets and forecasts</a></li>
+    <li id="s12">StockAnalysis peer statistics: <a href="https://stockanalysis.com/stocks/vrtx/statistics/">VRTX</a>, <a href="https://stockanalysis.com/stocks/gild/statistics/">GILD</a>, <a href="https://stockanalysis.com/stocks/mrk/statistics/">MRK</a>, <a href="https://stockanalysis.com/stocks/regn/statistics/">REGN</a>, <a href="https://stockanalysis.com/stocks/alny/statistics/">ALNY</a>, <a href="https://stockanalysis.com/stocks/pfe/statistics/">PFE</a>, <a href="https://stockanalysis.com/stocks/nvax/statistics/">NVAX</a>, <a href="https://stockanalysis.com/stocks/bntx/statistics/">BNTX</a></li>
+    <li id="s13"><a href="https://www.sec.gov/Archives/edgar/data/1447028/000117184326008293/exh_991.htm">Arbutus and Genevant statement on the appeal ruling, SEC exhibit</a> †</li>
+    <li id="s14"><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262365296-moderna-stock-wins-1-3-billion-appeal-arbutus-genevant-mrna-280-56-resistance-227-77-pivot-federal-circuit-section-1498-december-30-2026-tradingkey">TradingKey: appeal ruling and settlement terms</a></li>
+    <li id="s15"><a href="https://www.tikr.com/blog/the-fda-gives-modernas-cancer-vaccine-priority-review-after-the-sp-500s-best-run-of-2026-is-it-priced-in">TIKR: priority review and consensus</a></li>
+    <li id="s16"><a href="https://www.biopharmadive.com/news/moderna-merck-intismeran-melanoma-vaccine-stock-reaction/828332/">BioPharma Dive: analyst reaction to the melanoma data</a></li>
+    <li id="s17"><a href="https://au.finance.yahoo.com/news/bofa-upgrades-moderna-177-rally-074011245.html">Investing.com via Yahoo: BofA estimates</a>; 19 August closing price from <a href="https://oncodaily.com/technology/moderna573497">OncoDaily</a> †</li>
+    <li id="s18"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000119312526378505/d108896d8k.htm">Convertible notes, SEC 8-K</a> †</li>
+    <li id="s19"><a href="https://www.tikr.com/blog/moderna-sinks-7-as-analyst-day-cancer-push-brings-4-billion-in-cash-costs-in-2027">TIKR: Analyst Day cost plan</a></li>
+    <li id="s20"><a href="https://www.globenewswire.com/news-release/2026/12/24/3427316/0/en/moderna-and-recordati-announce-positive-results-from-pivotal-study-of-mrna-3927-in-propionic-acidemia.html">Moderna and Recordati: mRNA-3927 results</a> †</li>
+    <li id="s21"><a href="https://sg.finance.yahoo.com/news/goldman-sachs-sends-strong-signal-190300457.html">TheStreet via Yahoo: Goldman's view, 29 Nov</a></li>
+    <li id="s22"><a href="https://aktiencheck.de/en/artikel/moderna-aktie-von-29-auf-251-dollar-wie-viel-hoffnung-ist-schon-bezahlt">aktiencheck: 2026 price history and dates ahead</a>; 9 November close also in <a href="https://247wallst.com/investing/2026/12/18/moderna-stock-closed-up-9-6-is-it-time-to-take-profits/">24/7 Wall St</a></li>
+    <li id="s23"><a href="https://www.cnbc.com/2026/11/06/moderna-mrna-earnings-q3-2026.html">CNBC: Q3 against consensus</a> †; EPS range from <a href="https://www.lighthorse.io/tickers/mrna/earnings">Light Horse</a> † and <a href="https://news.alphastreet.com/moderna-q3-2026-deep-dive-eps-beats-estimates-revenue-up-29/">AlphaStreet</a> †</li>
+    <li id="s24"><a href="https://www.nasdaq.com/press-release/moderna-announces-pricing-upsized-26-billion-offering-convertible-senior-notes-2026">Convertible pricing release, with 27 August close</a> †</li>
+    <li id="s25"><a href="https://www.merck.com/wp-content/uploads/sites/124/2026/02/4Q25-Merck-Earnings-Announcement.pdf">Merck full-year 2025 results</a> †</li>
+    <li id="s26">Intismeran sales forecasts: <a href="https://www.fiercebiotech.com/biotech/merck-moderna-cancer-vaccine-data-spur-speculation-keytruda-impact">Fierce Biotech</a> †, <a href="https://www.advisorperspectives.com/articles/2026/12/17/dream-custom-cancer-vaccines-runs-production-reality">Bloomberg via Advisor Perspectives</a> †</li>
+    <li id="s27">Morningstar: <a href="https://www.morningstar.com/columns/markets-brief/markets-brief-markets-best-stock-is-up-733-2026and-its-not-an-ai-trade">late-December fair value</a> †, <a href="https://www.morningstar.com/stocks/moderna-earnings-raising-fair-value-estimate-steadying-demand-respiratory-vaccines-supports-strong-quarter">November note</a> †</li>
+    <li id="s28"><a href="https://www.sec.gov/Archives/edgar/data/1682852/000130817926000081/mrna-20260316.htm">2026 proxy statement</a> (ownership table †)</li>
+    <li id="s29"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000230/form4.xml">Bancel Form 4, December 2026</a></li>
+    <li id="s30"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000224/form4.xml">Hoge Form 4, December 2026</a></li>
+    <li id="s31"><a href="https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000153/form4.xml">Bancel Form 4, August 2026</a></li>
+    <li id="s32"><a href="https://www.papharmacists.com/wp-content/uploads/2026-27_COVID_VAC_REC.pdf">Pennsylvania Pharmacists Association: 2026–27 COVID guidance</a> †</li>
+    <li id="s33"><a href="https://www.pharmexec.com/view/biontech-files-suit-against-moderna-patent-infringement">Pharmaceutical Executive: BioNTech lawsuit</a> †</li>
+    <li id="s34"><a href="https://www.onclive.com/view/interpath-005-trial-meets-interim-expansion-criterion-in-urothelial-cancer">OncLive: bladder cancer interim result</a> †</li>
+    <li id="s35"><a href="https://oncodaily.com/immune-oncology/interpath-001-2">OncoDaily: INTerpath-001 results</a> †</li>
+  </ol>
+  <h3 class="sub">What we could not confirm</h3>
+  <p class="lede">Only part of the latest 10-Q could be opened, so its legal and debt notes, liquidity discussion and trading-plan disclosures were not reviewed. The end of the Analyst Day transcript and parts of the proxy were also out of reach. We did not find an intismeran price, its production cost, or a date for lung cancer data. Competitive positions in the risk register are general industry knowledge, not sourced figures.</p>
+  <p class="lede">Sources differ on 2027 cash costs. Goldman's note cites $3.5–3.9B, which matches the 2025 plan. We use the $4B in the company's November 2026 release.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="mono">Generated 2026-12-31 (UTC) · prompt version b86cc5c · prices at 30 Dec 2026 close</p>
+  <p>The author is not a licensed financial advisor. Scores, fair-value ranges, scenarios and the verdict are opinions, not recommendations tailored to you.</p>
+  <p class="final">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  var pending = [];
+  function grow(el, prop, val){
+    if(still){ el.style[prop] = val; return; }
+    el.style[prop] = '0'; pending.push([el, prop, val]);
+  }
+  function make(cls, text){
+    var d = document.createElement('div'); d.className = cls;
+    if(text !== undefined) d.textContent = text;
+    return d;
+  }
+  // bar charts, with a shared zero line when values go negative
+  document.querySelectorAll('.plot').forEach(function(p){
+    var v = p.dataset.v.split(',').map(Number), x = p.dataset.x.split(',');
+    var max = +p.dataset.max, min = +(p.dataset.min || 0), H = 160, scale = H/(max - min);
+    var dec = p.dataset.dec === undefined ? 1 : +p.dataset.dec, u = p.dataset.u || '';
+    var hi = p.dataset.hi === undefined ? v.length - 1 : +p.dataset.hi;
+    p.setAttribute('role','img');
+    p.setAttribute('aria-label', x.map(function(l,i){ return l + ': ' + v[i] + u; }).join(', '));
+    v.forEach(function(n,i){
+      var col = make('col'), up = make('zone up'), b = make('b');
+      var val = make('val', (n < 0 ? '−' : '') + Math.abs(n).toFixed(dec) + u);
+      up.style.height = (max*scale + 22) + 'px';
+      col.append(up);
+      if(min < 0){
+        var dn = make('zone dn');
+        dn.style.height = (-min*scale + 22) + 'px';
+        col.append(dn);
+      }
+      if(n < 0) dn.append(b, val); else up.append(val, b);
+      if(i === hi && n >= 0) b.style.background = 'var(--red)';
+      col.append(make('x', x[i]));
+      p.append(col);
+      grow(b, 'height', (Math.abs(n)*scale).toFixed(1) + 'px');
+    });
+  });
+  // score meters
+  document.querySelectorAll('[data-s]').forEach(function(r){
+    var s = +r.dataset.s, m = make('m'), tr = make('tr'), f = make('f');
+    if(r.classList.contains('risk')) f.style.background = s >= 7 ? 'var(--red)' : s >= 5 ? 'var(--warn)' : 'var(--pos)';
+    tr.append(f); m.append(tr, make('sc', s + '/10'));
+    r.querySelector('.nm').after(m);
+    grow(f, 'width', s*10 + '%');
+  });
+  if(!still){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        io.unobserve(e.target);
+        pending.forEach(function(t){ if(e.target.contains(t[0])) t[0].style[t[1]] = t[2]; });
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.plot,[data-s]').forEach(function(el){ io.observe(el); });
+  }
+  // mRNA strand: cap, 34 coding segments, tail
+  var svg = document.getElementById('strand'), NS = 'http://www.w3.org/2000/svg';
+  function shape(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+    svg.append(e);
+  }
+  function y(px){ return 48 + 22*Math.sin(px/78); }
+  var d = '';
+  for(var px = 14; px <= 990; px += 4) d += (d ? 'L' : 'M') + px + ' ' + y(px).toFixed(1);
+  shape('path', {d:d, fill:'none', stroke:'#3d5f6b', 'stroke-width':3, 'stroke-linecap':'round'});
+  shape('circle', {cx:14, cy:y(14).toFixed(1), r:9, fill:'#eaf2f3'});
+  for(var i = 0; i < 34; i++){
+    var cx = 84 + i*23.2, ang = Math.atan(22/78*Math.cos(cx/78))*180/Math.PI;
+    shape('rect', {x:-9, y:-13, width:18, height:26, rx:5,
+      fill:['#ff6b61','#74c7d4','#ffa39b','#4c9dac'][(i*7 + i%3)%4],
+      transform:'translate(' + cx.toFixed(1) + ' ' + y(cx).toFixed(1) + ') rotate(' + ang.toFixed(1) + ')'});
+  }
+  for(var j = 0; j < 10; j++){
+    var tx = 886 + j*11.4;
+    shape('circle', {cx:tx.toFixed(1), cy:y(tx).toFixed(1), r:3.4, fill:'#7f979f'});
+  }
+})();
+</script>
+</body>
+</html>
