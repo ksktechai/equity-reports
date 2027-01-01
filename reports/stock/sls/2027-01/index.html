@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- report-meta: type=stock; slug=sls; name=SLS; generated=2027-01-01; prompt=6700a98 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SELLAS Life Sciences Stock Analysis · SLS · January 2027</title>
+<meta name="description">Education-only equity research report on SELLAS Life Sciences (Nasdaq: SLS), generated 2027-01-01.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --void:#120f1a;--deep:#1a1625;--panel:#241e33;--line:#3a3150;
+  --ink:#f1edf7;--mute:#bcb2cc;--faint:#9489a8;
+  --violet:#b59bf2;--eosin:#f28fac;
+  --pos:#6fcf9f;--neg:#ff8b82;--warn:#e6b955;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--void);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--violet)}
+a:focus-visible{outline:2px solid var(--eosin);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+h2{font-size:clamp(26px,3.7vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+h3.sub{margin-top:40px}
+.lede{color:var(--mute);max-width:70ch;margin-top:14px}
+.lede strong{color:var(--ink)}
+.note{color:var(--faint);font-size:13.5px;max-width:78ch;margin-top:12px}
+.mono{font-family:var(--mono)}
+sup.c{font-family:var(--mono);font-size:10px;line-height:0;margin-left:2px}
+sup.c a{text-decoration:none;padding:0 1px}
+sup.c a:hover{text-decoration:underline}
+.est,.conf{font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:1px 5px;white-space:nowrap;font-weight:500}
+.est{color:var(--warn);border:1px solid rgba(230,185,85,.45)}
+.conf{color:var(--violet);border:1px solid rgba(181,155,242,.45)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+header.hero{padding:56px 0 52px;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+h1{font-size:clamp(46px,9vw,96px);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:24px}
+.sub1{color:var(--mute);font-size:19px;max-width:60ch;margin-top:18px}
+.forest{margin-top:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0 16px}
+.forest h3{font-size:16px}
+.fplot{position:relative;height:118px;margin-top:10px}
+.fplot div{position:absolute}
+.fplot .one{left:82.1%;top:6px;bottom:24px;border-left:2px dashed var(--faint)}
+.fplot .ci{left:12.4%;width:66.9%;top:58px;height:4px;background:var(--violet);border-radius:2px}
+.fplot .pt{left:46.1%;top:47px;width:26px;height:26px;margin-left:-13px;background:var(--eosin);transform:rotate(45deg);border-radius:3px}
+.fplot .t{font-family:var(--mono);font-size:12.5px;white-space:nowrap;transform:translateX(-50%)}
+.fkey{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);gap:16px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:30px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.cell{background:var(--deep);padding:17px 16px}
+.cell .v{font-family:var(--mono);font-weight:500;font-size:clamp(17px,2.1vw,22px);letter-spacing:-.02em}
+.cell .k{font-size:13px;color:var(--faint);margin-top:4px;line-height:1.35}
+.cell.hl .v{color:var(--eosin)}
+
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.grid>*{min-width:0}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.big{font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.row span:first-child{color:var(--faint)}
+.row span:last-child{font-family:var(--mono);text-align:right}
+.rows{margin-top:10px}
+.key{margin-top:28px;background:var(--panel);border-radius:10px;padding:22px 24px}
+.key h3{color:var(--eosin)}
+.key p{color:var(--mute);margin-top:8px;max-width:76ch}
+.key strong{color:var(--ink);font-weight:600}
+.score{display:flex;gap:20px;align-items:center;margin-top:28px;background:var(--panel);border-radius:10px;padding:18px 22px}
+.score .n{font-family:var(--mono);font-size:30px;font-weight:500;color:var(--eosin);white-space:nowrap}
+.score .n small{font-size:15px;color:var(--faint)}
+.score p{color:var(--mute);font-size:15px}
+.score strong{color:var(--ink)}
+
+.tbl{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--deep)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;font-weight:600;color:var(--mute);background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.num{font-family:var(--mono);text-align:right;white-space:nowrap;font-size:13px}
+tr.self td{background:rgba(242,143,172,.10);font-weight:600}
+tr.med td{background:var(--panel);font-weight:600}
+
+.chart{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:20px 18px 16px}
+.chart h3{font-size:16px}
+.chart .cs{font-size:13px;color:var(--faint);margin-top:2px}
+.chart svg{display:block;width:100%;height:auto;margin-top:12px}
+.chart svg text{font-family:var(--mono);font-size:12px;fill:var(--mute)}
+#pl{transition:stroke-dashoffset 1.6s ease-out}
+.plot{display:flex;margin-top:14px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.zone{width:100%;display:flex;flex-direction:column;align-items:center;padding:0 11%}
+.zone.up{justify-content:flex-end;border-bottom:1px solid var(--faint)}
+.col .val{font-family:var(--mono);font-size:11.5px;line-height:20px;height:20px;white-space:nowrap}
+.col .b{width:100%;max-width:54px;transition:height 1s cubic-bezier(.2,.8,.2,1);background:var(--violet)}
+.up .b{border-radius:4px 4px 0 0}
+.dn .b{border-radius:0 0 4px 4px;background:var(--neg)}
+.col .x{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:7px;white-space:nowrap}
+
+.ranges{margin-top:26px;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:22px}
+.rg{display:grid;grid-template-columns:185px 1fr;gap:16px;align-items:center;padding:9px 0}
+.rg .l{font-size:14px;color:var(--mute);line-height:1.35}
+.rg .t{position:relative;height:30px;background:var(--panel);border-radius:4px}
+.rg .s{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-family:var(--mono);font-size:11.5px;font-weight:500;color:#120f1a}
+.rg .p{position:absolute;top:-9px;bottom:-9px;left:22.76%;width:2px;background:#fff}
+.rgaxis{display:grid;grid-template-columns:185px 1fr;gap:16px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.rgaxis div:last-child{display:flex;justify-content:space-between}
+
+.risk{padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 190px;gap:4px 24px;align-items:center}
+.risk:first-child{border-top:none}
+.risk .nm{font-weight:600}
+.risk .why{grid-column:1/2;color:var(--mute);font-size:14.5px}
+.m{display:flex;align-items:center;gap:10px}
+.m .tr{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.m .f{height:100%;border-radius:4px;background:var(--violet);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.m .sc{font-family:var(--mono);font-size:13px;width:42px;text-align:right}
+
+.col2 h3{padding-bottom:10px}
+.col2 ul{list-style:none}
+.col2 li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.col2 li strong{display:block;color:var(--ink);font-weight:600}
+.scn .prob{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.scn .tgt{font-family:var(--mono);font-size:36px;font-weight:500;letter-spacing:-.03em;margin-top:8px}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:22px}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sl .nm{font-weight:600;font-size:15px}
+.sl .w{grid-column:1/-1;font-size:13.5px;color:var(--faint)}
+.verdict{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:36px 32px}
+.verdict .word{font-size:clamp(52px,11vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--eosin)}
+.verdict .one{font-size:20px;font-weight:600;margin-top:14px;max-width:46ch;line-height:1.4}
+.verdict p.r{color:var(--mute);margin-top:14px;max-width:74ch}
+.tl{display:grid;grid-template-columns:180px 1fr;gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
+.tl:first-child{border-top:none}
+.tl .d{font-family:var(--mono);font-size:13px;color:var(--violet);padding-top:2px}
+.tl p{color:var(--mute);font-size:15px}
+.tl strong{color:var(--ink)}
+ol.src{margin:20px 0 0 26px;font-size:14px;color:var(--mute);columns:2;column-gap:40px}
+ol.src li{padding:4px 0;break-inside:avoid}
+footer{padding:44px 0 64px;color:var(--mute);font-size:14.5px}
+footer p{max-width:78ch;margin-top:10px}
+footer .final{color:var(--ink);font-weight:600;font-size:16px;margin-top:22px}
+
+@media(max-width:860px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:46px 0}
+  .g2,.g3,.scgrid{grid-template-columns:1fr}
+  .risk,.tl{grid-template-columns:1fr}
+  .rg,.rgaxis{grid-template-columns:1fr;gap:5px}
+  .rgaxis div:first-child{display:none}
+  .score{flex-direction:column;align-items:flex-start;gap:8px}
+  ol.src{columns:1}
+  .verdict{padding:26px 20px}
+  .col .val{font-size:10px}.col .x{font-size:9.5px}
+  .zone{padding:0 6%}
+  .chart svg text{font-size:20px}
+  .fplot .t{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="meta"><span>Nasdaq: SLS</span><span>Healthcare / biotechnology</span><span>Clinical stage, no product sales</span><span>Generated 2027-01-01</span></div>
+  <h1>SELLAS</h1>
+  <p class="sub1">A 13-person company has a leukemia vaccine that helped patients live longer in a Phase 3 trial. The open question is how many patients there are to treat, and the share price already assumes a good answer.</p>
+
+  <div class="forest" role="img" aria-label="Hazard ratio for death of 0.59 in the REGAL trial, with an estimated 95 percent confidence interval from 0.36 to 0.96. A ratio of 1 means no benefit.">
+    <h3>The result everything rests on: risk of death with the GPS vaccine, compared with best available treatment</h3>
+    <div class="fplot">
+      <div class="one"></div><div class="ci"></div><div class="pt"></div>
+      <div class="t" style="left:46.1%;top:16px;color:var(--eosin)">0.59 reported</div>
+      <div class="t" style="left:12.4%;top:72px">0.36</div>
+      <div class="t" style="left:77.5%;top:72px">0.96</div>
+      <div class="t" style="left:82.1%;top:98px;color:var(--faint)">1.0 = no benefit</div>
+    </div>
+    <div class="fkey"><span>← GPS better</span></div>
+    <p class="note">The company published 0.59 and p = 0.035 but no confidence interval.<sup class="c"><a href="#s1">1</a></sup> The bar is our back-calculation from those two numbers <span class="est">EST</span>, and it matches one published by TechTimes.<sup class="c"><a href="#s12">12</a></sup> The true benefit could be large or slight.</p>
+  </div>
+
+  <div class="strip">
+    <div class="cell hl"><div class="v">$10.24</div><div class="k">Price, close of 31 Dec 2026<sup class="c"><a href="#s5">5</a></sup></div></div>
+    <div class="cell"><div class="v">$2.22B</div><div class="k">Market cap, on 217.1M shares (our calculation)</div></div>
+    <div class="cell"><div class="v">$1.93B</div><div class="k">Enterprise value, after November's share sale (our calculation)</div></div>
+    <div class="cell"><div class="v">$3.23–24.89</div><div class="k">52-week range<sup class="c"><a href="#s5">5</a></sup></div></div>
+    <div class="cell"><div class="v">None</div><div class="k">Dividend</div></div>
+    <div class="cell"><div class="v">+172%</div><div class="k">Price change in 2026, from $3.77<sup class="c"><a href="#s6">6</a></sup></div></div>
+    <div class="cell"><div class="v">−47%</div><div class="k">From the 17 Nov close of $19.15<sup class="c"><a href="#s5">5</a></sup></div></div>
+    <div class="cell"><div class="v">$0</div><div class="k">Product revenue to date</div></div>
+    <div class="cell"><div class="v">−$35.8M</div><div class="k">Net loss, 12 months to Sep 2026<sup class="c"><a href="#s6">6</a></sup></div></div>
+    <div class="cell"><div class="v">$296.5M</div><div class="k">Cash: $134.7M at 30 Sep plus $161.8M net raised in November<sup class="c"><a href="#s2">2</a>,<a href="#s4">4</a></sup></div></div>
+  </div>
+  <p class="note">The live price will have moved since this was generated. Tags: <span class="est">EST</span> marks this report's estimates or other people's forecasts; <span class="conf">High / Medium / Low</span> is our confidence in a conclusion. Small numbers link to sources. All figures are US dollars. StockAnalysis shows a $2.21B market cap and $2.07B enterprise value; its share count appears to omit the underwriters' extra shares, and its cash figure predates the November sale.</p>
+</div></header>
+
+<main>
+
+<section id="summary"><div class="wrap">
+  <h2>Executive summary</h2>
+  <p class="lede">SELLAS develops two drugs for acute myeloid leukemia (AML), a fast-moving blood cancer. Galinpepimut-S, or GPS, is a vaccine meant to keep the disease away in patients who have reached remission a second time. Tambiciclib, or SLS009, is an earlier-stage drug given with standard treatment. Neither is approved, so the company makes no money from products and funds itself by selling shares.</p>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Bull thesis in one line</h3><p>GPS extended median survival from 14.7 to 24.0 months in patients with few options, and could be approved within about 18 months.</p></div>
+    <div class="card"><h3 class="neg">Bear thesis in one line</h3><p>The eligible group is small, the evidence is one 126-patient open-label trial, and the company is already worth more than peers with leukemia drugs on the market.</p></div>
+  </div>
+
+  <h3 class="sub">What changed most recently</h3>
+  <div>
+    <div class="tl"><div class="d">28 December</div><p><strong>Year-end letter.</strong> Management repeated its plan to file for US approval of GPS in the first half of 2027. It also said the board will evaluate opportunities to maximise the value of the company, without naming any deal.<sup class="c"><a href="#s3">3</a></sup></p></div>
+    <div class="tl"><div class="d">14 December</div><p><strong>Second drug's data disappointed the market.</strong> The headline result covered 19 patients. Across all 39, the gain was small. The shares fell 31% in two sessions.<sup class="c"><a href="#s5">5</a>,<a href="#s9">9</a></sup></p></div>
+    <div class="tl"><div class="d">18–20 November</div><p><strong>Large share sale.</strong> SELLAS sold 13.27M shares at $13.00 for $172.5M gross, 28% below that day's close.<sup class="c"><a href="#s4">4</a>,<a href="#s5">5</a></sup></p></div>
+    <div class="tl"><div class="d">17 November</div><p><strong>REGAL succeeded.</strong> The Phase 3 trial of GPS met its main goal of longer overall survival. The shares rose 156% in one day.<sup class="c"><a href="#s1">1</a>,<a href="#s5">5</a></sup></p></div>
+  </div>
+
+  <div class="grid"><div class="chart"><h3>Most of the November surge has gone</h3><div class="cs">Daily closing price, $, 21 October to 31 December 2026<sup class="c"><a href="#s5">5</a></sup></div>
+    <svg id="price" viewBox="0 0 1000 300" role="img" aria-label="Line chart of daily closes. 12.14 on 21 October, 7.47 on 16 November, 19.15 on 17 November, 18.08 on 4 December, 11.38 on 15 December and 10.24 on 31 December."></svg></div></div>
+
+  <div class="key"><h3>The finding that matters most: winning Phase 3 added only about $540M of value</h3>
+    <p>The day before the result, SELLAS was worth about $1.39B excluding cash. Today that figure is about $1.93B. A trial that could have wiped out the company instead succeeded, and the business gained <strong>roughly $540M</strong>. <span class="est">EST</span></p>
+    <p>We see two explanations. Investors had largely priced in success beforehand, and they now doubt that a niche approval can support a much higher price. Our numbers agree with the second point: as an independent company, SELLAS needs about <strong>$1.4B of peak GPS sales</strong> to justify $10.24. A larger buyer would need only about $610M. <span class="conf">Medium confidence</span></p>
+    <p>The working is in the <a href="#valuation">valuation section</a>.</p></div>
+
+  <div class="score"><div class="n">8<small>/10</small></div><p><strong>Analysis Complexity Score.</strong> The accounts are simple. The difficulty is that price, patient numbers, full trial data and the FDA's view are all unknown, and together they decide the value.</p></div>
+</div></section>
+
+<section id="business"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lede">There is no segment revenue to report. SELLAS has recognised $10.5M of licence income since 2020, all from its Chinese partner and all in earlier years.<sup class="c"><a href="#s7">7</a></sup> What follows is what each asset could become.</p>
+  <div class="grid g3">
+    <div class="card"><h3>GPS (galinpepimut-S)</h3><div class="big">Phase 3 met</div><div class="rows"><div class="row"><span>Revenue</span><span>$0</span></div><div class="row"><span>US filing target</span><span>1H 2027</span></div><div class="row"><span>Owed to MSK</span><span>Mid-single-digit royalty</span></div><div class="row"><span>Key US patents</span><span>2034–2035</span></div></div><p>An off-the-shelf vaccine against WT1, a protein common in leukemia cells. Licensed from Memorial Sloan Kettering (MSK), with up to $17.4M of milestones.<sup class="c"><a href="#s8">8</a></sup></p></div>
+    <div class="card"><h3>SLS009 (tambiciclib)</h3><div class="big">Phase 2</div><div class="rows"><div class="row"><span>Revenue</span><span>$0</span></div><div class="row"><span>Enrolled, newly diagnosed</span><span>40 of 80</span></div><div class="row"><span>Owed to GenFleet</span><span>Low to high single-digit royalty</span></div><div class="row"><span>Main patent</span><span>2038</span></div></div><p>A CDK9 inhibitor, licensed for the world outside Greater China. Up to $140M of future milestones are payable.<sup class="c"><a href="#s7">7</a>,<a href="#s8">8</a></sup></p></div>
+    <div class="card"><h3>GPS in Greater China</h3><div class="big">Out-licensed</div><div class="rows"><div class="row"><span>Received so far</span><span>$10.5M</span></div><div class="row"><span>Possible milestones</span><span>$191.5M</span></div><div class="row"><span>Royalty to SELLAS</span><span>High single to low double digits</span></div><div class="row"><span>Arbitration</span><span>Lost, Jul 2026</span></div></div><p>3D Medicines holds the rights. SELLAS claimed unpaid milestones and lost, paying about $1M in costs.<sup class="c"><a href="#s7">7</a></sup></p></div>
+  </div>
+
+  <h3 class="sub">How many patients could GPS reach?</h3>
+  <p class="lede">SELLAS's own annual report gives the best public estimate. It is small, and it is an upper limit.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Patients per year</th><th class="num">US</th><th class="num">Four EU countries</th><th class="num">Japan</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    <tr><td>Receive second-line AML treatment<sup class="c"><a href="#s8">8</a></sup></td><td class="num">≈7,500</td><td class="num">≈6,520</td><td class="num">≈3,482</td><td class="num">≈17,500</td></tr>
+    <tr class="self"><td>About half reach a second remission</td><td class="num">≈3,750</td><td class="num">≈3,260</td><td class="num">≈1,740</td><td class="num">≈8,750</td></tr>
+    <tr><td>Of those, unable to have a transplant (the group REGAL studied)</td><td class="num">Fewer</td><td class="num">Fewer</td><td class="num">Fewer</td><td class="num">Not disclosed</td></tr>
+    </tbody></table></div>
+  <p class="note">The regional split of the second row is our arithmetic; the 8,750 total is the company's. Its inputs date from 2010 to 2022. About 22,720 Americans were expected to be diagnosed with AML in 2026.<sup class="c"><a href="#s15">15</a></sup></p>
+
+  <h3 class="sub">Unit economics</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th class="num">Figure</th><th>What it says</th></tr></thead>
+    <tbody>
+    <tr><td>GPS price</td><td class="num">—</td><td>Information not publicly available. An independent blog assumed $150,000 a year <span class="est">EST</span><sup class="c"><a href="#s13">13</a></sup></td></tr>
+    <tr><td>Time on treatment</td><td class="num">—</td><td>Not reported. The trial schedule allows boosters into years two and three<sup class="c"><a href="#s10">10</a></sup></td></tr>
+    <tr><td>Manufacturing cost</td><td class="num">—</td><td>Information not publicly available. Each step has a single supplier, and no commercial supply contracts existed at the last annual report<sup class="c"><a href="#s8">8</a></sup></td></tr>
+    <tr><td>Sales force</td><td class="num">None yet</td><td>Management expects a small, targeted team would be enough<sup class="c"><a href="#s8">8</a></sup></td></tr>
+    </tbody></table></div>
+  <p class="lede"><strong>Do economics improve with scale?</strong> They should. GPS is one product for every patient rather than a custom-made dose, so gross margins could be high. The limit is that launch and overhead costs must be spread across a few thousand patients. That is why the drug is worth more inside a company that already sells to leukemia specialists. <span class="conf">Medium confidence</span></p>
+</div></section>
+
+<section id="science"><div class="wrap">
+  <h2>Reading the trial results carefully</h2>
+  <h3 class="sub">REGAL: a real win with key details missing</h3>
+  <div class="grid g2">
+    <div class="chart"><h3>Median overall survival</h3><div class="cs">Months. Plan = what the company assumed in 2022; result = November 2026<sup class="c"><a href="#s1">1</a>,<a href="#s11">11</a></sup></div><div class="plot" data-max="24" data-v="8,12.6,14.7,24" data-x="Control plan,GPS plan,Control result,GPS result"></div></div>
+    <div class="card"><h3>The control group did far better than planned</h3><p>SELLAS assumed patients on existing treatment would live a median of 8 months. They lived 14.7. GPS still won, which makes the result more persuasive.</p><p>It also shows that care has improved. Doctors and insurers will compare GPS with 14.7 months, not with the 5 to 8 months often quoted from older studies.</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>What we know</th><th>What has not been published</th></tr></thead>
+    <tbody>
+    <tr><td>126 patients, randomised 1:1, analysed after 80 deaths</td><td>Deaths in each arm, and the survival curves</td></tr>
+    <tr><td>Hazard ratio 0.59; two-sided p = 0.035</td><td>Confidence interval, and the p-value needed after the earlier interim look</td></tr>
+    <tr><td>Side effects mostly mild, mainly injection-site reactions</td><td>Numerical safety data</td></tr>
+    <tr><td>Few patients went on to transplant, evenly split</td><td>Which treatments control patients actually received</td></tr>
+    <tr><td>Main goal met</td><td>Every secondary goal, including time without leukemia</td></tr>
+    </tbody></table></div>
+  <p class="note">Company release.<sup class="c"><a href="#s1">1</a></sup> In 2022 the company cut the planned final analysis from 105 deaths to 80, saying pooled, still-blinded data showed patients living about twice as long as expected.<sup class="c"><a href="#s11">11</a></sup> Patients and doctors knew who received GPS. Survival is hard to bias directly, but later treatment choices can differ.</p>
+
+  <h3 class="sub">SLS009: a striking headline, a much smaller overall effect</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Newly diagnosed AML, preliminary</th><th class="num">With SLS009</th><th class="num">Standard treatment</th><th class="num">Difference</th></tr></thead>
+    <tbody>
+    <tr><td>Response, TP53-mutated patients only</td><td class="num">89% (8 of 9)</td><td class="num">40% (4 of 10)</td><td class="num pos">+49 points</td></tr>
+    <tr><td>Response, all patients</td><td class="num">75% (15 of 20)</td><td class="num">63% (12 of 19)</td><td class="num">+12 points</td></tr>
+    <tr><td>Complete remission, all patients</td><td class="num">60% (12 of 20)</td><td class="num">58% (11 of 19)</td><td class="num">+2 points</td></tr>
+    </tbody></table></div>
+  <p class="note">Company release of 14 December.<sup class="c"><a href="#s9">9</a></sup> The standard treatment is azacitidine plus venetoclax.</p>
+  <div class="key"><h3>Outside the TP53 group, the drug showed no advantage</h3>
+    <p>Subtract the TP53 patients and the remainder responded in <strong>7 of 11</strong> cases with SLS009 and <strong>8 of 9</strong> without it. These numbers are tiny and prove nothing by themselves. They do suggest that SLS009 is at best a drug for one hard-to-treat subgroup, which narrows its market. <span class="est">EST</span> <span class="conf">Low confidence</span></p></div>
+</div></section>
+
+<section id="financials"><div class="wrap">
+  <h2>Financial trajectory</h2>
+  <p class="lede">With no product sales, the history that matters is how much cash SELLAS uses and how many shares it issues to get it. Revenue growth, margins and return on capital are not meaningful.</p>
+  <div class="grid g2">
+    <div class="chart"><h3>Net loss</h3><div class="cs">$ millions; TTM = 12 months to Sep 2026</div><div class="plot" data-max="0" data-min="-41.3" data-v="-20.7,-41.3,-37.3,-30.9,-26.9,-35.8" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Loss per share</h3><div class="cs">$; falls mainly because there are more shares</div><div class="plot" data-max="0" data-min="-2.13" data-dec="2" data-v="-1.34,-2.13,-1.34,-0.50,-0.25,-0.20" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Cash used in operations</h3><div class="cs">$ millions; equals free cash flow, as no capital spending is reported</div><div class="plot" data-max="0" data-min="-35.4" data-v="-26.0,-23.8,-31.4,-35.4,-28.4,-27.3" data-x="2021,2022,2023,2024,2025,TTM"></div></div>
+    <div class="chart"><h3>Year-end cash</h3><div class="cs">$ millions; last bar adds November's net proceeds to 30 Sep cash</div><div class="plot" data-max="296.5" data-v="21.4,17.1,2.5,13.9,71.8,296.5" data-x="2021,2022,2023,2024,2025,Now"></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">TTM</th></tr></thead>
+    <tbody>
+    <tr><td>Product revenue</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><td>Research and development</td><td class="num">15.7</td><td class="num">20.3</td><td class="num">24.0</td><td class="num">19.1</td><td class="num">16.0</td><td class="num">23.2</td></tr>
+    <tr><td>General and administrative</td><td class="num">11.3</td><td class="num">12.6</td><td class="num">13.9</td><td class="num">12.4</td><td class="num">11.2</td><td class="num">14.2</td></tr>
+    <tr><td>Operating income</td><td class="num">−19.6</td><td class="num">−32.0</td><td class="num">−37.9</td><td class="num">−31.5</td><td class="num">−27.2</td><td class="num">−37.4</td></tr>
+    <tr><td>Net income</td><td class="num">−20.7</td><td class="num">−41.3</td><td class="num">−37.3</td><td class="num">−30.9</td><td class="num">−26.9</td><td class="num">−35.8</td></tr>
+    <tr><td>EPS</td><td class="num">−$1.34</td><td class="num">−$2.13</td><td class="num">−$1.34</td><td class="num">−$0.50</td><td class="num">−$0.25</td><td class="num">−$0.20</td></tr>
+    <tr><td>Operating cash flow</td><td class="num">−26.0</td><td class="num">−23.8</td><td class="num">−31.4</td><td class="num">−35.4</td><td class="num">−28.4</td><td class="num">−27.3</td></tr>
+    <tr class="med"><td>Cash raised from share issues</td><td class="num">12.1</td><td class="num">24.1</td><td class="num">22.4</td><td class="num">46.8</td><td class="num">35.8</td><td class="num">89.2</td></tr>
+    </tbody></table></div>
+  <p class="note">StockAnalysis.<sup class="c"><a href="#s6">6</a></sup> The 2021 and 2022 operating losses are smaller than total costs because of licence income. Growth rates (CAGR) for revenue, EPS and free cash flow cannot be calculated from zero or negative figures. Return on equity for 2025 was about −67% on average equity of $40M <span class="est">EST</span>.</p>
+
+  <h3 class="sub">Latest quarter: Q3 2026</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>$ millions</th><th class="num">Q3 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2025</th><th class="num">Year on year</th></tr></thead>
+    <tbody>
+    <tr><td>Research and development</td><td class="num">7.0</td><td class="num">—</td><td class="num">4.2</td><td class="num">+67%</td></tr>
+    <tr><td>General and administrative</td><td class="num">4.3</td><td class="num">—</td><td class="num">2.9</td><td class="num">+49%</td></tr>
+    <tr><td>Operating loss</td><td class="num">−11.3</td><td class="num">−9.6</td><td class="num">−7.1</td><td class="num neg">60% larger</td></tr>
+    <tr><td>Net loss</td><td class="num">−10.1</td><td class="num">−9.6</td><td class="num">−6.8</td><td class="num neg">49% larger</td></tr>
+    <tr><td>EPS</td><td class="num">−$0.05</td><td class="num">−$0.05</td><td class="num">−$0.06</td><td class="num">$0.01 better</td></tr>
+    <tr><td>Operating cash flow</td><td class="num">−5.9</td><td class="num">−7.6</td><td class="num">−7.1</td><td class="num pos">Less cash used</td></tr>
+    </tbody></table></div>
+  <p class="note">Q3 release and StockAnalysis.<sup class="c"><a href="#s2">2</a>,<a href="#s6">6</a></sup> A dash means we did not collect the quarterly split. We found no reliable consensus to measure a beat or miss, and the company gives no financial guidance.</p>
+  <div class="key"><h3>The loss per share improved while the business lost more</h3>
+    <p>Net loss rose 49%, yet loss per share fell by a cent because average shares went from 108M to 202M. For this company, <strong>per-share losses are a poor guide</strong>. Watch total cash use and share count instead. Costs should also rise sharply: preparing a filing and a launch is a different job from running one trial. <span class="conf">High confidence</span></p></div>
+</div></section>
+
+<section id="balance"><div class="wrap">
+  <h2>Balance sheet and capital returns</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Position after the November share sale</h3><div class="rows">
+      <div class="row"><span>Cash, 30 Sep 2026</span><span>$134.7M</span></div>
+      <div class="row"><span>Net proceeds, November</span><span>$161.8M</span></div>
+      <div class="row"><span>Combined, before Q4 spending</span><span>$296.5M</span></div>
+      <div class="row"><span>Debt (office lease only)</span><span>$0.6M</span></div>
+      <div class="row"><span>Current ratio, 30 Sep</span><span>14.9×</span></div>
+      <div class="row"><span>Book value per share, combined</span><span>$1.35</span></div>
+      <div class="row"><span>Interest coverage</span><span>Not applicable</span></div></div>
+      <p>Sources: Q3 release, prospectus.<sup class="c"><a href="#s2">2</a>,<a href="#s4">4</a></sup> Combined figures are our arithmetic.</p></div>
+    <div class="card"><h3>Shares that could still be added</h3><div class="rows">
+      <div class="row"><span>Warrants (average $2.07)</span><span>8.1M</span></div>
+      <div class="row"><span>Options (average $3.21)</span><span>2.7M</span></div>
+      <div class="row"><span>Unvested staff shares</span><span>3.3M</span></div>
+      <div class="row"><span>Reserved for future staff awards</span><span>19.0M</span></div>
+      <div class="row"><span>Unused at-the-market sale programme</span><span>$150M</span></div></div>
+      <p>As of 30 September.<sup class="c"><a href="#s4">4</a></sup> At today's price the first three add about 11M shares net, or 5%. We use 228.5M diluted shares. <span class="est">EST</span></p></div>
+  </div>
+  <p class="lede"><strong>Runway.</strong> At the last 12 months' pace the cash would last over a decade, but that pace will not hold. If spending rises to $80–100M a year for filing, launch and trials, it lasts about three years. <span class="est">EST</span> That should cover an FDA decision. It may not cover the full period before GPS pays its own way. <span class="conf">Medium confidence</span></p>
+
+  <h3 class="sub">Nearly 14 times as many shares as in 2021</h3>
+  <div class="grid g2">
+    <div class="chart"><h3>Shares outstanding</h3><div class="cs">Millions, year-end; last bar follows the November sale</div><div class="plot" data-max="217.1" data-dec="0" data-v="16,21,32,74,153,217" data-x="2021,2022,2023,2024,2025,Now"></div></div>
+    <div class="card"><h3>Shareholders have funded everything</h3><p>The count went from 15.9M to about 217.1M.<sup class="c"><a href="#s6">6</a></sup> In the first nine months of 2026 alone, holders exercised 50.4M warrants at an average of $1.69.<sup class="c"><a href="#s7">7</a></sup></p><p>There is no dividend. The small repurchases in the cash flow statement, $0.5M in the last year, look like shares withheld for staff taxes rather than a buyback programme.</p></div>
+  </div>
+  <div class="score"><div class="n">7<small>/10</small></div><p><strong>Financial Strength Score.</strong> Ample cash and no borrowing. The score is not higher because there is no income, costs are about to climb, and the only proven source of money is new shares.</p></div>
+</div></section>
+
+<section id="valuation"><div class="wrap">
+  <h2>Valuation</h2>
+  <p class="lede">SELLAS has no sales or earnings, so ordinary multiples do not apply to it. Peers still provide a useful check, because several already sell blood-cancer drugs.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Company</th><th class="num">Market cap</th><th class="num">Enterprise value</th><th class="num">Revenue, TTM</th><th class="num">Revenue growth</th><th class="num">Gross margin*</th><th class="num">EV/Revenue</th><th class="num">EV/EBITDA</th><th class="num">P/E</th><th class="num">FCF yield</th></tr></thead>
+    <tbody>
+    <tr class="self"><td>SELLAS</td><td class="num">$2,223M</td><td class="num">$1,927M</td><td class="num">$0</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−1.2%</td></tr>
+    <tr><td>ImmunityBio</td><td class="num">$3,880M</td><td class="num">$4,840M</td><td class="num">$183M</td><td class="num">121%</td><td class="num">99%</td><td class="num">26.5×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−7.6%</td></tr>
+    <tr><td>Iovance</td><td class="num">$2,780M</td><td class="num">$2,450M</td><td class="num">$379M</td><td class="num">51%</td><td class="num">53%</td><td class="num">6.5×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−7.8%</td></tr>
+    <tr><td>Agios</td><td class="num">$1,830M</td><td class="num">$948M</td><td class="num">$141M</td><td class="num">214%</td><td class="num">−150%</td><td class="num">6.7×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−18.4%</td></tr>
+    <tr><td>Rigel</td><td class="num">$696M</td><td class="num">$604M</td><td class="num">$288M</td><td class="num">2%</td><td class="num">71%</td><td class="num">2.1×</td><td class="num">7.6×</td><td class="num">2.4×†</td><td class="num">12.9%</td></tr>
+    <tr><td>Syndax</td><td class="num">$678M</td><td class="num">$830M</td><td class="num">$290M</td><td class="num">160%</td><td class="num">−2%</td><td class="num">2.9×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−26.2%</td></tr>
+    <tr><td>Geron</td><td class="num">$623M</td><td class="num">$407M</td><td class="num">$218M</td><td class="num">19%</td><td class="num">63%</td><td class="num">1.9×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−14.6%</td></tr>
+    <tr><td>Kura Oncology</td><td class="num">$614M</td><td class="num">$147M</td><td class="num">$79M</td><td class="num">−24%</td><td class="num">−227%</td><td class="num">1.9×</td><td class="num">n/m</td><td class="num">n/m</td><td class="num">−14.5%</td></tr>
+    <tr class="med"><td>Peer median</td><td class="num">$696M</td><td class="num">$830M</td><td class="num">$218M</td><td class="num">51%</td><td class="num">53%</td><td class="num">2.9×</td><td class="num">—</td><td class="num">—</td><td class="num">−14.5%</td></tr>
+    </tbody></table></div>
+  <p class="note">Closing prices of 31 December 2026; trailing 12 months.<sup class="c"><a href="#s14">14</a></sup> n/m = negative or not meaningful. *The vendor appears to deduct research costs from some companies' gross profit, which makes the negative margins misleading. †Rigel's P/E is distorted by a large one-off tax benefit.</p>
+  <div class="key"><h3>SELLAS is valued above Syndax, Kura and Rigel put together</h3>
+    <p>Those three sell drugs for leukemia, had $657M of combined sales in the last year, and have a combined enterprise value of about <strong>$1.58B</strong>. SELLAS has no sales and stands at <strong>$1.93B</strong>, 2.3 times the peer median. The comparison is not perfect, since GPS has survival data most rivals lack. It still shows how little the market has been paying for AML sales. <span class="conf">High confidence</span></p></div>
+
+  <div class="grid g2">
+    <div class="chart"><h3>Enterprise value against its own history</h3><div class="cs">$ millions, year-end; "Now" is our figure<sup class="c"><a href="#s6">6</a></sup></div><div class="plot" data-max="1927" data-dec="0" data-v="62,28,31,53,493,1927" data-x="2021,2022,2023,2024,2025,Now"></div></div>
+    <div class="card"><h3>Price to book is 7.6×, in line with the past</h3><p>Past year-end readings were 4.3× (2021), 10.0× (2022), 7.7× (2024) and 7.6× (2025). Equity was negative in 2023. StockAnalysis shows 15.8× today because it uses equity from before the November sale.</p><p>For a company like this, book value is mostly cash, so the ratio says little about GPS. Enterprise value tells more: investors now put nearly four times as much on the drugs as a year ago.</p></div>
+  </div>
+
+  <h3 class="sub">What GPS must sell to justify $10.24</h3>
+  <p class="lede">We work backwards from the share price to the peak yearly sales needed, assuming a 75% chance of reaching the market. <span class="est">EST</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th>SELLAS stays independent: annual return required</th><th class="num">30% operating margin</th><th class="num">40% (our case)</th><th class="num">50%</th></tr></thead>
+    <tbody>
+    <tr><td>10%</td><td class="num">$1.65B</td><td class="num">$1.24B</td><td class="num">$0.99B</td></tr>
+    <tr class="self"><td>12% (our case)</td><td class="num">$1.84B</td><td class="num">$1.38B</td><td class="num">$1.11B</td></tr>
+    <tr><td>14%</td><td class="num">$2.05B</td><td class="num">$1.54B</td><td class="num">$1.23B</td></tr>
+    </tbody></table></div>
+  <p class="note">Method: peak sales in about six years, 21% tax, 12× after-tax profit, discounted to today. We add $300M for SLS009 and $50M for Chinese rights. Cash gets no separate credit because we assume the launch uses it. For a buyer we use a 65% margin, since it already has a sales force, a 9% return, and full credit for the $296.5M of cash. On that basis the required sales fall to about $610M.</p>
+
+  <h3 class="sub">What those sales mean in patients</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Peak GPS sales</th><th class="num">New patients a year</th><th class="num">Share of the 8,750 limit</th><th class="num">Value per share, independent</th><th class="num">Value per share, to a buyer</th></tr></thead>
+    <tbody>
+    <tr><td>$450M</td><td class="num">1,500</td><td class="num">17%</td><td class="num">$4.40</td><td class="num">$8.30</td></tr>
+    <tr class="self"><td>$750M (our central case)</td><td class="num">2,500</td><td class="num">29%</td><td class="num">$6.30</td><td class="num">$11.90</td></tr>
+    <tr><td>$1,100M</td><td class="num">3,670</td><td class="num">42%</td><td class="num">$8.50</td><td class="num">$16.10</td></tr>
+    <tr><td>$1,380M (needed today if independent)</td><td class="num">4,600</td><td class="num">53%</td><td class="num">$10.24</td><td class="num">—</td></tr>
+    </tbody></table></div>
+  <p class="note"><span class="est">EST</span> Assumes $200,000 net revenue per year of treatment in every region and 18 months on treatment. Both are our assumptions; neither figure is public. European and Japanese prices are usually lower than US prices, so the real patient numbers needed would be higher.</p>
+
+  <h3 class="sub">Our fair-value range: $6 to $12 <span class="est">EST</span> <span class="conf">Low confidence</span></h3>
+  <div class="ranges" role="img" aria-label="Price ranges against the current price of 10.24 dollars. 52-week range 3.23 to 24.89. Our fair value 6 to 12. Our scenarios 3 to 19. Analyst targets 35 to 40.">
+    <div class="rg"><div class="l">52-week trading range</div><div class="t"><div class="s" style="left:7.18%;width:48.13%;background:var(--faint)"><span>3.23</span><span>24.89</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Our fair-value range</div><div class="t"><div class="s" style="left:13.33%;width:13.34%;background:var(--eosin)"><span>6</span><span>12</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Our bear to bull scenarios</div><div class="t"><div class="s" style="left:6.67%;width:35.55%;background:var(--violet)"><span>3</span><span>19</span></div><div class="p"></div></div></div>
+    <div class="rg"><div class="l">Analyst targets (two analysts)</div><div class="t"><div class="s" style="left:77.78%;width:11.11%;background:var(--warn)"><span>35</span><span>40</span></div><div class="p"></div></div></div>
+    <div class="rgaxis"><div></div><div><span>$0</span><span>$15</span><span>$30</span><span>$45</span></div></div>
+    <p class="note">White line = $10.24, the 31 December close. Analyst figures from StockAnalysis.<sup class="c"><a href="#s5">5</a></sup></p>
+  </div>
+  <p class="lede">The range is our central $750M sales case, valued first as an independent company and then as part of a larger one. Today's price sits in the upper half, so <strong>it already includes a good part of a takeover premium</strong>.</p>
+  <p class="lede"><strong>Who disagrees.</strong> Maxim's Jason McCarthy has a $40 target and a Buy rating. The average of two analysts is $37.50.<sup class="c"><a href="#s5">5</a></sup> We could not see their models. An independent blogger estimated $425M of unadjusted peak GPS sales and a post-success value of $16.50, before the November share sale.<sup class="c"><a href="#s13">13</a></sup> At $37.50, SELLAS would be worth about $8.6B on diluted shares, which on our method needs roughly $6B of GPS sales as an independent company. <span class="est">EST</span></p>
+  <p class="lede"><strong>A forecast to question.</strong> StockAnalysis shows expected 2027 revenue of $54.7M.<sup class="c"><a href="#s5">5</a></sup> If the filing goes in by the end of June, even a fast review would normally end around early 2028. Meaningful 2027 sales would need an unusually quick filing and approval. <span class="conf">Medium confidence</span></p>
+  <div class="key"><h3>What has to be true for $10.24 to make sense?</h3>
+    <p>Either GPS reaches <strong>over half</strong> of all second-remission patients in the US, the four EU countries and Japan at a high price, or a larger company buys SELLAS. The first looks unlikely to us. The second is plausible, but no buyer has been announced.</p></div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+  <h2>Governance and management</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Leadership</h3><p><strong>Angelos Stergiou, CEO</strong>, founded the predecessor company in 2012. <strong>John Burns</strong> has been finance chief since 2023, after joining in 2013. <strong>Dragan Cicic</strong> leads development.<sup class="c"><a href="#s16">16</a></sup></p><p>The team carried GPS from licence to a successful Phase 3 with 13 full-time staff. It has not yet taken a drug through approval or launch at SELLAS.</p></div>
+    <div class="card"><h3>Ownership</h3><div class="rows">
+      <div class="row"><span>BlackRock</span><span>6.8%</span></div>
+      <div class="row"><span>State Street</span><span>5.1%</span></div>
+      <div class="row"><span>All directors and officers (8)</span><span>1.3%</span></div>
+      <div class="row"><span>CEO, shares held outright</span><span>312,433</span></div></div>
+      <p>Insider figures are from April 2026 and include options.<sup class="c"><a href="#s16">16</a></sup> The CEO's outright holding is worth about $3.2M, which is modest for a founder.</p></div>
+    <div class="card"><h3>Board and voting</h3><p>Six directors, five classed as independent, with a separate chair, John Varian. There is one share class with one vote each. Directors serve staggered three-year terms, which slows any change of control.</p><p>At the June meeting, 77% backed executive pay. Only 61% backed a 20M-share increase in the staff plan.<sup class="c"><a href="#s17">17</a></sup></p></div>
+    <div class="card"><h3>A connection worth knowing</h3><p>Director David Scheinberg is an MSK scientist with financial interests related to SELLAS, which licenses GPS from MSK.<sup class="c"><a href="#s1">1</a>,<a href="#s10">10</a></sup> The company counts him as independent. MSK also signed a research agreement with SELLAS worth about $0.1M in September 2026, with him as lead investigator.<sup class="c"><a href="#s7">7</a></sup></p><p>The sums are small. We could not read the proxy's related-party section.</p></div>
+  </div>
+  <p class="lede"><strong>Capital allocation.</strong> Licensing SLS009 for $10M upfront looks reasonable. Raising $172.5M the day after the best news in the company's history was sensible for its survival, though buyers at $13.00 are now down 21%. The failed arbitration against 3D Medicines cost about $1M and the relationship.</p>
+  <p class="lede"><strong>Insider sales.</strong> Management says recent sales only covered tax on vested shares, under pre-arranged plans.<sup class="c"><a href="#s3">3</a></sup></p>
+  <div class="score"><div class="n">5<small>/10</small></div><p><strong>Governance Score.</strong> One share class and a separate chair help. Low insider ownership, staggered terms, heavy share issuance and lukewarm votes on pay and stock awards pull it back to average.</p></div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <h2>Risk register</h2>
+  <p class="lede">Sorted by severity. Scores are our opinion, where 10 is most severe.</p>
+  <div style="margin-top:22px">
+    <div class="risk" data-s="9"><div class="nm">Small market</div><div class="why">The company's own ceiling is 8,750 patients a year across the US, four EU countries and Japan, before removing those who can have a transplant.</div></div>
+    <div class="risk" data-s="9"><div class="nm">Dependence on one drug</div><div class="why">GPS is most of the value. A setback with it would leave cash of about $1.30 a share and an early-stage second drug.</div></div>
+    <div class="risk" data-s="8"><div class="nm">FDA decision</div><div class="why">One open-label trial of 126 patients with p = 0.035 is a thin package. The FDA has not publicly agreed to a path, and could ask for more.</div></div>
+    <div class="risk" data-s="8"><div class="nm">Valuation</div><div class="why">The price leans on a takeover or very high uptake. Without either, our central case is $6.30.</div></div>
+    <div class="risk" data-s="7"><div class="nm">Full data disappoint</div><div class="why">Survival curves, subgroups and secondary goals are due in mid-2027. A narrow or uneven benefit would hurt both approval and use.</div></div>
+    <div class="risk" data-s="7"><div class="nm">More dilution</div><div class="why">A $150M share-sale programme is unused and the 60-day lock-up from 18 November ends around 17 January.<sup class="c"><a href="#s4">4</a></sup></div></div>
+    <div class="risk" data-s="7"><div class="nm">Execution and launch</div><div class="why">Thirteen full-time staff must file with the FDA, scale up supply and build a sales team, all for the first time.</div></div>
+    <div class="risk" data-s="6"><div class="nm">Manufacturing and supply</div><div class="why">Each GPS step has one supplier, and two added ingredients, Montanide and GM-CSF, each come from a single source without a dedicated contract.<sup class="c"><a href="#s8">8</a></sup></div></div>
+    <div class="risk" data-s="6"><div class="nm">Better AML treatment</div><div class="why">New targeted drugs and venetoclax combinations are improving care. That may create more remissions to maintain, but it also raises the bar GPS must beat.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Pricing and insurance cover</div><div class="why">No price is public. Insurers may question a premium price backed by one small trial.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Key people</div><div class="why">A founder-CEO and two other executives run the company. Losing one during the filing would matter.</div></div>
+    <div class="risk" data-s="5"><div class="nm">Volatility and short sellers</div><div class="why">About 47M shares, or 22% of the total, are sold short, up from 38M a month earlier.<sup class="c"><a href="#s5">5</a></sup> Moves in both directions can be violent.</div></div>
+    <div class="risk" data-s="4"><div class="nm">Patent life</div><div class="why">The main GPS patents expire in 2034–2035, perhaps seven years after launch. US biologic exclusivity of 12 years from approval should extend protection.</div></div>
+    <div class="risk" data-s="3"><div class="nm">Macro</div><div class="why">Demand for leukemia treatment is not cyclical. Access to funding is, and weak markets would make raising money costlier.</div></div>
+    <div class="risk" data-s="2"><div class="nm">Leverage</div><div class="why">There is no borrowing beyond a small office lease.</div></div>
+  </div>
+</div></section>
+
+<section id="catalysts"><div class="wrap">
+  <h2>Catalysts and what to watch</h2>
+  <div style="margin-top:20px">
+    <div class="tl"><div class="d">13 January 2027</div><p><strong>J.P. Morgan Healthcare Conference.</strong> The CEO presents at 9:45 a.m. Pacific.<sup class="c"><a href="#s18">18</a></sup> Listen for the FDA meeting, patient numbers and any talk of partners.</p></div>
+    <div class="tl"><div class="d">About 17 January</div><p><strong>Lock-up ends.</strong> The company, directors and officers can sell shares again. The date is our calculation from the prospectus. <span class="est">EST</span></p></div>
+    <div class="tl"><div class="d">March 2027</div><p><strong>Annual report.</strong> Last year's was filed on 19 March. It should update patient estimates, supply contracts and spending plans. <span class="est">EST</span></p></div>
+    <div class="tl"><div class="d">First half of 2027</div><p><strong>US filing for GPS.</strong> Before it, the outcome of the FDA meeting is the most important single event.</p></div>
+    <div class="tl"><div class="d">Mid-2027</div><p><strong>Full REGAL data</strong> at a major medical meeting, then in a journal.<sup class="c"><a href="#s3">3</a></sup></p></div>
+    <div class="tl"><div class="d">Date not given</div><p><strong>SLS009 second cohort.</strong> Patients who do not respond to standard treatment are still being enrolled.<sup class="c"><a href="#s9">9</a></sup></p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3 class="pos">Would confirm the thesis</h3><p>FDA agreement that REGAL alone supports a filing. A priority review. A confidence interval whose upper end stays below about 0.95. A benefit in leukemia-free survival too. A partner or buyer.</p></div>
+    <div class="card"><h3 class="neg">Would break the thesis</h3><p>A request for another trial. A filing that slips into the second half. Survival curves that separate only late or only in some subgroups. Heavy use of the $150M share programme below $13.</p></div>
+  </div>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+  <h2>Scenarios</h2>
+  <p class="lede">Illustrative values the shares could reach over about 12 months. These are not forecasts. <span class="est">EST</span> <span class="conf">Low confidence</span></p>
+  <div class="grid g3 scn">
+    <div class="card"><h3 class="neg">Bear</h3><div class="tgt">$3</div><div class="prob">30% probability · −71%</div><p>The FDA wants more evidence, or the full data look fragile. Investors value the cash, about $1.30 a share, plus a modest sum for a delayed GPS and SLS009.</p></div>
+    <div class="card"><h3>Base</h3><div class="tgt">$9</div><div class="prob">45% probability · −12%</div><p>The filing is made on time and accepted. Expected peak sales settle near $750M. Investors keep some hope of a takeover, so the value sits mid-way through our range.</p></div>
+    <div class="card"><h3 class="pos">Bull</h3><div class="tgt">$19</div><div class="prob">25% probability · +86%</div><p>A fast review and strong full data lift the chance of approval to 90% and expected sales to $1.1B. SELLAS is bought, or trades as if it will be.</p></div>
+  </div>
+  <p class="lede">The probability-weighted value is about <strong>$9.70</strong>, 5% below the last price. That gap is well within our margin of error. The spread is the message: a fall of about 70% and a rise of about 85% are both realistic.</p>
+</div></section>
+
+<section id="bullbear"><div class="wrap">
+  <h2>Bull versus bear</h2>
+  <div class="grid g2 col2">
+    <div class="card"><h3 class="pos">Bull case</h3><ul>
+      <li><strong>GPS patients lived a median 9.3 months longer</strong>Overall survival is the measure regulators and doctors trust most.</li>
+      <li><strong>It beat a control group that lasted 14.7 months, not the planned 8</strong>The win did not depend on a weak comparison.</li>
+      <li><strong>Side effects were mostly mild skin reactions</strong>Frail patients in remission can tolerate it, which supports wide use.</li>
+      <li><strong>SELLAS knows of no direct rival after a second remission</strong>An approved GPS could quickly become the default there.</li>
+      <li><strong>About $296M of cash and no borrowing</strong>The company can reach an FDA decision without selling more shares.</li>
+      <li><strong>A buyer would need only about $610M of peak sales</strong>A larger cancer company could pay more than today's price and still earn a return.</li>
+    </ul></div>
+    <div class="card"><h3 class="neg">Bear case</h3><ul>
+      <li><strong>At most 8,750 patients a year reach a second remission in key markets</strong>The real eligible group is smaller, which caps sales.</li>
+      <li><strong>The evidence is 126 patients and p = 0.035</strong>A few different outcomes could have changed the result, so confidence in the size of the benefit is limited.</li>
+      <li><strong>SELLAS is worth more than three AML peers with $657M of sales</strong>The market has not rewarded leukemia revenue generously.</li>
+      <li><strong>SLS009 added 2 points of complete remission across all patients</strong>The second drug offers less support than its headline suggested.</li>
+      <li><strong>Shares outstanding have risen nearly 14-fold since 2021</strong>Even good news has repeatedly been shared with new investors.</li>
+      <li><strong>Independent, it needs about $1.4B of peak sales</strong>That means treating over half of all second-remission patients at a high price.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="scorecard"><div class="wrap">
+  <h2>Final scorecard</h2>
+  <p class="lede">Ten categories, equally weighted, each out of 10. The sum is the score out of 100. These are opinions. Early-stage drug companies tend to score low because several categories reward profits they do not yet have.</p>
+  <div class="scgrid">
+    <div class="sl" data-s="3"><div class="nm">Business quality</div><div class="w">One strong asset, no revenue</div></div>
+    <div class="sl" data-s="4"><div class="nm">Competitive moat</div><div class="w">First in a small niche, patents to 2034–35</div></div>
+    <div class="sl" data-s="6"><div class="nm">Management</div><div class="w">Delivered Phase 3; launch untested</div></div>
+    <div class="sl" data-s="5"><div class="nm">Governance</div><div class="w">One share class, little insider ownership</div></div>
+    <div class="sl" data-s="7"><div class="nm">Financial strength</div><div class="w">Well funded and debt-free</div></div>
+    <div class="sl" data-s="4"><div class="nm">Growth</div><div class="w">Possible from 2028, limited by patient numbers</div></div>
+    <div class="sl" data-s="1"><div class="nm">Profitability</div><div class="w">None, with losses set to grow</div></div>
+    <div class="sl" data-s="4"><div class="nm">Valuation</div><div class="w">Upper half of our range</div></div>
+    <div class="sl" data-s="1"><div class="nm">Capital returns</div><div class="w">No dividend; constant share issuance</div></div>
+    <div class="sl" data-s="3"><div class="nm">Risk profile</div><div class="w">Higher is safer; outcomes are close to binary</div></div>
+  </div>
+  <div class="verdict">
+    <div class="word">Neutral</div>
+    <div class="mono" style="margin-top:12px;color:var(--mute)">Overall 38 / 100 · opinion · <span class="conf">Low to medium confidence</span></div>
+    <p class="one">The drug works well enough to matter, but the market it serves only supports today's price if someone buys the company.</p>
+    <p class="r">REGAL is a real achievement in a disease where few trials have extended life. After a 47% fall from November's close, the shares sit inside our $6–12 range, and our weighted scenarios come out close to the current price. We do not rate it a Sell, because a buyer could justify paying more and the cash removes near-term danger. We do not rate it a Buy, because an independent SELLAS would need sales that look out of reach for so small a patient group. The FDA's response to the trial package is likely to settle the matter.</p>
+    <p class="r"><strong class="pos">Biggest reason bulls may be right:</strong> a well-tolerated drug with a survival benefit and no direct rival is what larger cancer companies look for, and at this size SELLAS is affordable.</p>
+    <p class="r"><strong class="neg">Biggest reason bears may be right:</strong> the company's own patient estimate is too small to support $2.2B without a takeover, and peers with real AML sales trade for far less.</p>
+  </div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <h2>Sources and gaps</h2>
+  <p class="lede">Company filings take priority over data vendors and news. Pages were read on 1 January 2027, some through extracts of long documents. Entries marked † were only partly read, or some of the facts cited came from summaries and search extracts.</p>
+  <ol class="src">
+    <li id="s1"><a href="https://www.sec.gov/Archives/edgar/data/1390478/000110465926128825/tm2629947d1_ex99-1.htm">REGAL topline release, 17 Nov 2026, SEC exhibit</a></li>
+    <li id="s2"><a href="https://www.sec.gov/Archives/edgar/data/0001390478/000139047826000021/sls-202611128xkexhibit991.htm">Q3 2026 results release, SEC exhibit</a></li>
+    <li id="s3"><a href="https://www.sec.gov/Archives/edgar/data/1390478/000110465926140812/tm2632741d1_ex99-1.htm">Year-end shareholder letter, 28 Dec 2026</a></li>
+    <li id="s4"><a href="https://www.sec.gov/Archives/edgar/data/1390478/000110465926130132/tm2629996d2_424b5.htm">Prospectus supplement, 18 Nov 2026</a> †</li>
+    <li id="s5">StockAnalysis: <a href="https://stockanalysis.com/stocks/sls/statistics/">statistics</a>, <a href="https://stockanalysis.com/stocks/sls/history/">price history</a>, <a href="https://stockanalysis.com/stocks/sls/forecast/">forecasts and targets</a></li>
+    <li id="s6">StockAnalysis: <a href="https://stockanalysis.com/stocks/sls/financials/">financials</a>, <a href="https://stockanalysis.com/stocks/sls/financials/ratios/">historical ratios</a></li>
+    <li id="s7"><a href="https://www.sec.gov/Archives/edgar/data/0001390478/000139047826000020/sls-20260930.htm">Form 10-Q, quarter to 30 Sep 2026</a> †</li>
+    <li id="s8"><a href="https://www.sec.gov/Archives/edgar/data/1390478/000139047826000003/sls-20251231.htm">Form 10-K for 2025</a> †</li>
+    <li id="s9"><a href="https://www.biospace.com/press-releases/sellas-life-sciences-announces-positive-preliminary-phase-2-data-showing-sls009-in-combination-with-azacitidine-venetoclax-more-than-doubled-response-rate-in-newly-diagnosed-tp53-mutated-aml">SLS009 preliminary Phase 2 release, 14 Dec 2026</a></li>
+    <li id="s10"><a href="https://www.onclive.com/view/galinpepimut-s-improves-os-in-aml-in-second-or-later-remission">OncLive: REGAL design and results</a>; <a href="https://casrai.org/news/sellas-regal-phase-3-galinpepimut-s-aml-survival-2026">CASRAI: limitations and disclosed interests</a></li>
+    <li id="s11"><a href="https://www.sec.gov/Archives/edgar/data/1390478/000139047822000030/sls-202211148xkexhibit992.htm">REGAL design change, Nov 2022, SEC exhibit</a></li>
+    <li id="s12"><a href="https://www.techtimes.com/articles/330907/20261117/sellas-leukemia-vaccine-cuts-death-risk-41-phase-3-no-confidence-interval-released.htm">TechTimes: estimated confidence interval</a></li>
+    <li id="s13"><a href="https://bioequitywatch.substack.com/p/does-sellas-life-sciences-live-up">BioEquity Watch: independent sales model, May 2026</a></li>
+    <li id="s14">StockAnalysis peer statistics: <a href="https://stockanalysis.com/stocks/ibrx/statistics/">IBRX</a>, <a href="https://stockanalysis.com/stocks/iova/statistics/">IOVA</a>, <a href="https://stockanalysis.com/stocks/agio/statistics/">AGIO</a>, <a href="https://stockanalysis.com/stocks/rigl/statistics/">RIGL</a>, <a href="https://stockanalysis.com/stocks/sndx/statistics/">SNDX</a>, <a href="https://stockanalysis.com/stocks/gern/statistics/">GERN</a>, <a href="https://stockanalysis.com/stocks/kura/statistics/">KURA</a></li>
+    <li id="s15"><a href="https://seer.cancer.gov/statfacts/html/amyl.html">National Cancer Institute: AML statistics</a> †</li>
+    <li id="s16"><a href="https://www.sec.gov/Archives/edgar/data/0001390478/000110465926047693/tm261477-1_def14a.htm">2026 proxy statement</a> †; BlackRock stake from <a href="https://www.stocktitan.net/sec-filings/SLS/schedule-13g-a-sellas-life-sciences-group-inc-amended-passive-investm-2760b2931489.html">Schedule 13G/A</a> †; State Street stake from a search extract †</li>
+    <li id="s17"><a href="https://www.sec.gov/Archives/edgar/data/0001390478/000110465926075775/tm2618311d1_8k.htm">June 2026 annual meeting votes, SEC 8-K</a> (percentages calculated from votes for and against)</li>
+    <li id="s18"><a href="https://www.biopharminternational.com/view/jp-morgan-2027-sellas-galinpepimut-s-phase-3-aml">BioPharm International: January conference preview</a></li>
+  </ol>
+  <h3 class="sub">What we could not confirm</h3>
+  <p class="lede">We found no GPS price, treatment duration, production cost or count of transplant-ineligible patients. The November corporate presentation could not be opened, and it may contain market figures we lack. Parts of the annual report, prospectus and proxy were not read in full, including related-party disclosures. The 12-year exclusivity figure is the general US rule for biologics, which we saw only in a summary of the annual report. Peer product descriptions are partly general industry knowledge.</p>
+  <p class="lede">Sources differ on share count: StockAnalysis shows 215.4M. We use 217.1M, which is the 203.9M reported in November plus all 13.27M shares sold.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="mono">Generated 2027-01-01 (UTC) · prompt version 6700a98 · prices at 31 Dec 2026 close</p>
+  <p>The author is not a licensed financial advisor. Scores, fair-value ranges, scenarios and the verdict are opinions, not recommendations tailored to you.</p>
+  <p class="final">Educational only — not financial advice. Prices shown are as of the generation date and will have changed. Do your own research.</p>
+</div></footer>
+
+<script>
+(function(){
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  var pending = [];
+  function grow(el, prop, val, from){
+    if(still){ el.style[prop] = val; return; }
+    el.style[prop] = from || '0'; pending.push([el, prop, val]);
+  }
+  function make(cls, text){
+    var d = document.createElement('div'); d.className = cls;
+    if(text !== undefined) d.textContent = text;
+    return d;
+  }
+  // bar charts, with a shared zero line when values go negative
+  document.querySelectorAll('.plot').forEach(function(p){
+    var v = p.dataset.v.split(',').map(Number), x = p.dataset.x.split(',');
+    var max = +p.dataset.max, min = +(p.dataset.min || 0), scale = 160/(max - min);
+    var dec = p.dataset.dec === undefined ? 1 : +p.dataset.dec;
+    p.setAttribute('role','img');
+    p.setAttribute('aria-label', x.map(function(l,i){ return l + ': ' + v[i]; }).join(', '));
+    v.forEach(function(n,i){
+      var col = make('col'), up = make('zone up'), b = make('b'), dn;
+      var val = make('val', (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}));
+      up.style.height = (max > 0 ? max*scale + 22 : 2) + 'px';
+      col.append(up);
+      if(min < 0){
+        dn = make('zone dn');
+        dn.style.height = (-min*scale + 22) + 'px';
+        col.append(dn);
+      }
+      if(n < 0) dn.append(b, val); else up.append(val, b);
+      if(i === v.length - 1 && n >= 0) b.style.background = 'var(--eosin)';
+      col.append(make('x', x[i]));
+      p.append(col);
+      grow(b, 'height', (Math.abs(n)*scale).toFixed(1) + 'px');
+    });
+  });
+  // score meters
+  document.querySelectorAll('[data-s]').forEach(function(r){
+    var s = +r.dataset.s, m = make('m'), tr = make('tr'), f = make('f');
+    if(r.classList.contains('risk')) f.style.background = s >= 7 ? 'var(--neg)' : s >= 5 ? 'var(--warn)' : 'var(--pos)';
+    tr.append(f); m.append(tr, make('sc', s + '/10'));
+    r.querySelector('.nm').after(m);
+    grow(f, 'width', s*10 + '%');
+  });
+  // daily price line
+  var svg = document.getElementById('price'), NS = 'http://www.w3.org/2000/svg';
+  function shape(tag, attrs, text){
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+    if(text) e.textContent = text;
+    svg.append(e); return e;
+  }
+  var c = [12.14,11.35,11.54,11.34,12.17,10.38,10.16,9.68,8.55,8.87,9.14,7.88,8.42,8.58,8.37,8.42,8.03,7.86,7.47,19.15,17.95,14.86,13.66,13.28,13.25,12.77,13.66,14.56,16.65,16.67,17.66,18.08,17.27,16.70,17.62,16.77,16.56,14.16,11.38,10.72,11.46,10.81,10.77,10.13,10.29,10.28,9.77,9.42,9.53,10.24];
+  function X(i){ return 44 + i*(930/(c.length-1)); }
+  function Y(n){ return 264 - n*11; }
+  [0,5,10,15,20].forEach(function(t){
+    shape('line',{x1:44,x2:974,y1:Y(t),y2:Y(t),stroke:'#3a3150','stroke-width':1});
+    shape('text',{x:34,y:Y(t)+4,'text-anchor':'end'}, String(t));
+  });
+  shape('line',{x1:44,x2:974,y1:Y(13),y2:Y(13),stroke:'#e6b955','stroke-width':1.5,'stroke-dasharray':'5 6'});
+  shape('text',{x:50,y:Y(13)-8,style:'fill:#e6b955'}, '$13.00 share sale price');
+  var line = shape('path',{id:'pl',d:c.map(function(n,i){ return (i?'L':'M') + X(i).toFixed(1) + ' ' + Y(n).toFixed(1); }).join(''),fill:'none',stroke:'#b59bf2','stroke-width':3,'stroke-linejoin':'round'});
+  [[19,'REGAL win','end',-10,0],[38,'SLS009 data','start',12,-6],[49,'$10.24','end',0,24]].forEach(function(e){
+    shape('circle',{cx:X(e[0]),cy:Y(c[e[0]]),r:5.5,fill:'#f28fac'});
+    shape('text',{x:X(e[0])+e[3],y:Y(c[e[0]])+e[4]+4,'text-anchor':e[2],style:'fill:#f1edf7'}, e[1]);
+  });
+  [[0,'21 Oct','start'],[19,'17 Nov','middle'],[38,'15 Dec','middle'],[49,'31 Dec','end']].forEach(function(e){
+    shape('text',{x:X(e[0]),y:288,'text-anchor':e[2]}, e[1]);
+  });
+  var len = line.getTotalLength();
+  line.style.strokeDasharray = len;
+  grow(line, 'strokeDashoffset', '0', String(len));
+
+  if(!still){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        io.unobserve(e.target);
+        pending.forEach(function(t){ if(e.target.contains(t[0])) t[0].style[t[1]] = t[2]; });
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.plot,[data-s],#price').forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
